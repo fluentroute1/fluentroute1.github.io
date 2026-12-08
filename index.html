@@ -811,6 +811,77 @@ nav a[aria-current="page"] svg{background:var(--accent-soft);transform:none;stro
 .next{background:var(--sunk)}
 .badge{border-radius:14px}
 @media (max-width:520px){.cta{grid-template-columns:1fr}.cta .btn{width:100%}}
+
+/* ===== v3 (Dec 2026): mobile-first app shell. Ideas: Duolingo's stats bar (streak + XP up top),
+   Apple Fitness goal ring, Babbel/Elsa colour tiles for quick actions, one account button that holds the settings ===== */
+body{margin:0}
+.brand svg{border-radius:12px}
+.brand b{text-transform:lowercase;letter-spacing:-.02em}
+.hstats{display:none;gap:6px;align-items:center}
+.hs{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px;border-radius:99px;background:var(--sunk);font:700 14px var(--f-display);white-space:nowrap}
+.hs.fire b{color:#E8590C}.hs.xp b{color:var(--accent)}
+.hmenu-btn{display:none;width:38px;height:38px;border-radius:50%;border:0;padding:0;background:var(--accent-soft);color:var(--accent);place-items:center;overflow:hidden;flex:none}
+.hmenu-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.hmenu-btn img{width:100%;height:100%;object-fit:cover}
+.hmenu{display:contents}
+@media (max-width:999px){
+  header .wrap{position:relative;flex-wrap:nowrap;gap:8px;padding-block:10px}
+  .brand{flex:1;min-width:0;gap:9px}.brand small{display:none}
+  .brand svg{width:34px!important;height:34px!important;border-radius:10px}.brand b{font-size:21px!important}
+  header .pb{display:none}
+  .hstats{display:flex}.hmenu-btn{display:grid}
+  .hmenu{display:none;position:absolute;top:calc(100% + 6px);inset-inline-end:12px;z-index:40;width:min(300px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-hi);padding:14px;flex-direction:column;gap:12px;animation:rise .2s var(--ease)}
+  #head.open .hmenu{display:flex}
+  .hmenu .switches{justify-content:space-between}
+  .hmenu .switches .seg button[aria-pressed="true"]{display:inline-block}
+  .hmenu .seg button{color:var(--muted)}.hmenu .seg button[aria-pressed="true"]{color:var(--ink)}
+  .hmenu .theme-tgl{border-color:var(--line);color:var(--ink)}
+  .hmenu .authbox{display:grid;gap:8px}.hmenu .authbox .motion-tgl{display:block;border:1px solid var(--line);background:var(--sunk);border-radius:12px;padding:10px;font-size:14px}
+  .hmenu .gbtn{width:100%;justify-content:center;padding:11px!important}.hmenu .gbtn .l-long{display:inline!important}.hmenu .gbtn .l-short{display:none!important}
+  .hmenu .who{display:flex;align-items:center;gap:8px}.hmenu .who span{display:inline!important}
+}
+@media (max-width:360px){.brand b{display:none}}
+
+/* Today hero: greeting + goal ring + three numbers */
+.hero-day{position:relative;overflow:hidden;border-radius:24px;padding:18px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#8A5CFF 0%,transparent 60%),linear-gradient(150deg,#4352F0,#5A3FE0);box-shadow:0 20px 40px -22px #4352F0;display:grid;gap:16px}
+.hd-top{display:flex;align-items:center;gap:12px}
+.hd-t{flex:1;min-width:0}.hd-t strong{display:block;font:800 22px/1.2 var(--f-display)}.hd-t p{color:rgba(255,255,255,.85);font-size:14px;margin-top:4px}
+.hero-day .mascot{flex:none;margin:-8px -4px -14px 0}
+.hd-goal{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.12);border-radius:18px;padding:12px}
+.goal-ring{--p:0;flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#FFC83D calc(var(--p)*1%),rgba(255,255,255,.22) 0);transition:--p .8s}
+.goal-ring>div{width:68px;height:68px;border-radius:50%;background:#4B45E6;display:grid;place-items:center;align-content:center;line-height:1.05;text-align:center}
+.goal-ring b{font:800 22px var(--f-display)}.goal-ring span{font-size:10px;opacity:.8}
+.hd-stats{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.hd-stats b{display:block;font:800 17px/1.2 var(--f-display);white-space:nowrap}.hd-stats span{font-size:11.5px;opacity:.82;line-height:1.3;display:block}
+
+/* quick actions: colour tiles */
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick a{--t:var(--accent);display:grid;gap:2px;align-content:start;padding:14px;border-radius:18px;background:var(--surface);box-shadow:var(--sh);text-decoration:none;color:var(--ink);min-width:0;transition:transform .15s var(--ease),box-shadow .2s}
+.quick a:active{transform:scale(.97)}
+.quick svg{width:40px;height:40px;padding:9px;border-radius:12px;margin-bottom:8px;fill:none;stroke:var(--t);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:color-mix(in srgb,var(--t) 14%,transparent)}
+.quick a[href^="#watch"] svg{fill:var(--t)}
+.quick b{font-size:16px}.quick small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* phones: app-sized type and spacing */
+@media (max-width:759px){
+  body{font-size:15px;line-height:1.6}
+  main .wrap{padding-block:14px 100px}
+  .stack,.today-grid{gap:12px}
+  .panel{padding:16px}
+  h1.st{font-size:21px}h2{font-size:18px}.sec-head{margin:20px 0 10px}
+  .now{gap:10px}.now>p:not(.muted){font-size:14px;color:var(--muted)}
+  .badge{font-size:18px;min-width:52px;padding:10px}
+  .cta{padding:16px}.cta p{font-size:14px}
+  .task{padding:12px;gap:10px;border-radius:16px}.t-title{font-size:15px}.t-sub{font-size:13px}
+  .btn.big{padding:14px 18px;font-size:16px}
+  /* routine as one grouped list instead of six separate cards */
+  .tasks{gap:0;background:var(--surface);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+  .task,.task.done{box-shadow:none;border-radius:0;border:0;border-bottom:1px solid var(--line);background:transparent}
+  .task:last-child{border-bottom:0}
+  .task.done{background:color-mix(in srgb,var(--ok) 8%,transparent)}
+  .tick{width:24px;height:24px}
+  .t-prog{margin-top:5px}
+}
 </style>
 
 <aside class="side">
@@ -1300,8 +1371,8 @@ const ICONS={
  speak:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  words:'<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
  more:'<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/>'};
-// logo: a winding route that ends in a speech bubble (same as logo.svg)
-const LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2F4FE0"/><path d="M14 50c0-10 8-12 15-13s13-4 13-12" fill="none" stroke="#FFD84A" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="50" r="5.5" fill="#FFFFFF"/><path d="M45 6a11 11 0 1 1-5.6 20.5L33 29l2.4-6.2A11 11 0 0 1 45 6z" fill="#FFFFFF"/><circle cx="40.5" cy="17" r="1.9" fill="#2F4FE0"/><circle cx="45.5" cy="17" r="1.9" fill="#2F4FE0"/><circle cx="50.5" cy="17" r="1.9" fill="#2F4FE0"/></svg>';
+// logo: a bold f with a yellow dot (same mark as logo.svg)
+const LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#5A4DFB"/><path d="M22 50V24a10 10 0 0 1 10-10h10M14 31h20" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="46" cy="44" r="7" fill="#FFC83D"/></svg>';
 // dark / light: follows the device until you choose; the choice is saved on this device
 const isDark=()=>{const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -1316,16 +1387,22 @@ function renderShell(){
   document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
   const total=STAGES.reduce((a,s)=>a+s.c.length,0),n=STAGES.reduce((a,_,i)=>a+stageDone(i),0),p=Math.round(n/total*100);
   $('head').innerHTML=`<a class="brand" href="#home" style="color:inherit;text-decoration:none">${LOGO}<div><b class="en" dir="ltr">Fluent <span>Route</span></b><small>${L('من الصفر لحد ما الإنجليزي يطلع لوحده','From zero until English comes out on its own')}</small></div></a>
+   <div class="hstats"><span class="hs fire" title="${L('أيام ورا بعض','Day streak')}">🔥 <b class="en">${streakFrom(fullDays,today())}</b></span><span class="hs xp" title="${L('نقط النهارده','XP today')}">⚡ <b class="en" data-xp>${xp.n}</b></span></div>
+   <button class="hmenu-btn" data-hmenu aria-expanded="false" aria-label="${L('حسابي والإعدادات','Account and settings')}">${fbUser&&fbUser.photoURL?`<img src="${esc(fbUser.photoURL)}" alt="" referrerpolicy="no-referrer">`:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'}</button>
+   <div class="hmenu">
    <div class="switches">
     <div class="seg" role="group" aria-label="Language"><button data-lang="ar" aria-pressed="${S.lang==='ar'}">عربي</button><button data-lang="en" aria-pressed="${S.lang==='en'}">EN</button></div>${themeBtn()}
    </div>
-   <div class="authbox">${authHTML()}<button class="motion-tgl" data-motion>${motionPref()?L('وقّف الحركة','Turn motion off'):L('شغّل الحركة','Turn motion on')}</button></div>
+   <div class="authbox">${authHTML()}<button class="motion-tgl" data-motion>${motionPref()?L('وقّف الحركة','Turn motion off'):L('شغّل الحركة','Turn motion on')}</button></div></div>
    <div class="pb"><div class="ring" style="--p:${p}" aria-label="${p}%"><div><strong class="en">${p}%</strong><em>${LV[currentStage()]}</em></div></div>
     <div class="pb-text"><strong>${L('مستواك','Your level')} <span class="en">${LV[currentStage()]}</span></strong><small>${L(`خلصت ${p}% من المسار`,`${p}% of the route done`)}</small></div></div>`;
   $('nav').innerHTML=NAV.map(([k,ar,en])=>`<a href="#${k}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg>${L(ar,en)}</a>`).join('');
   markNav();
 }
+// tapping outside the account menu closes it
+document.addEventListener('click',e=>{if(!e.target.closest('#head'))$('head').classList.remove('open')});
 $('head').addEventListener('click',e=>{
+  const m=e.target.closest('[data-hmenu]');if(m){m.setAttribute('aria-expanded',$('head').classList.toggle('open'));return}
   const l=e.target.closest('[data-lang]');if(!l)return;
   S.lang=l.dataset.lang;store.set('fr-lang',S.lang);renderAll();
 });
@@ -1387,8 +1464,7 @@ function renderToday(){
      ${nextJ>=0?`<div class="next"><b>${L('الجاية:','Next:')}</b><span>${tx(s.c[nextJ])}</span></div>`:''}
      <a class="btn big continue" href="#path">${L('كمّل المسار','Continue your route')}</a>
    </div>
-   <div class="statrow"><a class="stat" href="#words"><strong class="en">${dueCards('all').length}</strong><span>${L('كلمة مستنية مراجعة','cards to review')}</span></a><div class="stat"><strong class="en">${streakFrom(fullDays,today())}</strong><span>${L('يوم ورا بعض','day streak')}</span></div></div>
-   ${(()=>{const s=lastBook()||recBook()[0],b=bookFor(s),p=bookPct(s);return `<a class="panel read-card" href="#read/${s}"><span class="cover" dir="ltr" style="--c:${b[7]}"><span class="en">${esc(b[1])}</span></span><span><strong>${lastBook()?L('كمّل قراية','Keep reading'):L('اقرا كتاب على مستواك','Read a book at your level')}</strong><br><span class="en" dir="ltr">${esc(b[1])}</span><br><small class="muted">${p?L(`${p}٪ خلصت`,`${p}% done`):L('دوس على أي كلمة تعرف معناها','Tap any word for its meaning')}</small></span></a>`})()}
+   ${(()=>{const bk=lastBook()||recBook()[0],b=bookFor(bk),bp=bookPct(bk),due=dueCards('all').length;return `<div class="quick"><a href="#speak" style="--t:#F2545B"><svg viewBox="0 0 24 24">${ICONS.speak}</svg><b>${L('اتكلم','Speak')}</b><small>${L('قلّد، إملاء، ودنك','Repeat, dictation, ear')}</small></a><a href="#words" style="--t:#12A372"><svg viewBox="0 0 24 24">${ICONS.words}</svg><b>${L('كلمات','Words')}</b><small>${due?L(`${due} للمراجعة`,`${due} to review`):L('كله متراجع','All reviewed')}</small></a><a href="#read/${bk}" style="--t:#E8890C"><svg viewBox="0 0 24 24">${ICONS.more}</svg><b>${lastBook()?L('كمّل قراية','Keep reading'):L('اقرا','Read')}</b><small class="en" dir="ltr">${esc(b[1])}${bp?' · '+bp+'%':''}</small></a><a href="#watch/random" style="--t:#7C4DFF"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><b>${L('اتفرج','Watch')}</b><small>${L('مشهد على مستواك','A scene at your level')}</small></a></div>`})()}
    ${fbUser?'':`<div class="panel" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>${L('سجّل بجوجل عشان تقدمك يتحفظ على كل أجهزتك','Sign in with Google to keep your progress on every device')}</span><button class="gbtn" data-auth="in">${G_ICON}${L('تسجيل الدخول / حساب جديد','Sign in / Sign up')}</button></div>`}
    </div><div class="stack">
    <div class="sec-head"><h2>${L('روتين النهارده','Today\'s routine')}</h2><small>${n===T.length?L('خلصت النهارده','All done today'):L(`${n} من ${T.length} · بتتعلّم لوحدها لما تخلصها`,`${n} of ${T.length} · they tick themselves when you finish`)}</small></div>
@@ -2833,20 +2909,27 @@ function addXP(n,{silent=false,mood='cheer',msg=''}={}){
   if(before<XP_GOAL&&xp.n>=XP_GOAL){coach(L(`خلصت هدف النهارده: ${XP_GOAL} نقطة! 🎉`,`Daily goal done: ${XP_GOAL} XP! 🎉`),'cheer',3800);confetti()}
   else if(!silent)coach(`<b class="en">+${n} XP</b> ${msg||tx(pickOne(CHEER))}`,mood);
   document.querySelectorAll('[data-xp]').forEach(c=>c.textContent=xp.n);document.querySelectorAll('[data-xpt]').forEach(c=>c.textContent=xp.t+' XP');
+  const ring=document.querySelector('.goal-ring');if(ring){ring.style.setProperty('--p',Math.min(1,xp.n/XP_GOAL)*100);ring.setAttribute('aria-valuenow',Math.min(xp.n,XP_GOAL))}
   const bar=document.querySelector('.xpbar');if(bar){bar.firstElementChild.style.width=Math.min(1,xp.n/XP_GOAL)*100+'%';bar.setAttribute('aria-valuenow',Math.min(xp.n,XP_GOAL))}
 }
 const oops=()=>coach(tx(pickOne(OOPS)),'oops');
 // greeting card on Today: Bobo, the daily goal ring and the streak
 function greetHTML(streak){
-  const p=Math.min(1,xp.n/XP_GOAL),hr=new Date().getHours();
+  const p=Math.min(1,xp.n/XP_GOAL),hr=new Date().getHours(),done=Object.keys(day.done).length;
   const hi=hr<12?L('صباح الخير!','Good morning!'):hr<18?L('أهلًا!','Hey there!'):L('مساء الخير!','Good evening!');
   const say=p>=1?L('خلصت هدف النهارده. أي حاجة زيادة بونص!','Daily goal done. Anything more is a bonus!'):xp.n?L(`فاضلك ${XP_GOAL-xp.n} نقطة على هدف النهارده.`,`${XP_GOAL-xp.n} XP to today's goal.`):L('يلا نبدأ؟ كل تمرين بيديك نقط.','Ready? Every exercise earns XP.');
-  return `<div class="greet panel">${mascot(p>=1?'cheer':xp.n?'happy':'wave',96)}
-    <div class="greet-t"><strong>${hi}</strong><p>${say}</p>
-      <div class="greet-stats"><span class="chip-xp" dir="ltr"><b data-xp>${xp.n}</b> / ${XP_GOAL} XP</span><span class="chip-fire">🔥 <b class="en">${streak}</b> ${L('يوم','days')}</span><span class="chip-tot">${L('المجموع','Total')} <b class="en" dir="ltr" data-xpt>${xp.t} XP</b></span></div>
-      <div class="xpbar" role="progressbar" aria-valuemin="0" aria-valuemax="${XP_GOAL}" aria-valuenow="${Math.min(xp.n,XP_GOAL)}"><i style="width:${p*100}%"></i></div></div></div>`;
+  return `<section class="hero-day">
+    <div class="hd-top"><div class="hd-t"><strong>${hi}</strong><p>${say}</p></div>${mascot(p>=1?'cheer':xp.n?'happy':'wave',84)}</div>
+    <div class="hd-goal">
+      <div class="goal-ring" style="--p:${p*100}" role="progressbar" aria-label="${L('هدف النهارده','Daily goal')}" aria-valuemin="0" aria-valuemax="${XP_GOAL}" aria-valuenow="${Math.min(xp.n,XP_GOAL)}"><div><b class="en" data-xp>${xp.n}</b><span class="en" dir="ltr">/ ${XP_GOAL} XP</span></div></div>
+      <div class="hd-stats">
+        <div><b class="en">🔥 ${streak}</b><span>${L('يوم ورا بعض','streak')}</span></div>
+        <div><b class="en">${done}/6</b><span>${L('مهام','tasks')}</span></div>
+        <div><b class="en" dir="ltr" data-xpt>${xp.t} XP</b><span>${L('المجموع','total')}</span></div>
+      </div>
+    </div></section>`;
 }
-console.assert(mascot('cheer').includes('m-cheer')&&greetHTML(0).includes('xpbar'),'mascot');
+console.assert(mascot('cheer').includes('m-cheer')&&greetHTML(0).includes('goal-ring'),'mascot');
 /* =========================================================
    routing
    ========================================================= */
