@@ -989,6 +989,17 @@ main{zoom:var(--zoom,1)}
 .ie-lesson{margin:0;padding-inline-start:20px;display:grid;gap:10px;line-height:1.7}
 @media(max-width:560px){.ie-type{grid-template-columns:1fr}.ie-hero{flex-direction:column;align-items:flex-start}.ie-crit .ie-bar,.ie-skill{grid-template-columns:70px 1fr auto}}
 
+/* fluency plan */
+.fl-hero{background:linear-gradient(135deg,#12A372,#0B7A58)}
+.fl-weeks{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.fl-weeks i{height:8px;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent)}.fl-weeks .done{background:#12A372}.fl-weeks .on{background:#FFC83D}
+.fl-chart{width:100%;height:auto;direction:ltr;color:var(--ink)}
+.fl-ph{display:flex;gap:12px;align-items:center}.fl-ph p{margin:2px 0 0}.fl-line{font-size:20px;font-weight:600;line-height:1.5}
+.fl-clock{font:700 28px/1 ui-monospace,monospace;text-align:center}.fl-clock.ok{color:#12A372}
+.fl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;text-align:center}.fl-stats span{display:grid;font-size:12px;opacity:.85}.fl-stats b{font-size:24px}
+.ie-live .ok{color:#12A372}.ie-live .bad{color:#D93A3A;text-decoration:underline dotted}
+#flTxt{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line,#ccc);background:var(--bg);color:var(--ink);font:16px/1.5 inherit;font-family:inherit}
+.ie-entry.fl{background:#0B7A58;color:#fff}.ie-entry.fl>b{background:#fff;color:#0B7A58}
+
 </style>
 
 <!-- opening animation: Bobo pops in, says hello, the name rises letter by letter; tap to skip -->
@@ -1043,6 +1054,7 @@ main{zoom:var(--zoom,1)}
   <section id="v-watch" hidden></section>
   <section id="v-settings" hidden></section>
   <section id="v-ielts" hidden></section>
+  <section id="v-fluent" hidden></section>
 </div></main>
 
 <script>
@@ -1585,6 +1597,7 @@ function renderToday(){
      <a class="btn big continue" href="#path">${L('كمّل المسار','Continue your route')}</a>
    </div>
    ${(()=>{const bk=lastBook()||recBook()[0],b=bookFor(bk),bp=bookPct(bk),due=dueCards('all').length;return `<div class="quick"><a href="#speak" style="--t:#F2545B"><svg viewBox="0 0 24 24">${ICONS.speak}</svg><b>${L('اتكلم','Speak')}</b><small>${L('قلّد، إملاء، ودنك','Repeat, dictation, ear')}</small></a><a href="#words" style="--t:#12A372"><svg viewBox="0 0 24 24">${ICONS.words}</svg><b>${L('كلمات','Words')}</b><small>${due?L(`${due} للمراجعة`,`${due} to review`):L('كله متراجع','All reviewed')}</small></a><a href="#read/${bk}" style="--t:#E8890C"><svg viewBox="0 0 24 24">${ICONS.more}</svg><b>${lastBook()?L('كمّل قراية','Keep reading'):L('اقرا','Read')}</b><small class="en" dir="ltr">${esc(b[1])}${bp?' · '+bp+'%':''}</small></a><a href="#watch/random" style="--t:#7C4DFF"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><b>${L('اتفرج','Watch')}</b><small>${L('مشهد على مستواك','A scene at your level')}</small></a></div>`})()}
+   <a class="ie-entry fl" href="#fluent"><b>12W</b><span><strong>${fl?L(`خطة الطلاقة: اليوم ${flDay()+1} من ${FL_DAYS}`,`Fluency plan: day ${flDay()+1} of ${FL_DAYS}`):L('اتكلم إنجليزي بطلاقة في ١٢ أسبوع','Speak fluently in 12 weeks')}</strong><small>${fl?tx(flWeek(flDay())):L('٢٠ دقيقة كلام في اليوم','20 minutes of speaking a day')}</small></span></a>
    <a class="ie-entry" href="#ielts"><b>IELTS</b><span><strong>${ie&&ie.diag?L(`خطة IELTS: اليوم ${ieDay()+1}`,`IELTS plan: day ${ieDay()+1}`):L('جهّز نفسك لامتحان IELTS','Get ready for IELTS')}</strong><small>${ie&&ie.diag?L(`مستواك ${fmtB(ieOverall(Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]))))} · هدفك ${fmtB(ie.target)}`,`Level ${fmtB(ieOverall(Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]))))} · target ${fmtB(ie.target)}`):L('اختبار، خطة يومية، واختبار نهائي','A test, a daily plan and a final test')}</small></span></a>
    ${fbUser?'':`<div class="panel" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>${L('سجّل بجوجل عشان تقدمك يتحفظ على كل أجهزتك','Sign in with Google to keep your progress on every device')}</span><button class="gbtn" data-auth="in">${G_ICON}${L('تسجيل الدخول / حساب جديد','Sign in / Sign up')}</button></div>`}
    </div><div class="stack">
@@ -2567,7 +2580,7 @@ $('v-home').addEventListener('click',e=>{
    Until it is filled in, the sign-in button explains that it is not set up yet.
    ========================================================= */
 const FIREBASE_CONFIG={apiKey:'AIzaSyBd_zM8rg6D9x0gtQHk44AQc5uW1kxlBR4',authDomain:'fluent-route-ed587.firebaseapp.com',projectId:'fluent-route-ed587',storageBucket:'fluent-route-ed587.firebasestorage.app',messagingSenderId:'990654544590',appId:'1:990654544590:web:1b0ee75a81abaded8f6e9f'};
-const SYNC_KEYS=['fr-checks','fr-place','fr-srs','fr-day','fr-days','fr-lastTest','fr-lang','fr-accent','fr-lv','fr-map','fr-mapdone','fr-test','fr-read','fr-mywords','fr-lastbook','fr-xp','fr-ielts'];
+const SYNC_KEYS=['fr-checks','fr-place','fr-srs','fr-day','fr-days','fr-lastTest','fr-lang','fr-accent','fr-lv','fr-map','fr-mapdone','fr-test','fr-read','fr-mywords','fr-lastbook','fr-xp','fr-ielts','fr-fluent'];
 const G_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 let fb=null,fbUser=null,pushTimer=null;
 const authHTML=()=>fbUser?`<span class="who">${fbUser.photoURL?`<img src="${esc(fbUser.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc((fbUser.displayName||'').split(' ')[0])}</span><button data-auth="out">${L('خروج','Sign out')}</button></span>`
@@ -2606,7 +2619,7 @@ function mergeData(loc,cld){
     else if(k==='fr-read'){const m={...b};for(const s in a){const x=a[s],y=m[s];m[s]=y?{n:x.n||y.n,ch:Math.max(x.ch||0,y.ch||0),pg:(x.ch||0)===(y.ch||0)?Math.max(x.pg||0,y.pg||0):((x.ch||0)>(y.ch||0)?x.pg:y.pg)||0,done:{...y.done,...x.done}}:x}out[k]=m}
     else if(k==='fr-place'||k==='fr-lastTest')out[k]=later(a,b,'date');
     else if(k==='fr-xp')out[k]=a.d===b.d?{t:Math.max(a.t||0,b.t||0),d:a.d,n:Math.max(a.n||0,b.n||0)}:{...later(a,b,'d'),t:Math.max(a.t||0,b.t||0)};
-    else if(k==='fr-ielts')out[k]=later(a,b,'u');
+    else if(k==='fr-ielts'||k==='fr-fluent')out[k]=later(a,b,'u');
     else if(k==='fr-map')out[k]=later(loc['fr-place'],cld['fr-place'],'date')===loc['fr-place']?a:b; // the map follows the newer test
     else out[k]=a; // settings and an unfinished test: this device's own
   }
@@ -2961,7 +2974,7 @@ let navCount=0;
 window.addEventListener('hashchange',()=>navCount++);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-again]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();renderWatch()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='myLinkForm')return;e.preventDefault();myLink=$('myLinkIn').value.trim();store.set('fr-mylink',myLink);if(location.hash==='#watch/link')renderWatch();else location.hash='#watch/link'});
-const PARENT={read:h=>h.includes('/')?'#read':'#more',watch:()=>'#more',test:()=>'#today',settings:()=>'#today',ielts:h=>h.includes('/')?'#ielts':'#today'};
+const PARENT={read:h=>h.includes('/')?'#read':'#more',watch:()=>'#more',test:()=>'#today',settings:()=>'#today',ielts:h=>h.includes('/')?'#ielts':'#today',fluent:h=>h.includes('/')?'#fluent':'#today'};
 function drawBackbar(v){const b=$('backbar');b.hidden=!PARENT[v];if(!b.hidden)$('backBtn').textContent=L('→ رجوع','← Back')}
 $('backBtn').addEventListener('click',()=>{const v=curView();if(navCount>0){navCount-=2;history.back()}else location.hash=PARENT[v](location.hash)});
 /* =========================================================
@@ -3630,15 +3643,150 @@ function iePractice(v,d,t){
   else ieSpeaking(box,t,fin);
 }
 
+/* ---------- Fluency plan: 12 weeks, 6 days a week, ~20 minutes a day ----------
+   each day: shadow a dialogue (copy the recorded voice), 3 ready-made phrases, then talk freely for a set time
+   that grows week by week; day 6 is a 2-minute check that tracks words per minute, fillers and mistakes.
+   fr-fluent: {u, start, done:{'d:task':1}, hist:[{d,day,wpm,n,fill,err,band}]} */
+// [theme ar, theme en, seconds to talk, [5 daily prompts], check prompt, [[phrase, ar meaning] x6]]
+const FL_WEEKS=[
+ ['عن نفسك','About you',30,['Introduce yourself: your name, age and where you live.','Talk about your family.','Describe your best friend.','What do you do in your free time?','Talk about your favourite food.'],'Tell me about yourself and your life right now.',
+  [["Let me tell you a bit about myself.",'خليني أحكيلك شوية عن نفسي.'],["To be honest,...",'بصراحة،...'],["I'm really into...",'أنا بحب ... جدًا.'],["What I like most is...",'أكتر حاجة بحبها هي...'],["Most of the time,...",'أغلب الوقت،...'],["How about you?",'وانت؟']]],
+ ['يومك','Your day',40,['Describe your morning routine.','What do you usually do after work or school?','Talk about your perfect weekend.','Describe your home.','What do you usually do on Fridays?'],'Describe a normal day in your life from morning to night.',
+  [["First of all,...",'أول حاجة،...'],["After that,...",'بعد كده،...'],["Every now and then,...",'كل فين وفين،...'],["I tend to...",'أنا غالبًا بـ...'],["By the time I...",'على ما ...'],["That's pretty much it.",'هو ده تقريبًا.']]],
+ ['أماكن وأكل','Places and food',45,['Describe your favourite café or restaurant.','Talk about a market or shop you like.','Describe your city to a tourist.','What is a dish everyone should try?','Describe a place where you feel relaxed.'],'Describe a place you love and explain why you love it.',
+  [["It's the kind of place where...",'ده نوع المكان اللي...'],["It's well worth a visit.",'يستاهل تزوره.'],["What I love about it is...",'اللي بحبه فيه هو...'],["It's not far from...",'مش بعيد عن...'],["You can't miss it.",'مش هتتوه عنه.'],["It reminds me of...",'بيفكرني بـ...']]],
+ ['حكايات من الماضي','Past stories',60,['What did you do last weekend?','Talk about your childhood home.','Describe a teacher you remember.','Tell me about a funny thing that happened to you.','Describe your last birthday.'],'Tell me about a day you will never forget.',
+  [["I'll never forget the time...",'عمري ما هنسى لما...'],["It all started when...",'الحكاية بدأت لما...'],["All of a sudden,...",'فجأة،...'],["In the end,...",'في الآخر،...'],["Looking back,...",'لما ببص ورا،...'],["It turned out that...",'طلع إن...']]],
+ ['السفر','Travel',60,['Describe a trip you took.','Where would you like to travel and why?','Talk about a problem you had while travelling.','Do you prefer the beach or the mountains?','Describe the best holiday of your life.'],'Talk about a journey that was special for you.',
+  [["I've always wanted to...",'طول عمري نفسي...'],["It was a once-in-a-lifetime experience.",'تجربة مش بتتكرر.'],["We ended up...",'في الآخر لقينا نفسنا...'],["The best part was...",'أحلى حاجة كانت...'],["If I'm honest,...",'لو هتكلم بصراحة،...'],["I'd love to go back.",'نفسي أرجع تاني.']]],
+ ['شغل ودراسة','Work and study',75,['Describe your job or your studies.','What skills are important in your work or study?','Talk about a colleague or classmate you admire.','Describe a difficult task you finished.','What does a good boss or teacher do?'],'Talk about your work or studies and what you want to achieve.',
+  [["I'm responsible for...",'أنا مسؤول عن...'],["The tricky part is...",'الجزء الصعب هو...'],["I'm getting better at...",'أنا بتحسن في...'],["It takes a lot of...",'محتاج ... كتير.'],["On a typical day,...",'في يوم عادي،...'],["I'm proud of...",'أنا فخور بـ...']]],
+ ['خطط ومستقبل','Plans and the future',90,['What are your plans for next year?','Where do you see yourself in five years?','What new skill do you want to learn?','Describe your dream job.','How will your city change in the future?'],'Talk about your goals and how you plan to reach them.',
+  [["I'm planning to...",'أنا ناوي...'],["I'm hoping to...",'أتمنى إني...'],["Sooner or later,...",'إن آجلًا أو عاجلًا،...'],["The first step is...",'أول خطوة هي...'],["If everything goes well,...",'لو كل حاجة مشيت كويس،...'],["We'll see how it goes.",'هنشوف هتمشي إزاي.']]],
+ ['رأيك','Your opinion',90,['Is social media good or bad for young people?','Should children have phones?','Is it better to live in a city or a village?','Are video games a waste of time?','Should everyone learn to cook?'],'What is something you strongly believe in, and why?',
+  [["In my opinion,...",'في رأيي،...'],["I see your point, but...",'فاهم قصدك، بس...'],["That depends on...",'ده يعتمد على...'],["The main reason is...",'السبب الأساسي هو...'],["On the one hand,... on the other hand,...",'من ناحية... ومن ناحية تانية...'],["I couldn't agree more.",'موافق جدًا.']]],
+ ['مشاكل ونصايح','Problems and advice',105,['Give advice to someone who cannot sleep.','How can people save money?','What should a new student do in the first week?','How do you deal with stress?','Give advice to someone learning English.'],'Describe a problem you solved and what you learned from it.',
+  [["If I were you, I'd...",'لو مكانك كنت...'],["Have you tried...?",'جربت ...؟'],["It might help to...",'ممكن يفيد إنك...'],["The thing is,...",'الموضوع إن...'],["It's not the end of the world.",'مش نهاية الدنيا.'],["Easier said than done.",'الكلام سهل والفعل صعب.']]],
+ ['مقارنات','Comparing',120,['Compare life now with life twenty years ago.','Compare learning online and in a classroom.','Compare two cities you know.','Is it better to work alone or in a team?','Compare books and films.'],'Compare two ways of living and say which one you prefer.',
+  [["Compared to...,",'بالمقارنة بـ...'],["Whereas...",'في حين إن...'],["Both of them...",'الاتنين...'],["The biggest difference is...",'أكبر فرق هو...'],["It's much more... than...",'أكتر بكتير من...'],["At the end of the day,...",'في الآخر خالص،...']]],
+ ['لو...','What if...',120,['What would you do if you won a lot of money?','If you could live anywhere, where would it be?','What would you change about your school or job?','If you could meet anyone, who would it be?','What would you do with an extra hour every day?'],'If you could change one thing in the world, what would it be and why?',
+  [["If I had the chance,...",'لو جاتلي الفرصة،...'],["I'd probably...",'غالبًا كنت هـ...'],["Imagine if...",'تخيل لو...'],["It would be amazing to...",'هيبقى رهيب إني...'],["I wish I could...",'نفسي أقدر...'],["Who knows?",'مين عارف؟']]],
+ ['نقاش','Discussion',150,['Should university be free for everyone?','Is technology making people lonely?','Should people work four days a week?','Is it important to keep old traditions?','Will robots take our jobs?'],'Talk about a big change in the world today and what you think about it.',
+  [["There's no doubt that...",'مفيش شك إن...'],["Some people argue that...",'فيه ناس بتقول إن...'],["Having said that,...",'ومع ذلك،...'],["Let me put it this way:",'خليني أقولها كده:'],["What it comes down to is...",'الموضوع كله في...'],["To sum up,...",'باختصار،...']]],
+];
+// 'like' and 'so' are left out: transcripts have no commas, so 'I like tea' would count as a filler
+const FL_FILL=['um','uh','er','erm','hmm','you know','i mean'];
+let fl=store.get('fr-fluent',null);
+const saveFl=()=>{fl.u=new Date().toISOString();store.set('fr-fluent',fl)};
+const FL_DAYS=FL_WEEKS.length*6;
+const flDay=()=>{for(let d=0;d<FL_DAYS;d++)if(flTasks(d).some(t=>!fl.done[d+':'+t]))return d;return FL_DAYS-1};
+const flTasks=d=>d%6===5?['check']:['shadow','phrases','talk'];
+const flWeek=d=>FL_WEEKS[Math.floor(d/6)];
+function flFillers(w){const j=' '+w.join(' ')+' ';return FL_FILL.reduce((n,f)=>n+(j.split(' '+f+' ').length-1),0)}
+console.assert(flFillers(['um','i','like','you','know','this','like'])===2&&flTasks(5)[0]==='check'&&flTasks(0).length===3,'fluency plan basics');
+
+function renderFluent(){
+  const v=$('v-fluent'),h=location.hash.slice(1).split('/');clearInterval(ieTimer);
+  if(!fl)return flIntro(v);
+  if(h[1]==='do')return flDo(v,+h[2],h[3]);
+  const d=flDay(),wk=flWeek(d),w=Math.floor(d/6),last=fl.hist.at(-1),first=fl.hist[0];
+  v.innerHTML=`<div class="stack">
+   <div class="ie-hero fl-hero"><div><small>${L(`الأسبوع ${w+1} من ${FL_WEEKS.length}`,`Week ${w+1} of ${FL_WEEKS.length}`)}</small><h1>${L('خطة الطلاقة','Fluency plan')}</h1><p>${L('الموضوع: ','Topic: ')}${tx(wk)} · ${L(`اتكلم ${wk[2]} ثانية`,`talk for ${wk[2]} seconds`)}</p></div>
+    <div class="ie-big"><b class="en">${last?Math.round(last.wpm):'–'}</b><span>${L('كلمة في الدقيقة','words a minute')}</span></div></div>
+   <div class="fl-weeks" aria-label="${L('الأسابيع','Weeks')}">${FL_WEEKS.map((x,i)=>`<i class="${i<w?'done':i===w?'on':''}" title="${tx(x)}"></i>`).join('')}</div>
+   ${fl.hist.length?`<div class="panel"><p class="label">${L('تقدمك في اختبارات الطلاقة','Your fluency checks')}</p>${flChart()}
+     <p class="muted" style="font-size:13px">${first&&last&&fl.hist.length>1?L(`من ${Math.round(first.wpm)} لـ ${Math.round(last.wpm)} كلمة في الدقيقة. الهدف ١٢٠ أو أكتر من غير كلمات حشو كتير.`,`From ${Math.round(first.wpm)} to ${Math.round(last.wpm)} words a minute. The goal is 120+ with few fillers.`):L('كل أسبوع هتعمل اختبار دقيقتين ونقارن.','Every week a two-minute check, and we compare.')}</p></div>`:''}
+   <div class="sec-head"><h2>${L(`مهام اليوم ${d+1}`,`Day ${d+1}`)}</h2><small>${L('حوالي ٢٠ دقيقة','about 20 minutes')}</small></div>
+   <ul class="tasks">${flTasks(d).map(t=>{const dn=!!fl.done[d+':'+t],nm={shadow:[L('قلّد الحوار','Shadow a dialogue'),L('اسمع الجملة وقولها بنفس الطريقة','Hear each line, say it the same way')],phrases:[L('عبارات جاهزة','Ready-made phrases'),L('٣ عبارات تخلي كلامك يمشي','3 phrases that keep you talking')],talk:[L(`اتكلم ${wk[2]} ثانية`,`Talk for ${wk[2]} seconds`),L('من غير ما توقف ولا تترجم في دماغك','No stopping, no translating in your head')],check:[L('اختبار الطلاقة','Fluency check'),L('دقيقتين كلام، ونقيس سرعتك وأخطاءك','Two minutes, we measure speed and mistakes')]}[t];
+     return `<li class="task ${dn?'done':''}"><span class="tick">${tick}</span><span><span class="t-title">${nm[0]}</span><span class="t-sub">${nm[1]}</span></span><a class="btn ${dn?'ghost':''}" href="#fluent/do/${d}/${t}">${dn?L('تاني','Again'):L('ابدأ','Start')}</a></li>`}).join('')}</ul>
+   <div class="panel"><p class="label">${L('ليه الخطة دي بتنفع؟','Why this works')}</p><ul class="ie-lesson">
+    <li>${L('التقليد (shadowing) بيعلّم بُقك النطق والإيقاع من غير ما تفكر.','Shadowing trains your mouth on sounds and rhythm without thinking.')}</li>
+    <li>${L('العبارات الجاهزة بتملأ الوقفات بدل "إممم"، وده سر الطلاقة.','Ready-made phrases fill pauses instead of "um". That is the secret of fluency.')}</li>
+    <li>${L('الكلام الحر كل يوم، والوقت بيزيد شوية بشوية لحد ٣ دقايق.','Free talk every day, with the time growing to three minutes.')}</li></ul></div>
+   <button class="btn ghost" data-flreset>${L('ابدأ الخطة من الأول','Restart the plan')}</button></div>`;
+}
+function flChart(){
+  const H=fl.hist.slice(-12),W=300,h=110,mx=Math.max(140,...H.map(x=>x.wpm)),x=i=>20+i*(W-30)/Math.max(1,H.length-1),y=v=>h-8-v/mx*(h-20);
+  return `<svg class="fl-chart" viewBox="0 0 ${W} ${h+16}" role="img" aria-label="words per minute"><line x1="20" x2="${W}" y1="${y(120)}" y2="${y(120)}" stroke="#12A372" stroke-dasharray="4 4"/><text x="${W}" y="${y(120)-4}" font-size="9" text-anchor="end" fill="#12A372">120</text>
+   <polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" points="${H.map((p,i)=>x(i)+','+y(p.wpm)).join(' ')}"/>
+   ${H.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.wpm)}" r="4" fill="var(--accent)"/><text x="${x(i)}" y="${h+12}" font-size="9" text-anchor="middle" fill="currentColor">${L('أ','W')}${Math.floor(p.day/6)+1}</text>`).join('')}</svg>`;
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-flreset]')&&confirm(L('هتبدأ الخطة من الأول؟ نتايجك القديمة هتتمسح.','Restart the plan? Old results will be deleted.'))){fl=null;store.set('fr-fluent',null);renderFluent()}});
+function flIntro(v){
+  v.innerHTML=`<div class="stack"><div class="ie-hero fl-hero"><div><small>${L('١٢ أسبوع','12 weeks')}</small><h1>${L('اتكلم إنجليزي بطلاقة','Speak English fluently')}</h1>
+   <p>${L('٢٠ دقيقة في اليوم. هتقلّد ناس بتتكلم، تحفظ عبارات جاهزة، وتتكلم لوحدك وقت أطول كل أسبوع لحد ما الكلام يطلع من غير تفكير.','20 minutes a day. Copy real speakers, learn ready-made phrases, and talk a little longer every week until it comes out without thinking.')}</p></div>${mascot('wave',90)}</div>
+   <div class="panel"><ul class="ie-list"><li>🎧 ${L('قلّد الحوار: اسمع، وقول نفس الجملة بنفس الإيقاع','Shadowing: hear a line, say it with the same rhythm')}</li><li>💬 ${L('عبارات جاهزة تملأ بيها الوقفات','Phrases that fill the pauses')}</li><li>🎙 ${L('كلام حر من ٣٠ ثانية لحد ٣ دقايق','Free talk from 30 seconds to 3 minutes')}</li><li>📈 ${L('اختبار كل أسبوع يقيس سرعتك وكلمات الحشو والأخطاء','A weekly check of speed, fillers and mistakes')}</li></ul></div>
+   ${SR?'':`<p class="note">${L('المايك مش متاح هنا، فهتكتب اللي كنت هتقوله. الأحسن تفتح الموقع من Chrome عشان تتكلم بصوتك.','The mic is not available here, so you will type. Open the site in Chrome to use your voice.')}</p>`}
+   <button class="btn big wide" data-flstart>${L('يلا نبدأ','Let\'s start')}</button></div>`;
+  v.querySelector('[data-flstart]').onclick=()=>{fl={start:today(),done:{},hist:[]};saveFl();renderFluent()};
+}
+function flMark(d,t,extra){fl.done[d+':'+t]=1;if(extra)fl.hist.push({...extra,d:today(),day:d});saveFl();addXP(t==='check'?20:10,{msg:t==='check'?L('اختبار الأسبوع خلص!','Weekly check done!'):L('برافو!','Nice one!')})}
+function flDo(v,d,t){
+  if(!fl||!flTasks(d).includes(t)){location.hash='fluent';return}
+  const wk=flWeek(d),back=`<a class="btn big wide" href="#fluent">${L('رجوع للخطة','Back to the plan')}</a>`;
+  if(t==='phrases'){
+    const ph=[0,1,2].map(i=>wk[5][(d%6*3+i)%6]);
+    v.innerHTML=`<div class="stack"><h1 class="st">${L('عبارات جاهزة','Ready-made phrases')}</h1><p class="muted">${L('اسمع كل عبارة وقولها بصوت عالي ٣ مرات، وبعدين قول جملة كاملة بيها عن نفسك.','Hear each phrase, say it aloud three times, then make your own sentence with it.')}</p>
+     ${ph.map(([e,a],i)=>`<div class="panel fl-ph"><button class="btn ghost" data-flsay="${i}" aria-label="${L('اسمع','Listen')}">🔊</button><div><b dir="ltr" class="ltr">${esc(e)}</b><p class="muted">${a}</p></div></div>`).join('')}
+     <button class="btn big wide" data-fldone>${L('قلتهم ✓','I said them ✓')}</button></div>`;
+    v.querySelectorAll('[data-flsay]').forEach(b=>b.onclick=()=>say(ph[+b.dataset.flsay][0].replace(/\.\.\./g,'')));
+    v.querySelector('[data-fldone]').onclick=e=>{flMark(d,t);e.target.outerHTML=back};return;
+  }
+  if(t==='shadow'){
+    const lv=Math.min(5,Math.floor(d/6/2)),pool=DIALOGS.filter(x=>x[0]===lv).concat(DIALOGS.filter(x=>x[0]===Math.max(0,lv-1))),dl=pool[d%pool.length][1];
+    let li=0,scores=[];
+    const draw=()=>{const [n,s]=dl[li];
+      v.innerHTML=`<div class="stack"><h1 class="st">${L('قلّد الحوار','Shadow the dialogue')}</h1><p class="muted">${L(`جملة ${li+1} من ${dl.length}. اسمعها، وقولها بنفس السرعة والنغمة.`,`Line ${li+1} of ${dl.length}. Hear it, then say it with the same speed and tune.`)}</p>
+       <div class="panel"><p class="label">${n}</p><p dir="ltr" class="ltr fl-line">${esc(s)}</p><button class="btn ghost" data-flplay>▶ ${L('اسمع','Listen')}</button></div>
+       ${SR?`<button class="btn big wide" data-flrec>🎙 ${L('قولها','Say it')}</button>`:`<button class="btn big wide" data-flnext>${L('قلتها، اللي بعدها','Said it, next')}</button>`}<p class="ie-live" dir="ltr"></p><div class="fl-res"></div></div>`;
+      const pl=()=>playLines([dl[li]],{rate:.92});v.querySelector('[data-flplay]').onclick=pl;pl();
+      const nx=()=>{if(++li<dl.length)draw();else{const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length*100):null;flMark(d,t);
+        v.querySelector('.fl-res').innerHTML=`<p class="lt-ok">${avg==null?L('خلصت الحوار!','Dialogue done!'):L(`نطقت ${avg}% من الكلمات صح.`,`You said ${avg}% of the words clearly.`)}</p>`+back;v.querySelectorAll('[data-flrec],[data-flnext]').forEach(b=>b.remove())}};
+      const fn=v.querySelector('[data-flnext]');if(fn)fn.onclick=nx;
+      const rb=v.querySelector('[data-flrec]');if(rb)rb.onclick=()=>{if(sp.rec){stopRec();return}const live=v.querySelector('.ie-live');let heard='';rb.textContent='■ '+L('خلصت','Done');
+        sp.rec=listen({onText:x=>{heard=x;live.textContent=x},onError:c=>{if(c!=='no-speech'&&c!=='aborted')toast(micMsg(c))},onEnd:()=>{sp.rec=null;
+          const hits=matchWords(toWords(s),toWords(heard)),pct=hits.filter(Boolean).length/hits.length;scores.push(pct);
+          live.innerHTML=toWords(s).map((w,i)=>`<span class="${hits[i]?'ok':'bad'}">${esc(w)}</span>`).join(' ');
+          rb.textContent=pct>=.6?L('حلو! اللي بعدها','Good! Next'):L('جرّب تاني','Try again');rb.onclick=pct>=.6?nx:()=>draw()}})};
+    };draw();return;
+  }
+  // free talk and the weekly check share one screen
+  const chk=t==='check',secs=chk?120:wk[2],q=chk?wk[4]:wk[3][d%6];
+  v.innerHTML=`<div class="stack"><h1 class="st">${chk?L('اختبار الطلاقة','Fluency check'):L(`اتكلم ${secs} ثانية`,`Talk for ${secs} seconds`)}</h1>
+   <div class="panel ie-askq"><p dir="ltr" class="ltr"><b>${esc(q)}</b></p><button class="btn ghost" data-flq>🔊 ${L('اسمع السؤال','Hear the question')}</button></div>
+   <p class="note">${L('ماتوقفش عشان تدور على كلمة. لو مش عارفها قولها بطريقة تانية. واستخدم عبارات الأسبوع: ','Do not stop to search for a word: say it another way. Use this week\'s phrases: ')}<span dir="ltr">${wk[5].slice(0,3).map(p=>esc(p[0])).join(' · ')}</span></p>
+   <div class="fl-clock" dir="ltr">0:00 / ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</div>
+   ${SR?`<button class="btn big wide" data-flgo>🎙 ${L('ابدأ الكلام','Start talking')}</button><p class="ie-live" dir="ltr"></p>`:`<textarea id="flTxt" dir="ltr" rows="8" placeholder="Type what you would say..."></textarea><button class="btn big wide" data-flgo>${L('خلصت','Done')}</button>`}
+   <div class="fl-res"></div></div>`;
+  v.querySelector('[data-flq]').onclick=()=>say(q);
+  const clock=v.querySelector('.fl-clock'),go=v.querySelector('[data-flgo]');
+  const finish=async(text,used)=>{
+    go.remove();const w=ieWords(text),n=w.length;if(n<5){v.querySelector('.fl-res').innerHTML=`<p class="note">${L('ماسمعتش كلام كفاية. جرّب تاني.','Not enough speech. Try again.')}</p><button class="btn wide" data-flagain>${L('تاني','Again')}</button>`;v.querySelector('[data-flagain]').onclick=()=>flDo(v,d,t);return}
+    v.querySelector('.fl-res').innerHTML=`<p class="muted">${L('بيصحّح...','Marking...')}</p>`;
+    const fix=text.replace(/\bi\b/g,'I'),ms=await ltCheck(fix,true),fill=flFillers(w),wpm=used>=5?n/(used/60):null,r=estSpeaking(text,used,secs*2,ms?ms.length:null);
+    flMark(d,t,chk?{wpm:wpm||0,n,fill,err:ms?ms.length:null,band:r.band}:null);
+    v.querySelector('.fl-res').innerHTML=`<div class="panel"><div class="fl-stats"><span><b class="en">${n}</b>${L('كلمة','words')}</span>${wpm?`<span><b class="en">${Math.round(wpm)}</b>${L('كلمة/دقيقة','words/min')}</span>`:''}<span><b class="en">${fill}</b>${L('كلمة حشو','fillers')}</span><span><b class="en">${ms?ms.length:'–'}</b>${L('غلطة','mistakes')}</span></div>
+     <p class="muted" style="font-size:13px">${wpm&&wpm<90?L('حاول تتكلم أسرع شوية ومن غير وقفات طويلة. الطبيعي ١٢٠-١٥٠ كلمة في الدقيقة.','Try to speak a bit faster with fewer long pauses. Natural speech is 120-150 words a minute.'):''} ${fill>3?L('قلّل "um" و"you know": بدلهم استخدم عبارة من عبارات الأسبوع.','Cut down "um" and "you know": use one of this week\'s phrases instead.'):''}</p></div>
+     <div class="panel"><p class="label">${L('اللي قلته','What you said')}</p>${ltHTML(fix,ms)}</div>${back}`;
+  };
+  if(!SR){go.onclick=()=>{const tx2=v.querySelector('#flTxt').value;v.querySelector('#flTxt').readOnly=true;finish(tx2,0)};return}
+  go.onclick=()=>{
+    if(sp.rec){stopRec();return}
+    const live=v.querySelector('.ie-live'),t0=Date.now();let txt='';go.textContent='■ '+L('خلصت','Done');go.classList.add('rec');
+    clearInterval(ieTimer);ieTimer=setInterval(()=>{if(!document.body.contains(clock)){clearInterval(ieTimer);return}const s=Math.floor((Date.now()-t0)/1000);clock.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} / ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;clock.classList.toggle('ok',s>=secs);if(s>=secs+5)stopRec()},500);
+    sp.rec=listen({continuous:true,onText:x=>{txt=x;live.textContent=x},onError:c=>{if(c!=='no-speech'&&c!=='aborted')toast(micMsg(c))},onEnd:()=>{sp.rec=null;clearInterval(ieTimer);finish(txt,(Date.now()-t0)/1000)}});
+  };
+}
+
 /* =========================================================
    routing
    ========================================================= */
-const VIEWS=['home','today','path','speak','words','more','test','read','watch','settings','ielts'];
+const VIEWS=['home','today','path','speak','words','more','test','read','watch','settings','ielts','fluent'];
 let shown=null;
 // new visitors land on the landing page; returning learners go straight to Today
 const hasProgress=()=>!!place||Object.keys(checks).length>0||Object.keys(srs).length>0||!!store.get('fr-lastTest',null);
 const curView=()=>{const h=location.hash.slice(1).split('/')[0];return VIEWS.includes(h)?h:'home'};
-function markNav(){const v=['read','watch'].includes(curView())?'more':curView();const at=document.querySelector('.app-title'),nv=NAV.find(n=>n[0]===v);if(at)at.textContent=nv?L(nv[1],nv[2]):{test:L('اختبار المستوى','Level test'),settings:L('الإعدادات','Settings'),ielts:'IELTS'}[v]||'Fluent Route';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function markNav(){const v=['read','watch'].includes(curView())?'more':curView();const at=document.querySelector('.app-title'),nv=NAV.find(n=>n[0]===v);if(at)at.textContent=nv?L(nv[1],nv[2]):{test:L('اختبار المستوى','Level test'),settings:L('الإعدادات','Settings'),ielts:'IELTS',fluent:L('خطة الطلاقة','Fluency plan')}[v]||'Fluent Route';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 function route(){
   const v=curView();
   if(isApp&&v==='home'){location.replace('#today');return} // the app has no landing page
@@ -3646,7 +3794,7 @@ function route(){
   document.body.classList.toggle('on-home',v==='home');
   if(v!=='speak')stopRec();
   if(v!=='read')rdStop();
-  if(v!=='ielts'){clearInterval(ieTimer);try{if(curPlay)curPlay.finish(false)}catch(_){}}
+  if(v!=='ielts'&&v!=='fluent'){clearInterval(ieTimer);try{if(curPlay)curPlay.finish(false)}catch(_){}}
   if($('sheet')&&!$('sheet').hidden)closeSheet(); // a link inside a lesson goes to another screen
   // only the screen in view is in the page (one h1 per screen, less work); the others are emptied
   VIEWS.forEach(x=>{const el=$('v-'+x);el.hidden=x!==v;if(x!==v)el.innerHTML=''});
@@ -3655,9 +3803,9 @@ function route(){
   markNav();gate();if(shown!==null)window.scrollTo(0,0);shown=v;
 }
 // each screen draws itself only while it is the one in view
-const DRAW={home:renderHome,today:renderToday,path:renderPath,speak:renderSpeak,words:renderWords,more:renderMore,test:renderTest,read:renderRead,watch:renderWatch,settings:renderSettings,ielts:renderIelts};
+const DRAW={home:renderHome,today:renderToday,path:renderPath,speak:renderSpeak,words:renderWords,more:renderMore,test:renderTest,read:renderRead,watch:renderWatch,settings:renderSettings,ielts:renderIelts,fluent:renderFluent};
 const onlyIf=(k,f)=>(...a)=>{if(curView()===k)return f(...a)};
-renderHome=onlyIf('home',renderHome);renderToday=onlyIf('today',renderToday);renderPath=onlyIf('path',renderPath);renderWords=onlyIf('words',renderWords);renderSpeak=onlyIf('speak',renderSpeak);renderMore=onlyIf('more',renderMore);renderTest=onlyIf('test',renderTest);renderRead=onlyIf('read',renderRead);renderWatch=onlyIf('watch',renderWatch);renderSettings=onlyIf('settings',renderSettings);renderIelts=onlyIf('ielts',renderIelts);
+renderHome=onlyIf('home',renderHome);renderToday=onlyIf('today',renderToday);renderPath=onlyIf('path',renderPath);renderWords=onlyIf('words',renderWords);renderSpeak=onlyIf('speak',renderSpeak);renderMore=onlyIf('more',renderMore);renderTest=onlyIf('test',renderTest);renderRead=onlyIf('read',renderRead);renderWatch=onlyIf('watch',renderWatch);renderSettings=onlyIf('settings',renderSettings);renderIelts=onlyIf('ielts',renderIelts);renderFluent=onlyIf('fluent',renderFluent);
 function renderAll(){renderShell();route()}
 window.addEventListener('hashchange',route);
 renderAll();
