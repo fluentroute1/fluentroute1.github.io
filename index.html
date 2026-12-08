@@ -925,6 +925,61 @@ body.gated{overflow:hidden}
 .gate-in small{color:rgba(255,255,255,.7);font-size:12.5px}
 .gate-lang{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:99px;padding:6px 16px;font-size:14px}
 
+/* sign-in v5: a moving stage with Bobo, then a white card */
+#gate{background:#0D1233;padding:0;display:flex;flex-direction:column;place-items:initial}
+.gate-stage{position:relative;flex:1;min-height:300px;display:grid;place-items:center;overflow:hidden}
+.gs-blob{position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(60px);opacity:.55}
+.gs-blob.a{background:#4352F0;top:-80px;inset-inline-start:-90px;animation:gsdrift 9s ease-in-out infinite alternate}
+.gs-blob.b{background:#FFC83D;opacity:.25;bottom:-120px;inset-inline-end:-80px;animation:gsdrift 11s ease-in-out infinite alternate-reverse}
+@keyframes gsdrift{to{transform:translate(40px,30px) scale(1.15)}}
+.gs-bobo{position:relative;z-index:2;animation:gsfloat 3.2s ease-in-out infinite}
+.gs-bobo.hop .mascot{animation:gshop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gsfloat{50%{transform:translateY(-12px)}}
+@keyframes gshop{0%{transform:scale(1)}40%{transform:scale(1.08,.92) translateY(4px)}70%{transform:scale(.96,1.06) translateY(-10px)}100%{transform:none}}
+.gs-say{position:absolute;z-index:3;top:14%;inset-inline-end:8%;margin:0;max-width:62%;padding:10px 16px;border-radius:18px 18px 18px 4px;background:#fff;color:#121935;font:700 15px/1.3 var(--f-display);direction:ltr;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.gs-say.in{animation:gssay .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes gssay{from{opacity:0;transform:translateY(8px) scale(.8)}}
+.gs-chip{position:absolute;z-index:1;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.85);font-size:13px;direction:ltr;white-space:nowrap;animation:gschip 7s ease-in-out infinite}
+.gs-chip.c0{top:12%;inset-inline-start:6%}.gs-chip.c1{top:34%;inset-inline-start:2%;animation-delay:-2s}.gs-chip.c2{bottom:18%;inset-inline-start:8%;animation-delay:-4s}
+.gs-chip.c3{bottom:8%;inset-inline-end:10%;animation-delay:-1s}.gs-chip.c4{top:44%;inset-inline-end:3%;animation-delay:-5s}.gs-chip.c5{bottom:32%;inset-inline-end:6%;animation-delay:-3s;opacity:.7}
+@keyframes gschip{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.gate-card{position:relative;z-index:3;background:var(--surface,#fff);color:var(--ink);border-radius:30px 30px 0 0;padding:28px 22px max(22px,env(safe-area-inset-bottom));display:grid;gap:12px;justify-items:center;text-align:center;box-shadow:0 -12px 40px rgba(0,0,0,.25);animation:rise .55s var(--ease) both}
+.gate-card h1{margin:0;font:800 clamp(26px,7vw,34px)/1.15 var(--f-display)}.gate-card h1 span{color:var(--accent)}
+.gate-card>p{margin:0;color:var(--muted);font-size:15px;max-width:34ch}
+.gate-card small{color:var(--muted);font-size:12.5px}
+.gate-card .gate-lang{border-color:var(--line);color:var(--muted)}
+.gate-card.solo{margin:auto;width:min(460px,calc(100% - 28px));border-radius:28px;padding:26px 20px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#gate:has(.solo){justify-content:center;background:radial-gradient(80% 50% at 50% 0%,#232B7A,#0D1233)}
+/* Google's own button style: white, thin grey border, the four-colour G, medium weight */
+.g-google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:400px;height:52px;border-radius:99px;border:1px solid #747775;background:#fff;color:#1F1F1F;font:600 16px/1 'Roboto',system-ui,sans-serif;cursor:pointer;transition:background .2s,box-shadow .2s}
+.g-google:hover{background:#F8F9FA;box-shadow:0 1px 3px rgba(60,64,67,.3)}.g-google:active{background:#EEF0F1}
+.g-google .g-ic{display:grid;width:22px;height:22px}.g-google svg{width:22px;height:22px}
+:root[data-theme="dark"] .g-google,.dark .g-google{background:#131314;border-color:#8E918F;color:#E3E3E3}
+@media (min-width:900px){#gate{flex-direction:row}.gate-stage{min-height:100vh}.gs-bobo .mascot{--s:280px!important}.gs-say{font-size:20px;top:22%;inset-inline-end:16%}.gs-chip{font-size:15px}.gate-card{width:440px;border-radius:0;justify-content:center;align-content:center;box-shadow:none}}
+.start-opt{position:relative;display:grid;gap:4px;width:100%;text-align:start;padding:16px 18px;border-radius:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font:inherit;cursor:pointer;transition:transform .15s,border-color .2s}
+.start-opt:active{transform:scale(.98)}.start-opt b{font-size:17px}.start-opt span{font-size:14px;color:var(--muted)}
+.start-opt.main{border-color:var(--accent);background:var(--accent-soft)}.start-opt em{position:absolute;top:12px;inset-inline-end:14px;font-style:normal;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--accent);color:#fff}
+.lv-picks{display:grid;gap:8px;width:100%;max-height:52vh;overflow-y:auto}
+.lv-pick{display:flex;gap:12px;align-items:center;text-align:start;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.lv-pick b{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--sunk);font-size:15px}.lv-pick span{font-size:14px}
+.lv-pick[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}.lv-pick[aria-pressed=true] b{background:var(--accent);color:#fff}
+.carry{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,#F2A93B 16%,var(--surface));border:1px solid color-mix(in srgb,#F2A93B 45%,transparent)}
+.carry p{margin:0;display:grid;gap:2px}.carry span{font-size:13.5px;color:var(--muted)}
+.passed{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}.passed span{display:flex;gap:4px;align-items:center;padding:5px 11px 5px 8px;border-radius:99px;background:color-mix(in srgb,#12A372 15%,transparent);color:#0B7A58}
+.passed svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3}.passed small{color:var(--muted)}
+/* phone tab bar v5: a floating dock, the current tab is a filled pill */
+@media (max-width:759px){
+  nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);box-shadow:0 12px 32px rgba(18,25,53,.18),0 2px 6px rgba(18,25,53,.08)}
+  nav a{gap:3px;padding:7px 0 6px;border-radius:18px;font-size:10.5px;font-weight:600;transition:color .2s,background .25s}
+  nav a svg{width:24px;height:24px;padding:0;border-radius:0;background:none!important}
+  nav a[aria-current="page"]{color:#fff;background:var(--accent);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 45%,transparent);animation:navpop .4s cubic-bezier(.3,1.5,.5,1)}
+  nav a[aria-current="page"] svg{stroke:#fff;stroke-width:2.2}
+  nav a:active{transform:scale(.94)}
+  main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+}
+@keyframes navpop{from{transform:scale(.85)}}
+@media (prefers-reduced-motion:reduce){.gs-bobo,.gs-chip,.gs-blob,nav a[aria-current="page"]{animation:none!important}}
+
 /* settings */
 .set-group{background:var(--surface);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
 .set-group h2{font-size:13px;font-weight:700;color:var(--muted);padding:14px 16px 4px;margin:0}
@@ -1453,6 +1508,42 @@ function say(text,opts={}){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,{slow:!!b.dataset.slow,accent:b.dataset.accent})});
 
 /* speech in */
+// Android app: the WebView has neither speechSynthesis nor SpeechRecognition, so look-alikes run Android's own
+// text-to-speech and recogniser through Capacitor plugins; every caller below stays unchanged.
+const CapP=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?window.Capacitor.Plugins:null;
+if(CapP&&CapP.SpeechRecognition&&!window.SpeechRecognition&&!window.webkitSpeechRecognition){
+  const N=CapP.SpeechRecognition;let perm=null;
+  // never await or return the plugin proxy itself: its .then would be sent to Android as a method call
+  const askPerm=async()=>{if(!perm)perm=(async()=>{const p=await N.checkPermissions();if(p.speechRecognition==='granted')return true;return (await N.requestPermissions()).speechRecognition==='granted'})().catch(()=>false);const ok=await perm;if(!ok)perm=null;return ok};
+  window.SpeechRecognition=class{
+    constructor(){this.lang='en-US';this.continuous=false;this.interimResults=true;this.onresult=this.onend=this.onerror=null;this.hs=[];this.done=false;this.user=false;this.last=''}
+    emit(t,fin){this.onresult&&this.onresult({resultIndex:0,results:[Object.assign([{transcript:t}],{isFinal:fin})]})}
+    async start(){try{
+      if(!(await N.available()).available)return this.fail('language-not-supported');
+      if(!(await askPerm()))return this.fail('not-allowed');
+      if(this.done)return;
+      this.hs.push(await N.addListener('partialResults',({matches})=>{if(!this.done&&matches&&matches.length){this.last=matches[0];this.emit(this.last,false);this.idle()}}));
+      // Android stops after a pause; the final words arrive a moment later
+      this.hs.push(await N.addListener('listeningState',({status})=>{if(this.done||status!=='stopped')return;clearTimeout(this.t);this.t=setTimeout(()=>this.segEnd(),900)}));
+      await this.run()}catch(e){this.fail('network')}}
+    async run(){this.last='';this.idle();await N.start({language:this.lang,maxResults:1,partialResults:true,popup:false})}
+    idle(){clearTimeout(this.it);this.it=setTimeout(()=>this.segEnd(),7000)}
+    segEnd(){if(this.done)return;clearTimeout(this.it);if(this.last)this.emit(this.last,true);this.last='';
+      // continuous talk (the 2-minute tasks): start the next stretch right away
+      if(this.continuous&&!this.user)N.stop().catch(()=>{}).then(()=>{if(!this.done)this.run().catch(()=>this.finish())});else this.finish()}
+    fail(c){if(this.done)return;this.onerror&&this.onerror({error:c});this.finish()}
+    finish(){if(this.done)return;this.done=true;clearTimeout(this.t);clearTimeout(this.it);this.hs.forEach(x=>x.remove());this.hs=[];N.stop().catch(()=>{});this.onend&&this.onend()}
+    stop(){this.user=true;if(this.last){this.emit(this.last,true);this.last=''}this.finish()}
+    abort(){this.onend=this.onresult=this.onerror=null;this.finish()}
+  };
+}
+if(CapP&&CapP.TextToSpeech&&!('speechSynthesis' in window)){
+  const T=CapP.TextToSpeech;let q=[],busy=false,gen=0;
+  window.SpeechSynthesisUtterance=function(t){this.text=t;this.lang='en-US';this.rate=1;this.pitch=1;this.voice=null};
+  const next=()=>{if(busy||!q.length)return;const u=q.shift(),g=gen;busy=true;u.onstart&&u.onstart({});
+    T.speak({text:u.text,lang:u.lang||'en-US',rate:u.rate||1,pitch:u.pitch||1,category:'playback'}).then(()=>{if(g!==gen)return;busy=false;u.onend&&u.onend({});next()},()=>{if(g!==gen)return;busy=false;u.onerror&&u.onerror({error:'synthesis-failed'});next()})};
+  window.speechSynthesis={speak(u){q.push(u);next()},cancel(){gen++;q=[];busy=false;T.stop().catch(()=>{})},getVoices:()=>[],pause(){},resume(){},addEventListener(){},removeEventListener(){}};
+}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function listen({continuous=false,onText,onEnd,onError}){
   const r=new SR();r.lang=accentLang();r.interimResults=true;r.continuous=continuous;r.maxAlternatives=1;
@@ -1557,7 +1648,8 @@ console.assert(streakFrom(['2026-11-03','2026-11-04'],'2026-11-04')===2&&streakF
 const pick=(t,lv)=>{const l=forLevel(t,lv);return l.length?l[dayNum%l.length]:null};
 const resLink=r=>r?`<a href="${esc(link(r))}"${link(r)[0]==='#'?'':' target="_blank" rel="noopener"'} class="en" dir="ltr">${esc(r[1])}</a>`:'';
 // 10+15+5+10+10+10 = 60 minutes: "about an hour a day" on the landing page
-function tasksFor(lv){return [
+function tasksFor(lv){const nu=typeof pmap!=='undefined'&&pmap&&nextUnit();return [
+  ...(nu?[{k:'map',t:L('درس من خريطتك','A lesson from your map'),m:10,s:L('الجاي: ','Next: ')+`<a href="#path">${esc(unitTitle(nu))}</a>`}]:[]),
   {k:'anki',t:L('كلمات','Words'),m:10,s:L('راجع البطاقات وضيف ١٠ جداد. ','Review your cards and add 10 new ones. ')+`<a href="#words">${L('افتح الكلمات','Open Words')}</a>`},
   {k:'listen',t:L('استماع','Listening'),m:15,s:L('النهارده: ','Today: ')+resLink(pick('pod',lv))},
   {k:'shadow',t:'Shadowing',m:5,s:L('قلّد ٥ جمل بصوتك. ','Repeat 5 sentences out loud. ')+`<a href="#speak">${L('افتح التدريب','Open Practice')}</a>`}, // taste-skill-ignore: the word Shadowing, not a CSS shadow
@@ -1565,12 +1657,20 @@ function tasksFor(lv){return [
   {k:'speak',t:L('كلام وودن','Speaking & ear'),m:10,s:L('اتكلم دقيقة، واعمل إملاء ٥ جمل وجولة "ودنك". ','Talk for a minute, then 5 dictations and one Ear round. ')+`<a href="#speak">${L('افتح التدريب','Open Practice')}</a>`},
   {k:'read',t:L('قراية','Reading'),m:10,s:(()=>{const b=bookFor(lastBook()||recBook()[0]);return L('٥ دقايق قراية من ','5 minutes of reading in ')+`<a href="#read/${b[0]}" class="en" dir="ltr">${esc(b[1])}</a>`+L(' هنا في الموقع',' here on the site')})()},
 ]}
-let day=store.get('fr-day',{d:today(),done:{},c:{}});if(day.d!==today())day={d:today(),done:{},c:{}};day.c=day.c||{};
+// the daily plan: day n stays (with its progress) until every task is done; a missed day is carried, never dropped
+let day=store.get('fr-day',{d:today(),n:1,from:today(),done:{},c:{}});
+function rollDay(){
+  if(day.d===today())return;
+  const ks=day.ks||['anki','listen','shadow','watch','speak','read'],all=ks.every(k=>day.done[k]);
+  day=all?{d:today(),n:(day.n||1)+1,from:today(),done:{},c:{},ks}:{...day,d:today(),n:day.n||1,from:day.from||day.d,c:day.c||{}};
+  store.set('fr-day',day);
+}
+rollDay();day.c=day.c||{};
 // what finishes each daily task: counts of real activity today (seconds for listening and watching)
-const TASK_RULE={anki:c=>(c.cards||0)>=10,listen:c=>(c.listen||0)>=300,shadow:c=>(c.rep||0)>=5,watch:c=>(c.watch||0)>=300,speak:c=>(c.talk||0)>=1&&(c.dict||0)>=3,read:c=>(c.readsec||0)>=300};
-const TASK_GOAL={anki:['cards',10],listen:['listen',300],shadow:['rep',5],watch:['watch',300],speak:['dict',3],read:['readsec',300]};
+const TASK_RULE={map:c=>(c.unit||0)>=1,anki:c=>(c.cards||0)>=10,listen:c=>(c.listen||0)>=300,shadow:c=>(c.rep||0)>=5,watch:c=>(c.watch||0)>=300,speak:c=>(c.talk||0)>=1&&(c.dict||0)>=3,read:c=>(c.readsec||0)>=300};
+const TASK_GOAL={map:['unit',1],anki:['cards',10],listen:['listen',300],shadow:['rep',5],watch:['watch',300],speak:['dict',3],read:['readsec',300]};
 function progress(key,n=1){
-  if(day.d!==today())day={d:today(),done:{},c:{}};
+  rollDay();
   day.c[key]=(day.c[key]||0)+n;
   // a task counts (and gives points) the first time it is finished today, never again
   for(const k in TASK_RULE)if(!day.done[k]&&TASK_RULE[k](day.c)){day.done[k]=true;addXP(10,{msg:L('مهمة النهارده خلصت لوحدها! ✓','A daily task is done! ✓')})}
@@ -1583,7 +1683,9 @@ let fullDays=store.get('fr-days',[]);
 const tick='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function renderToday(){
   const lv=currentStage(),s=STAGES[lv],done=stageDone(lv),nextJ=s.c.findIndex((_,j)=>!checks[lv+'-'+j]);
-  const T=tasksFor(lv),n=T.filter(t=>day.done[t.k]).length;
+  rollDay();const T=tasksFor(lv),n=T.filter(t=>day.done[t.k]).length,ks=T.map(t=>t.k);
+  if((day.ks||[]).join()!==ks.join()){day.ks=ks;store.set('fr-day',day)}
+  const late=day.from&&day.from!==today(),wd=late?new Date(day.from+'T12:00').toLocaleDateString(S.lang==='ar'?'ar-EG':'en-GB',{weekday:'long'}):'';
   const v=$('v-today');
   v.innerHTML=`<div class="today-grid"><div class="stack">
    ${greetHTML(streakFrom(fullDays,today()))}
@@ -1601,7 +1703,8 @@ function renderToday(){
    <a class="ie-entry" href="#ielts"><b>IELTS</b><span><strong>${ie&&ie.diag?L(`خطة IELTS: اليوم ${ieDay()+1}`,`IELTS plan: day ${ieDay()+1}`):L('جهّز نفسك لامتحان IELTS','Get ready for IELTS')}</strong><small>${ie&&ie.diag?L(`مستواك ${fmtB(ieOverall(Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]))))} · هدفك ${fmtB(ie.target)}`,`Level ${fmtB(ieOverall(Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]))))} · target ${fmtB(ie.target)}`):L('اختبار، خطة يومية، واختبار نهائي','A test, a daily plan and a final test')}</small></span></a>
    ${fbUser?'':`<div class="panel" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>${L('سجّل بجوجل عشان تقدمك يتحفظ على كل أجهزتك','Sign in with Google to keep your progress on every device')}</span><button class="gbtn" data-auth="in">${G_ICON}${L('تسجيل الدخول / حساب جديد','Sign in / Sign up')}</button></div>`}
    </div><div class="stack">
-   <div class="sec-head"><h2>${L('روتين النهارده','Today\'s routine')}</h2><small>${n===T.length?L('خلصت النهارده','All done today'):L(`${n} من ${T.length} · بتتعلّم لوحدها لما تخلصها`,`${n} of ${T.length} · they tick themselves when you finish`)}</small></div>
+   ${late&&n<T.length?`<div class="carry">${mascot('think',54)}<p><b>${L(`لسه مخلصتش مهام يوم ${wd}`,`${wd}'s tasks are not finished yet`)}</b><span>${L('خلصهم الأول، وبعدها يفتحلك اليوم اللي بعده. اللي عملته قبل كده محفوظ.','Finish them first and the next day opens. What you already did is kept.')}</span></p></div>`:''}
+   <div class="sec-head"><h2>${L(`خطتك · يوم ${day.n||1}`,`Your plan · day ${day.n||1}`)}</h2><small>${n===T.length?L('خلصت النهارده','All done today'):L(`${n} من ${T.length} · بتتعلّم لوحدها لما تخلصها`,`${n} of ${T.length} · they tick themselves when you finish`)}</small></div>
    <ul class="tasks" id="tasks">${T.map(t=>`<li class="task ${day.done[t.k]?'done':''}"><span class="tick" role="img" aria-label="${day.done[t.k]?L('خلصت','Done'):L('لسه','Not yet')}">${tick}</span><span><span class="t-title">${t.t}</span><span class="t-sub">${t.s}</span>${day.done[t.k]?'':(()=>{const [ck,g]=TASK_GOAL[t.k],v=Math.min(day.c[ck]||0,g),sec=ck==='listen'||ck==='watch'||ck==='readsec';return `<span class="t-prog"><i style="width:${v/g*100}%"></i></span><span class="t-num en">${sec?Math.floor(v/60)+'/'+g/60+' min':v+'/'+g}</span>`})()}</span><span class="mins en">${t.m}m</span></li>`).join('')}</ul>
    </div></div>`;
   v.querySelectorAll('.today-grid>.stack').forEach(stagger);
@@ -2416,6 +2519,7 @@ function mapHTML(){
    <div class="panel maphead"><span class="badge en">${LV[pmap.level]}</span><div><p>${L('الخريطة دي اتعملت من نتيجة اختبارك، وبتمشي معاك من مستواك لحد C2.','Built from your test result, from your level up to C2.')}</p>
    ${pmap.weak.length?`<p class="muted">${L('هنركّز الأول على: ','We focus first on: ')}${pmap.weak.map(w=>`<span class="skchip" style="--c:${SKILLS[w].c}">${tx(SKILLS[w].n)}</span>`).join(' ')}</p>`:`<p class="muted">${L('مستواك متوازن في كل المهارات.','Your skills are balanced.')}</p>`}</div></div>
    <div class="line" style="margin:12px 0 4px"><i style="width:${done/units.length*100}%"></i></div>
+   ${place&&place.level>0?`<div class="passed">${LV.slice(0,place.level).map(l=>`<span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b class="en">${l}</b></span>`).join('')}<small>${place.self?L('عدّيتهم لأنك اخترت مستواك','Passed: you chose your level'):L('عدّيتهم بالاختبار','Passed by your test')}</small></div>`:''}
    <div class="map" id="map"><svg class="mpath" aria-hidden="true"><path id="mpathLine"/></svg>${rows}</div>`;
 }
 function drawMapPath(){
@@ -2479,7 +2583,7 @@ document.addEventListener('click',e=>{
     if(!ok){box.querySelector('[data-ans="0"]').classList.add('right');oops()}else addXP(3);return}
   const gp=e.target.closest('[data-go-practice]');if(gp){goPractice(gp.dataset.goPractice,+gp.dataset.lv);return}
   const f=e.target.closest('[data-finish]');
-  if(f){const was=mapDone[f.dataset.finish];mapDone[f.dataset.finish]=true;store.set('fr-mapdone',mapDone);closeSheet();confetti();renderPath();if(!was)addXP(20,{msg:L('درس خلص! الخريطة اتقدمت.','Lesson done! Your map moved on.')})}
+  if(f){const was=mapDone[f.dataset.finish];mapDone[f.dataset.finish]=true;store.set('fr-mapdone',mapDone);if(!was)progress('unit');closeSheet();confetti();renderPath();if(!was)addXP(20,{msg:L('درس خلص! الخريطة اتقدمت.','Lesson done! Your map moved on.')})}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet')&&!$('sheet').hidden)closeSheet()});
 
@@ -2615,7 +2719,7 @@ function mergeData(loc,cld){
     else if(k==='fr-checks'||k==='fr-mapdone')out[k]={...b,...a};
     else if(k==='fr-days')out[k]=[...new Set(b.concat(a))].sort();
     else if(k==='fr-mywords'){const m=new Map(b.map(w=>[w[1],w]));a.forEach(w=>m.set(w[1],w));out[k]=[...m.values()]}
-    else if(k==='fr-day')out[k]=a.d===b.d?{d:a.d,done:{...b.done,...a.done},c:Object.fromEntries([...new Set([...Object.keys(a.c||{}),...Object.keys(b.c||{})])].map(x=>[x,Math.max((a.c||{})[x]||0,(b.c||{})[x]||0)]))}:later(a,b,'d');
+    else if(k==='fr-day')out[k]=a.d===b.d?{...a,n:Math.max(a.n||1,b.n||1),d:a.d,done:{...b.done,...a.done},c:Object.fromEntries([...new Set([...Object.keys(a.c||{}),...Object.keys(b.c||{})])].map(x=>[x,Math.max((a.c||{})[x]||0,(b.c||{})[x]||0)]))}:later(a,b,'d');
     else if(k==='fr-read'){const m={...b};for(const s in a){const x=a[s],y=m[s];m[s]=y?{n:x.n||y.n,ch:Math.max(x.ch||0,y.ch||0),pg:(x.ch||0)===(y.ch||0)?Math.max(x.pg||0,y.pg||0):((x.ch||0)>(y.ch||0)?x.pg:y.pg)||0,done:{...y.done,...x.done}}:x}out[k]=m}
     else if(k==='fr-place'||k==='fr-lastTest')out[k]=later(a,b,'date');
     else if(k==='fr-xp')out[k]=a.d===b.d?{t:Math.max(a.t||0,b.t||0),d:a.d,n:Math.max(a.n||0,b.n||0)}:{...later(a,b,'d'),t:Math.max(a.t||0,b.t||0)};
@@ -3138,16 +3242,54 @@ document.addEventListener('click',e=>{
 // sign-in is required: on the website everything but the landing page, in the app everything
 let authReady=false;
 const GATE_ICONS=[ICONS.path,ICONS.speak,ICONS.more];
+const LV_CAN=[['بفهم وبقول كلمات وجمل بسيطة جدًا','I know a few words and very simple sentences'],['بقدّم نفسي وبتكلم عن حاجات يومية بسيطة','I can introduce myself and talk about simple daily things'],['بمشّي محادثة عادية وبحكي عن اللي حصل','I can hold a simple conversation and tell what happened'],['بتكلم براحة في أغلب المواضيع وبفهم مسلسلات بترجمة إنجليزي','I talk comfortably on most topics and follow series with English subtitles'],['بفهم أفلام من غير ترجمة وبعبّر عن آراء معقدة','I follow films without subtitles and express complex opinions'],['بتكلم زي أهل اللغة تقريبًا','I speak almost like a native speaker']];
+let boboLoop=0,gatePick=null;
+const BOBO_ACTS=[['wave',"Hi! I'm Bobo."],['talk',"Let's speak English!"],['cheer','No translating!'],['think','What will you say first?'],['happy','You can do this!']];
+function boboAct(){
+  const m=document.querySelector('#gate .gs-bobo .mascot'),b=document.querySelector('#gate .gs-say');if(!m||!b){clearInterval(boboLoop);boboLoop=0;return}
+  const i=(+m.dataset.i+1||0)%BOBO_ACTS.length,[mood,line]=BOBO_ACTS[i];m.dataset.i=i;
+  m.className='mascot m-'+mood;m.parentNode.classList.remove('hop');void m.offsetWidth;m.parentNode.classList.add('hop');
+  b.classList.remove('in');void b.offsetWidth;b.textContent=line;b.classList.add('in');
+}
+const firstRun=()=>!place&&!store.get('fr-lastTest',null);
 function gate(){
-  const need=authReady&&!!fb&&!fbUser&&(isApp||curView()!=='home'),g=$('gate');
-  if(need)g.innerHTML=`<div class="gate-in">${mascot('wave',150)}
-    <h1>${L('أهلًا بيك في Fluent Route','Welcome to Fluent Route')}</h1>
-    <p>${L('سجّل دخولك عشان تقدمك يتحفظ وتكمل من أي جهاز.','Sign in so your progress is saved and follows you to any device.')}</p>
-    <ul class="gate-feats">${[[L('اختبار بيحدد مستواك الحقيقي، وبعده خريطة على قدك','A test finds your real level, then a map made for you')],[L('اتكلم بالمايك، وخد تصحيح لكل كلمة','Speak into the mic and get each word checked')],[L('كتب ومشاهد ومسلسلات جوه التطبيق','Books, scenes and series inside the app')]].map(([t],i)=>`<li><svg viewBox="0 0 24 24">${GATE_ICONS[i]}</svg><span>${t}</span></li>`).join('')}</ul>
-    <button class="gbtn" data-auth="in">${G_ICON}${L('كمّل بحساب جوجل','Continue with Google')}</button>
-    <small>${L('بنستخدم حسابك بس عشان نحفظ تقدمك.','We only use your account to save your progress.')}</small>
-    <button class="gate-lang" data-gate-lang>${S.lang==='ar'?'English':'عربي'}</button></div>`;
+  const g=$('gate'),signIn=authReady&&!!fb&&!fbUser&&(isApp||curView()!=='home');
+  // signed in but no level yet: they choose before anything else (the test page itself stays open)
+  const choose=!signIn&&authReady&&(!fb||!!fbUser)&&firstRun()&&!['home','test'].includes(curView());
+  if(signIn)g.innerHTML=`<div class="gate-stage" aria-hidden="true"><i class="gs-blob a"></i><i class="gs-blob b"></i>
+     ${['Hello!','How are you?','Thank you','Nice to meet you',"Let's go!",'I can do it'].map((w,i)=>`<span class="gs-chip c${i}">${w}</span>`).join('')}
+     <div class="gs-bobo">${mascot('wave',168)}</div><p class="gs-say in">Hi! I'm Bobo.</p></div>
+    <div class="gate-card">
+     <h1>${L('اتكلم إنجليزي','Speak English')}<br><span>${L('من غير ما تترجم','without translating')}</span></h1>
+     <p>${L('اختبار يحدد مستواك، خطة يومية على قدك، وتدريب كلام بالمايك كل يوم.','A test finds your level, a daily plan fits you, and you practise speaking every day.')}</p>
+     <button class="g-google" data-auth="in"><span class="g-ic">${G_ICON}</span><span>${L('كمّل بحساب Google','Continue with Google')}</span></button>
+     <small>${L('بنستخدم حسابك بس عشان نحفظ تقدمك على كل أجهزتك.','We only use your account to save your progress on all your devices.')}</small>
+     <button class="gate-lang" data-gate-lang>${S.lang==='ar'?'English':'عربي'}</button></div>`;
+  else if(choose)g.innerHTML=gatePick===null?`<div class="gate-card solo">${mascot('wave',96)}
+     <h1>${L('نبدأ منين؟','Where do we start?')}</h1><p>${L('عشان نعملك خطة يومية على قد مستواك بالظبط.','So your daily plan fits your level exactly.')}</p>
+     <a class="start-opt main" href="#test"><b>${savedTest()?L('كمّل اختبار المستوى','Continue the level test'):L('اعمل اختبار المستوى','Take the level test')}</b><span>${L('٦ أجزاء في حوالي ٣٠ دقيقة. الأدق، وبيعملك خريطة على نقاط ضعفك.','6 parts, about 30 minutes. The most accurate, with a map on your weak spots.')}</span><em>${L('مُقترح','Recommended')}</em></a>
+     <button class="start-opt" data-pick-open><b>${L('أنا عارف مستواي','I know my level')}</b><span>${L('اختار مستواك بنفسك وابدأ علطول.','Pick your level yourself and start now.')}</span></button>
+     <button class="gate-lang" data-gate-lang>${S.lang==='ar'?'English':'عربي'}</button></div>`
+   :`<div class="gate-card solo"><h1>${L('اختار مستواك','Pick your level')}</h1><p>${L('اختار الجملة اللي بتوصفك. ممكن تعمل الاختبار بعدين في أي وقت.','Pick the line that describes you. You can take the test any time later.')}</p>
+     <div class="lv-picks">${LV.map((l,i)=>`<button class="lv-pick" data-pick="${i}" aria-pressed="${gatePick===i}"><b class="en">${l}</b><span>${tx(LV_CAN[i])}</span></button>`).join('')}</div>
+     <button class="btn big wide" data-pick-go ${gatePick<0?'disabled':''}>${gatePick>=0?L(`ابدأ من ${LV[gatePick]}`,`Start at ${LV[gatePick]}`):L('اختار مستوى','Pick a level')}</button>
+     <button class="gate-lang" data-pick-back>${L('رجوع','Back')}</button></div>`;
+  const need=signIn||choose;
   g.hidden=!need;document.body.classList.toggle('gated',need);
+  if(signIn&&!boboLoop&&motionPref())boboLoop=setInterval(boboAct,2600);
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-pick-open]')){gatePick=-1;gate()}
+  else if(e.target.closest('[data-pick-back]')){gatePick=null;gate()}
+  else if(e.target.closest('[data-pick]')){gatePick=+e.target.closest('[data-pick]').dataset.pick;gate()}
+  else if(e.target.closest('[data-pick-go]')&&gatePick>=0)setLevel(gatePick);
+});
+// choosing a level yourself: the same map and plan a test would give, with every skill at that level
+function setLevel(lv){
+  const s={score:lv+.5};place={level:lv,date:today(),self:true};store.set('fr-place',place);
+  pmap=buildMap({o:{level:lv,score:lv+.5},parts:{uoe:s,vocab:s,listen:s,dict:s,ctest:s}});store.set('fr-map',pmap);fLv=null;
+  day={d:today(),n:1,from:today(),done:{},c:{}};store.set('fr-day',day);gatePick=null;
+  location.hash='today';gate();renderShell();coach(L(`هنبدأ من ${LV[lv]}. المراحل اللي قبلها اتعلّمت إنك عدّيتها.`,`We start at ${LV[lv]}. Earlier stages are marked as passed.`),'cheer',4200);
 }
 document.addEventListener('click',e=>{if(!e.target.closest('[data-gate-lang]'))return;S.lang=S.lang==='ar'?'en':'ar';store.set('fr-lang',S.lang);renderAll()});
 // intro: runs once per visit (every launch in the app); tap skips it

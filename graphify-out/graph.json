@@ -1550,6 +1550,51 @@
       "source_file": "index.html",
       "source_location": null,
       "source_url": null
+    },
+    {
+      "id": "index_gate_v5",
+      "label": "Sign-in v5 (gate): dark stage with floating word chips and Bobo cycling moods (boboAct every 2.6s: wave/talk/cheer/think/happy with a speech bubble), white card with Google-style button (.g-google); first run (no fr-place and no fr-lastTest): required choice in the gate, level test or pick your level (LV_CAN can-do lines) -> setLevel builds the same map with every skill at that level, place.self",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 1,
+      "community_name": "Onboarding",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "bobo mascot: mascot(mood,size) svg speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (bobo_tips per skill, quiz reactions +3 xp), test intro (bobo-say), test progress bar, and cheers between test parts (nextafter); bobo speaks with a male voice (say voice/pitch options); bobotalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (andrewneural) and bobo-uk.mp3 (ryanneural) via edge-tts; bobovoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; bobotalk() is the fallback",
+      "source_file": "index.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "index_daily_plan",
+      "label": "Daily plan carry-over: fr-day {d,n,from,done,c,ks}; rollDay() moves to day n+1 only when every task in ks is done, otherwise the same day (and its progress) is carried with a banner naming the missed weekday; new map task (c.unit from finishing a map lesson); the map shows skipped levels as passed (.passed)",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 1,
+      "community_name": "Onboarding",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "bobo mascot: mascot(mood,size) svg speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (bobo_tips per skill, quiz reactions +3 xp), test intro (bobo-say), test progress bar, and cheers between test parts (nextafter); bobo speaks with a male voice (say voice/pitch options); bobotalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (andrewneural) and bobo-uk.mp3 (ryanneural) via edge-tts; bobovoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; bobotalk() is the fallback",
+      "source_file": "index.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "index_native_speech",
+      "label": "Android app speech: CapP SpeechRecognition look-alike (@capacitor-community/speech-recognition, restarts for continuous talk) and speechSynthesis look-alike (@capacitor-community/text-to-speech), defined before const SR so every caller works unchanged",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 1,
+      "community_name": "Onboarding",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "bobo mascot: mascot(mood,size) svg speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (bobo_tips per skill, quiz reactions +3 xp), test intro (bobo-say), test progress bar, and cheers between test parts (nextafter); bobo speaks with a male voice (say voice/pitch options); bobotalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (andrewneural) and bobo-uk.mp3 (ryanneural) via edge-tts; bobovoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; bobotalk() is the fallback",
+      "source_file": "index.html",
+      "source_location": null,
+      "source_url": null
     }
   ],
   "links": [
