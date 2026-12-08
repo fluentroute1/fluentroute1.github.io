@@ -732,6 +732,85 @@ body:has(#v-read:not([hidden]) #book) main .wrap{max-width:1500px}
 .book .rd-text p{transition:none}.book .rd-play{opacity:.6;transition:none}
 .book .rd-text p:hover .rd-play{opacity:.6}.book .rd-text p.on .rd-play,.book .rd-play:focus-visible{opacity:1}
 .book .rd-text{contain:layout}
+/* ===== v2 look (Dec 2026): light app chrome like the big learning apps — white top bar and sidebar,
+   soft elevated cards instead of outlines, tactile pressed buttons, pill indicator on the active tab ===== */
+:root{
+  --bg:#F4F6FB; --surface:#FFFFFF; --sunk:#EDF0F7; --ink:#0F172A; --muted:#5B6478; --line:#E3E7F0;
+  --band:#FFFFFF; --band-fg:#0F172A; --band-muted:#5B6478; --band-line:#E3E7F0;
+  --accent:#4352F0; --accent-soft:#ECEEFE; --accent-deep:#2F3BC4; --marker:#FFC83D; --marker-ink:#2A1E00;
+  --sh:0 1px 2px rgba(15,23,42,.04),0 6px 20px -6px rgba(15,23,42,.10); --sh-hi:0 2px 4px rgba(15,23,42,.05),0 14px 30px -10px rgba(15,23,42,.18);
+  --r:20px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A0E1A; --surface:#141A2B; --sunk:#0F1424; --ink:#E9EDF7; --muted:#97A0B8; --line:#242C42;
+  --band:#10152A; --band-fg:#E9EDF7; --band-muted:#97A0B8; --band-line:#242C42;
+  --accent:#8A95FF; --accent-soft:#1F2650; --accent-deep:#5C67E0; --sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px -8px rgba(0,0,0,.5); --sh-hi:0 14px 34px -10px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{
+  --bg:#0A0E1A; --surface:#141A2B; --sunk:#0F1424; --ink:#E9EDF7; --muted:#97A0B8; --line:#242C42;
+  --band:#10152A; --band-fg:#E9EDF7; --band-muted:#97A0B8; --band-line:#242C42;
+  --accent:#8A95FF; --accent-soft:#1F2650; --accent-deep:#5C67E0; --sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px -8px rgba(0,0,0,.5); --sh-hi:0 14px 34px -10px rgba(0,0,0,.6)}
+
+/* top bar */
+header{border-bottom:1px solid var(--band-line)}
+header .wrap{padding-block:12px}
+.brand b span{color:var(--accent)}
+.brand svg{box-shadow:var(--sh)}
+.seg{background:var(--sunk);border-color:transparent}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--sh)}
+@media (max-width:520px){.switches .seg button{color:var(--ink)}}
+.ring{background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--sunk) 0)}
+
+/* cards: elevation, no outlines */
+.panel,.task,.stat,.stage,.item,.stage.current{border-color:transparent;box-shadow:var(--sh)}
+.panel,.stage{border-radius:var(--r)}
+.task,.stat,.item{border-radius:16px}
+.stage.current{box-shadow:0 0 0 2px var(--accent),var(--sh)}
+a.item:hover,a.stat:hover,a.read-card:hover{border-color:transparent;box-shadow:var(--sh-hi);transform:translateY(-2px)}
+a.stat,a.read-card{transition:box-shadow .2s,transform .2s var(--ease)}
+.task.done{box-shadow:none}
+.sec-head h2{font-size:19px;letter-spacing:-.01em}
+
+/* buttons: solid with a pressed edge */
+.btn{border-radius:14px;box-shadow:0 4px 0 var(--accent-deep);transition:transform .1s,box-shadow .1s,filter .15s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-deep)}
+.btn.good{box-shadow:0 4px 0 #0E6B45}.btn.good:active{box-shadow:0 1px 0 #0E6B45}
+.btn.ghost{background:var(--surface);box-shadow:0 3px 0 var(--line);border:1px solid var(--line)}
+.btn.ghost:active{box-shadow:0 0 0 var(--line)}
+.cta .btn{box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.gbtn{border-radius:14px;box-shadow:var(--sh)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs{background:var(--sunk);border-color:transparent;border-radius:14px}
+.tabs button[aria-pressed="true"]{box-shadow:var(--sh);color:var(--accent)}
+
+/* phone tab bar: frosted, pill behind the active icon */
+nav{background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-top:1px solid var(--line)}
+nav a{padding-block:7px 6px;font-size:11.5px}
+nav a svg{width:52px;height:30px;padding:4px 14px;border-radius:99px;transition:background .25s,transform .25s var(--ease)}
+nav a[aria-current="page"]{color:var(--accent);font-weight:700}
+nav a[aria-current="page"] svg{background:var(--accent-soft);transform:none;stroke-width:2.2}
+@media (min-width:760px){nav{border-top:0;border-bottom:1px solid var(--line)}nav a svg{width:18px;height:18px;padding:0;background:none!important}}
+
+/* desktop sidebar: light, like Notion/Linear */
+@media (min-width:1000px){
+  .side{border-inline-end:1px solid var(--band-line)}
+  .side .pb{background:var(--sunk)}
+  .side nav{-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+  .side nav a:hover{background:var(--sunk);color:var(--ink)}
+  .side nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+  .side nav a[aria-current="page"] svg{color:var(--accent)}
+  .side .gbtn{background:var(--surface);border-color:var(--line);color:var(--ink)}
+}
+
+/* Today: hero greeting card in brand colour, continue card */
+.greet{background:linear-gradient(140deg,var(--accent) 0%,#6B4DF0 100%);color:#fff;box-shadow:0 18px 40px -18px color-mix(in srgb,var(--accent) 80%,transparent)}
+.greet-t p{color:rgba(255,255,255,.85)}
+.greet-stats>span{background:rgba(255,255,255,.16);border-color:transparent;color:#fff}
+.chip-xp b,.chip-fire b{color:#FFE08A}
+.greet .xpbar{background:rgba(255,255,255,.22)}
+.now .continue{justify-self:stretch}
+.next{background:var(--sunk)}
+.badge{border-radius:14px}
+@media (max-width:520px){.cta{grid-template-columns:1fr}.cta .btn{width:100%}}
 </style>
 
 <aside class="side">
@@ -1299,7 +1378,6 @@ function renderToday(){
   const v=$('v-today');
   v.innerHTML=`<div class="today-grid"><div class="stack">
    ${greetHTML(streakFrom(fullDays,today()))}
-   ${fbUser?'':`<div class="panel" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>${L('سجّل بجوجل عشان تقدمك يتحفظ على كل أجهزتك','Sign in with Google to keep your progress on every device')}</span><button class="gbtn" data-auth="in">${G_ICON}${L('تسجيل الدخول / حساب جديد','Sign in / Sign up')}</button></div>`}
    ${place||store.get('fr-lastTest',null)?'':`<div class="cta"><div><strong>${savedTest()?L('كمّل اختبارك من مكانك','Continue your test'):L('اعرف مستواك الحقيقي الأول','Find your real level first')}</strong><p>${L('اختبار تحديد مستوى من ٦ أجزاء في حوالي ٣٠ دقيقة، وبعده هتبدأ من المرحلة الصح.','A 6-part placement test, about 30 minutes. Then you start at the right stage.')}</p></div><a class="btn" href="#test">${L('ابدأ الاختبار','Start the test')}</a></div>`}
    <div class="panel now">
      <div class="lvl"><span class="badge en">${LV[lv]}</span><div><h1 class="st">${L('النهارده','Today')}</h1><p class="muted">${L('انت في مرحلة','Your stage')}: <strong>${tx(s.n)}</strong></p></div></div>
@@ -1307,9 +1385,11 @@ function renderToday(){
      <div class="line"><i style="width:${done/s.c.length*100}%"></i></div>
      <p class="muted" style="font-size:14px">${L(`${done} من ${s.c.length} اتعملت · المدة المتوقعة ${tx(s.d)}`,`${done} of ${s.c.length} done · expected ${tx(s.d)}`)}${place?` · <a href="#test">${L('اعيد الاختبار','Retake the test')}</a>`:''}</p>
      ${nextJ>=0?`<div class="next"><b>${L('الجاية:','Next:')}</b><span>${tx(s.c[nextJ])}</span></div>`:''}
+     <a class="btn big continue" href="#path">${L('كمّل المسار','Continue your route')}</a>
    </div>
    <div class="statrow"><a class="stat" href="#words"><strong class="en">${dueCards('all').length}</strong><span>${L('كلمة مستنية مراجعة','cards to review')}</span></a><div class="stat"><strong class="en">${streakFrom(fullDays,today())}</strong><span>${L('يوم ورا بعض','day streak')}</span></div></div>
    ${(()=>{const s=lastBook()||recBook()[0],b=bookFor(s),p=bookPct(s);return `<a class="panel read-card" href="#read/${s}"><span class="cover" dir="ltr" style="--c:${b[7]}"><span class="en">${esc(b[1])}</span></span><span><strong>${lastBook()?L('كمّل قراية','Keep reading'):L('اقرا كتاب على مستواك','Read a book at your level')}</strong><br><span class="en" dir="ltr">${esc(b[1])}</span><br><small class="muted">${p?L(`${p}٪ خلصت`,`${p}% done`):L('دوس على أي كلمة تعرف معناها','Tap any word for its meaning')}</small></span></a>`})()}
+   ${fbUser?'':`<div class="panel" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>${L('سجّل بجوجل عشان تقدمك يتحفظ على كل أجهزتك','Sign in with Google to keep your progress on every device')}</span><button class="gbtn" data-auth="in">${G_ICON}${L('تسجيل الدخول / حساب جديد','Sign in / Sign up')}</button></div>`}
    </div><div class="stack">
    <div class="sec-head"><h2>${L('روتين النهارده','Today\'s routine')}</h2><small>${n===T.length?L('خلصت النهارده','All done today'):L(`${n} من ${T.length} · بتتعلّم لوحدها لما تخلصها`,`${n} of ${T.length} · they tick themselves when you finish`)}</small></div>
    <ul class="tasks" id="tasks">${T.map(t=>`<li class="task ${day.done[t.k]?'done':''}"><span class="tick" role="img" aria-label="${day.done[t.k]?L('خلصت','Done'):L('لسه','Not yet')}">${tick}</span><span><span class="t-title">${t.t}</span><span class="t-sub">${t.s}</span>${day.done[t.k]?'':(()=>{const [ck,g]=TASK_GOAL[t.k],v=Math.min(day.c[ck]||0,g),sec=ck==='listen'||ck==='watch'||ck==='readsec';return `<span class="t-prog"><i style="width:${v/g*100}%"></i></span><span class="t-num en">${sec?Math.floor(v/60)+'/'+g/60+' min':v+'/'+g}</span>`})()}</span><span class="mins en">${t.m}m</span></li>`).join('')}</ul>
@@ -2286,7 +2366,11 @@ async function fbInit(){
 async function signIn(){
   let f;try{f=await fbInit()}catch(e){f=null}
   if(!f){toast(L('الدخول مش متاح هنا. افتح الموقع على fluentroute1.github.io.','Sign-in is not available here. Open the site on fluentroute1.github.io.'));return}
-  try{await f.A.signInWithPopup(f.auth,new f.A.GoogleAuthProvider())}
+  // Android app: Google blocks sign-in pages inside an app's WebView, so the native Google sheet gives the token
+  const nat=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?Capacitor.Plugins.FirebaseAuthentication:null;
+  if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&!nat){toast(L('تسجيل الدخول في التطبيق لسه بيتجهز. تقدمك محفوظ على الموبايل.','Sign-in in the app is not ready yet. Your progress is saved on this phone.'));return}
+  try{if(nat){const r=await nat.signInWithGoogle();await f.A.signInWithCredential(f.auth,f.A.GoogleAuthProvider.credential(r.credential.idToken))}
+    else await f.A.signInWithPopup(f.auth,new f.A.GoogleAuthProvider())}
   catch(e){if(e.code!=='auth/popup-closed-by-user')toast(L('مقدرتش أسجّل الدخول: ','Could not sign in: ')+(e.code||e.message))}
 }
 // Signing in merges this device with the cloud, key by key, so neither device can wipe the other's progress
@@ -2336,7 +2420,7 @@ function pushCloud(){
   pushTimer=setTimeout(()=>{const data={};SYNC_KEYS.forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)data[k]=v});
     fb.F.setDoc(fb.F.doc(fb.db,'users',fbUser.uid),{data:toCloud(data),updatedAt:Date.now(),name:fbUser.displayName||''}).catch(e=>console.warn('cloud save failed',e))},1500);
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-auth]');if(!a)return;if(a.dataset.auth==='in')signIn();else fb&&fb.A.signOut(fb.auth)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-auth]');if(!a)return;if(a.dataset.auth==='in')signIn();else{fb&&fb.A.signOut(fb.auth);window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.FirebaseAuthentication&&Capacitor.Plugins.FirebaseAuthentication.signOut().catch(()=>{})}});
 // every saved change marks the time and is pushed to the cloud when signed in
 const _set=store.set;store.set=(k,v)=>{_set(k,v);if(SYNC_KEYS.includes(k)){_set('fr-updated',Date.now());pushCloud()}};
 if(FIREBASE_CONFIG.apiKey)fbInit().catch(()=>{});
