@@ -1523,7 +1523,7 @@
     },
     {
       "id": "index_elvoices",
-      "label": "ElevenLabs character voices: audio/v/<elKey>.mp3 (FNV hash of name|line), EL_CLIPS set, playClips() plays them in playLines when accent is US and every line is recorded, else browser voices; voices Emma=Jessica, Sara=Sarah, Jack=Will, Leo=Chris, Bobo=Liam (premade, free plan cannot use library voices via API); bobo-us.mp3 also Liam; generator script kept outside the repo, API key never in the repo",
+      "label": "Recorded character voices: audio/v/<key>.mp3, key = (uk prefix for British) + FNV hash of name|line; EL_CLIPS set; playClips() in playLines when every line is recorded, else browser voices. American = ElevenLabs premade (Emma=Jessica, Sara=Sarah, Jack=Will, Leo=Chris, Bobo=Liam); British = edge-tts Microsoft neural (Libby, Sonia, Ryan, Thomas), free with no limit; generator tries ElevenLabs then falls back to edge-tts when quota runs out; covers DIALOGS, HERO_LINES, LISTEN, IE_LISTEN; API key never in the repo",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,

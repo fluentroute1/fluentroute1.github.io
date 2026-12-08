@@ -1992,10 +1992,10 @@ setInterval(()=>{
     if(!document.querySelector('.chara.talk')&&now>(s._ng||0)){s.style.setProperty('--gx',((Math.random()*4.4)-2.2).toFixed(1)+'px');s.style.setProperty('--gy',((Math.random()*1.6)-.6).toFixed(1)+'px');s._ng=now+2500+Math.random()*4500}
   });
 },150);
-// recorded ElevenLabs voices for the dialogues (American accent; the UK accent keeps the browser's British voices)
-// shortcut: clips cover DIALOGS, HERO_LINES and IE_LISTEN only, so a new or edited line falls back to the browser voice until it is recorded
-const EL_CLIPS=new Set('eq51h6 po6zay 87sc88 1vbxbr1 lrmxua 12ufkei 4h0m9s 4mw1q3 15tpr6g 1amo8ic 1jfyr19 omy6nn 12wit3j 15pycvj 14c57rc yulat9 asr1y 1odezq3 v4w8lt bcj9ja tillf7 q7bcyt 15vv047 ov0nyp ks8pm3 14v433j 8dss35 rww78s x105ld 18ntf5w n9gh2z 12jqjl9 2h3aok p1dunu lgdqy8 gav9nb 65q61z z9ob6d 1c3waf8 1rkfevw 31os15 a1xoab ql83u 141gurd vnb6nh 1h5p6cm 1wdhn1f uwppzo 1bx8hcz 8672x ic3r0l 1mwok4e 1uphqz0 1ibubup d325f2 11etp2f 3q9hst 45sau0 g688z5 1uoawyj cvv60j uet04i 1qv8czl 1pjhd8d 165kdee 1je98tu l2fv65 h28fjh w5imkr gqnre7 fqjzy7 1yr6pk2 fur18s 1yaptxm 5zmxaq yhhl5a 18hkipl'.split(' '));
-const elKey=(n,t)=>{let x=2166136261;for(const c of n+'|'+t){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return x.toString(36)};
+// recorded voices for the dialogues: American = ElevenLabs, British = Microsoft neural voices (edge-tts, free); files with the 'uk' prefix are British
+// shortcut: clips cover DIALOGS, HERO_LINES, LISTEN and IE_LISTEN only, so a new or edited line falls back to the browser voice until it is recorded
+const EL_CLIPS=new Set('11etp2f 12jqjl9 12ufkei 12wit3j 141gurd 14c57rc 14v433j 15afgzr 15pycvj 15tpr6g 15vv047 165kdee 1713kro 18hkipl 18ntf5w 190y0uv 1amo8ic 1bv8o3n 1bx8hcz 1c3waf8 1h5p6cm 1ibubup 1ivylcf 1je98tu 1jfyr19 1mo6z6x 1mwok4e 1odezq3 1oqe8ud 1p4vzpy 1pfkpqr 1pjhd8d 1qv8czl 1rkfevw 1rx1iem 1uoawyj 1uphqz0 1vbxbr1 1wdhn1f 1wx5ntu 1yaptxm 1yr6pk2 20h0zh 2h3aok 31os15 3q9hst 45sau0 4h0m9s 4mw1q3 5zmxaq 65q61z 7qlj73 8672x 87sc88 8dss35 a1xoab asr1y bcj9ja cvv60j d325f2 eq51h6 f1269j fawufl fqjzy7 fur18s g688z5 gav9nb gqnre7 h28fjh ic3r0l kcx7f2 ks8pm3 l2fv65 lecymj lgdqy8 lrmxua n9gh2z omy6nn ov0nyp p1dunu po6zay q7bcyt ql83u rww78s tillf7 u3qp2x uet04i uk11etp2f uk12jqjl9 uk12ufkei uk12wit3j uk141gurd uk14c57rc uk14v433j uk15afgzr uk15pycvj uk15tpr6g uk15vv047 uk165kdee uk1713kro uk18hkipl uk18ntf5w uk190y0uv uk1amo8ic uk1bv8o3n uk1bx8hcz uk1c3waf8 uk1h5p6cm uk1ibubup uk1ivylcf uk1je98tu uk1jfyr19 uk1mo6z6x uk1mwok4e uk1odezq3 uk1oqe8ud uk1p4vzpy uk1pfkpqr uk1pjhd8d uk1qv8czl uk1rkfevw uk1rx1iem uk1uoawyj uk1uphqz0 uk1vbxbr1 uk1wdhn1f uk1wx5ntu uk1yaptxm uk1yr6pk2 uk20h0zh uk2h3aok uk31os15 uk3q9hst uk45sau0 uk4h0m9s uk4mw1q3 uk5zmxaq uk65q61z uk7qlj73 uk8672x uk87sc88 uk8dss35 uka1xoab ukasr1y ukbcj9ja ukcvv60j ukd325f2 ukeq51h6 ukf1269j ukfawufl ukfqjzy7 ukfur18s ukg688z5 ukgav9nb ukgqnre7 ukh28fjh ukic3r0l ukkcx7f2 ukks8pm3 ukl2fv65 uklecymj uklgdqy8 uklrmxua ukn9gh2z ukomy6nn ukov0nyp ukp1dunu ukpo6zay ukq7bcyt ukql83u ukrww78s uktillf7 uku3qp2x ukuet04i ukuwppzo ukv4w8lt ukvnb6nh ukw5imkr ukx105ld ukyhhl5a ukyulat9 ukz9ob6d uwppzo v4w8lt vnb6nh w5imkr x105ld yhhl5a yulat9 z9ob6d'.split(' '));
+const elKey=(n,t)=>{let x=2166136261;for(const c of n+'|'+t){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return (S.accent==='uk'?'uk':'')+x.toString(36)};
 const elBase=(location.hostname.endsWith('github.io')||location.hostname==='localhost'?'':'https://fluentroute1.github.io/')+'audio/v/';
 function playClips(lines,{rate,root,onDone,onLine,fail}){
   try{speechSynthesis.cancel()}catch(_){}
@@ -2015,7 +2015,7 @@ let curPlay=null;
 function playLines(lines,{rate=.92,root=document,onDone,onLine,onFail}={}){
   if(curPlay)curPlay.finish(false); // the old play gives its button back before a new one starts
   const fail=onFail||onDone;
-  if(S.accent!=='uk'&&lines.every(([n,t])=>EL_CLIPS.has(elKey(n,t))))return playClips(lines,{rate,root,onDone,onLine,fail});
+  if(lines.every(([n,t])=>EL_CLIPS.has(elKey(n,t))))return playClips(lines,{rate,root,onDone,onLine,fail});
   if(!('speechSynthesis' in window)){fail&&fail();return}
   if(!voices.length)loadVoices();
   speechSynthesis.cancel();
@@ -3110,7 +3110,7 @@ function renderSettings(){
     <div class="set-row"><span>${L('هدف اليوم','Daily goal')}<small>${L('عدد النقط اللي عايز توصلها كل يوم','How many XP you aim for each day')}</small></span><div class="set-opts">${GOALS.map(g=>opt('goal',g,`<span class="en">${g} XP</span>`,XP_GOAL===g)).join('')}</div></div>
    </div>
    <div class="set-group"><h2>${L('عن التطبيق','About')}</h2>
-    <div class="set-row"><span>Fluent Route<small>${L('ببلاش، ومن غير إعلانات. الكتب من Project Gutenberg.','Free, with no ads. Books from Project Gutenberg.')}<br>${L('أصوات الشخصيات من ElevenLabs.','Character voices by ElevenLabs.')}</small></span></div></div>
+    <div class="set-row"><span>Fluent Route<small>${L('ببلاش، ومن غير إعلانات. الكتب من Project Gutenberg.','Free, with no ads. Books from Project Gutenberg.')}<br>${L('أصوات الشخصيات من ElevenLabs وMicrosoft.','Character voices by ElevenLabs and Microsoft.')}</small></span></div></div>
   </div>`;
 }
 document.addEventListener('click',e=>{
