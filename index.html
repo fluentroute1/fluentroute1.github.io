@@ -815,6 +815,8 @@ nav a[aria-current="page"] svg{background:var(--accent-soft);transform:none;stro
 /* ===== v3 (Dec 2026): mobile-first app shell. Ideas: Duolingo's stats bar (streak + XP up top),
    Apple Fitness goal ring, Babbel/Elsa colour tiles for quick actions, one account button that holds the settings ===== */
 body{margin:0}
+/* no blue flash when tapping on phones; buttons show their own pressed state */
+*{-webkit-tap-highlight-color:transparent}
 .brand svg{border-radius:12px}
 .brand b{text-transform:lowercase;letter-spacing:-.02em}
 .hstats{display:none;gap:6px;align-items:center}
