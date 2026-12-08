@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://fluentroute1.github.io/">
 <meta name="theme-color" content="#121935">
 <script id="themeInit">try{var t=JSON.parse(localStorage.getItem("fr-theme"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script id="introInit">try{if(!sessionStorage.getItem("fr-intro")){document.documentElement.classList.add("intro-on");if(JSON.parse(localStorage.getItem("fr-lang"))==="en")document.documentElement.classList.add("intro-en")}var u=JSON.parse(localStorage.getItem("fr-ui"));if(u&&u.size)document.documentElement.style.setProperty("--zoom",u.size)}catch(e){}</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -884,8 +885,85 @@ body{margin:0}
   .tick{width:24px;height:24px}
   .t-prog{margin-top:5px}
 }
+/* ===== v4: intro, sign-in screen, settings, app mode ===== */
+#intro{display:none}
+html.intro-on #intro{display:grid;position:fixed;inset:0;z-index:100;place-items:center;overflow:hidden;color:#fff;
+  background:radial-gradient(80% 60% at 50% 40%,#5B4BFF 0%,#3A2FD0 45%,#1A1660 100%);transition:opacity .45s,transform .6s var(--ease)}
+html.intro-on body{overflow:hidden}
+#intro.out{opacity:0;transform:scale(1.08);pointer-events:none}
+.in-glow{position:absolute;width:140vmax;height:140vmax;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,200,61,.22),transparent 30%,rgba(140,110,255,.35),transparent 60%);animation:in-spin 6s linear infinite}
+.in-stage{position:relative;display:grid;justify-items:center;gap:14px;text-align:center}
+.in-logo{width:132px;height:132px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));animation:in-pop .8s cubic-bezier(.3,1.6,.5,1) both}
+.in-logo svg{width:100%;height:100%;border-radius:30px}
+.in-eyes{transform-origin:32px 27px;animation:in-blink .25s 1.25s both}
+.in-bubble{position:absolute;top:-18px;inset-inline-start:calc(50% + 46px);background:#fff;color:#1B1F4B;font:800 17px var(--f-display);padding:7px 14px;border-radius:16px 16px 16px 4px;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:in-bub .5s .55s cubic-bezier(.3,1.6,.5,1) both}
+.in-word{font:800 44px/1 var(--f-display);letter-spacing:-.02em;display:flex}
+.in-word span{display:inline-block;animation:in-rise .55s calc(.75s + var(--i)*45ms) cubic-bezier(.2,1.3,.4,1) both}
+.in-word .sp{width:.28em}.in-word .r{color:#FFC83D}
+.in-tag{font-size:16px;opacity:.85;animation:in-fade .6s 1.35s both}.in-tag .en{display:none}
+html.intro-en .in-tag .ar{display:none}html.intro-en .in-tag .en{display:inline}
+@keyframes in-pop{0%{transform:scale(.2) rotate(-18deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes in-bub{0%{transform:scale(0) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes in-rise{0%{transform:translateY(40px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@keyframes in-fade{from{opacity:0;transform:translateY(8px)}to{opacity:.85;transform:none}}
+@keyframes in-blink{0%,100%{transform:none}50%{transform:scaleY(.1)}}
+@keyframes in-spin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){#intro *{animation:none!important}}
+
+/* sign-in screen */
+#gate{position:fixed;inset:0;z-index:60;overflow-y:auto;background:radial-gradient(90% 55% at 50% 0%,#5B4BFF 0%,#3A2FD0 55%,#211C80 100%);color:#fff;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom))}
+#gate[hidden]{display:none}
+body.gated{overflow:hidden}
+.gate-in{width:min(420px,100%);display:grid;justify-items:center;gap:14px;text-align:center;animation:rise .5s var(--ease) both}
+.gate-in h1{font:800 28px/1.25 var(--f-display);margin:0}
+.gate-in>p{color:rgba(255,255,255,.85);font-size:15px}
+.gate-feats{list-style:none;margin:6px 0;padding:0;display:grid;gap:10px;width:100%}
+.gate-feats li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;text-align:start;font-size:15px}
+.gate-feats svg{flex:none;width:38px;height:38px;padding:8px;border-radius:12px;background:#FFC83D;fill:none;stroke:#1B1F4B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gate-in .gbtn{background:#fff;color:#1B1F4B;width:100%;justify-content:center;padding:15px!important;font-size:16px!important;border-radius:16px;border:0;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.gate-in .gbtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.gate-in small{color:rgba(255,255,255,.7);font-size:12.5px}
+.gate-lang{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:99px;padding:6px 16px;font-size:14px}
+
+/* settings */
+.set-group{background:var(--surface);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+.set-group h2{font-size:13px;font-weight:700;color:var(--muted);padding:14px 16px 4px;margin:0}
+.set-row{display:grid;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:0}
+.set-row>span{font-weight:600}
+.set-row>span small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.set-opts{display:flex;flex-wrap:wrap;gap:6px}
+.set-opts button{border:1px solid var(--line);background:var(--sunk);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--ink)}
+.set-opts button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.set-preview{background:var(--sunk);border-radius:12px;padding:12px;font-size:15px}
+.set-acct{display:flex;align-items:center;gap:12px}
+.set-acct img{width:44px;height:44px;border-radius:50%}
+.hm-set{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;padding:10px;border-radius:12px;background:var(--sunk)}
+.hm-set svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:1000px){.side .hm-set{order:5;background:transparent;color:var(--band-muted)}.side .hm-set:hover{background:var(--sunk);color:var(--ink)}}
+main{zoom:var(--zoom,1)}
+
+/* app mode (Android): screen title in the top bar like a native app, no website extras */
+.app-title{display:none}
+@media (max-width:999px){
+  .is-app .brand b{display:none}
+  .is-app .app-title{display:block;font:800 21px/1.1 var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.is-app .web-only{display:none!important}
+
 </style>
 
+<!-- opening animation: Bobo pops in, says hello, the name rises letter by letter; tap to skip -->
+<div id="intro" aria-hidden="true">
+  <div class="in-glow"></div>
+  <div class="in-stage">
+    <div class="in-logo"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#FFC83D"/><path d="M32 10c12.5 0 21 8 21 20s-8.5 21-21 21c-3 0-5.8-.5-8.2-1.5L16 54l2.4-7.6C13.8 42.6 11 36.8 11 30c0-12 8.5-20 21-20z" fill="#3B4BF0" stroke="#1B1F4B" stroke-width="2.2" stroke-linejoin="round"/><path d="M14.5 38q17 9 35-3" fill="none" stroke="#1B1F4B" stroke-width="6" stroke-linecap="round"/><path d="M14.5 38q17 9 35-3" fill="none" stroke="#FFD84A" stroke-width="3.4" stroke-linecap="round"/><g class="in-eyes"><ellipse cx="25" cy="26" rx="6" ry="7" fill="#fff" stroke="#1B1F4B" stroke-width="1.8"/><ellipse cx="39" cy="26" rx="6" ry="7" fill="#fff" stroke="#1B1F4B" stroke-width="1.8"/><circle cx="26.2" cy="27.3" r="3.3" fill="#1B1F4B"/><circle cx="40.2" cy="27.3" r="3.3" fill="#1B1F4B"/><circle cx="27.4" cy="25.6" r="1.2" fill="#fff"/><circle cx="41.4" cy="25.6" r="1.2" fill="#fff"/></g><path d="M28.5 34.5q3.5 3.2 7 0" fill="none" stroke="#1B1F4B" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+    <div class="in-bubble" dir="ltr">Hello!</div>
+    <div class="in-word" dir="ltr"><span style="--i:0">f</span><span style="--i:1">l</span><span style="--i:2">u</span><span style="--i:3">e</span><span style="--i:4">n</span><span style="--i:5">t</span><span class="sp"> </span><span class="r" style="--i:7">r</span><span class="r" style="--i:8">o</span><span class="r" style="--i:9">u</span><span class="r" style="--i:10">t</span><span class="r" style="--i:11">e</span></div>
+    <p class="in-tag"><span class="ar">اتكلم إنجليزي من غير ما تترجم</span><span class="en" dir="ltr">Speak English without translating</span></p>
+  </div>
+</div>
+<div id="gate" hidden></div>
 <aside class="side">
 <header><div class="wrap" id="head"></div></header>
 <nav aria-label="Sections"><div class="wrap" id="nav"></div></nav>
@@ -925,6 +1003,7 @@ body{margin:0}
   <section id="v-test" hidden></section>
   <section id="v-read" hidden></section>
   <section id="v-watch" hidden></section>
+  <section id="v-settings" hidden></section>
 </div></main>
 
 <script>
@@ -1388,10 +1467,10 @@ const NAV=[['today','النهارده','Today'],['path','المسار','Path'],[
 function renderShell(){
   document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
   const total=STAGES.reduce((a,s)=>a+s.c.length,0),n=STAGES.reduce((a,_,i)=>a+stageDone(i),0),p=Math.round(n/total*100);
-  $('head').innerHTML=`<a class="brand" href="#home" style="color:inherit;text-decoration:none">${LOGO}<div><b class="en" dir="ltr">Fluent <span>Route</span></b><small>${L('من الصفر لحد ما الإنجليزي يطلع لوحده','From zero until English comes out on its own')}</small></div></a>
+  $('head').innerHTML=`<a class="brand" href="#home" style="color:inherit;text-decoration:none">${LOGO}<div><b class="en" dir="ltr">Fluent <span>Route</span></b><span class="app-title"></span><small>${L('من الصفر لحد ما الإنجليزي يطلع لوحده','From zero until English comes out on its own')}</small></div></a>
    <div class="hstats"><span class="hs fire" title="${L('أيام ورا بعض','Day streak')}">🔥 <b class="en">${streakFrom(fullDays,today())}</b></span><span class="hs xp" title="${L('نقط النهارده','XP today')}">⚡ <b class="en" data-xp>${xp.n}</b></span></div>
    <button class="hmenu-btn" data-hmenu aria-expanded="false" aria-label="${L('حسابي والإعدادات','Account and settings')}">${fbUser&&fbUser.photoURL?`<img src="${esc(fbUser.photoURL)}" alt="" referrerpolicy="no-referrer">`:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'}</button>
-   <div class="hmenu">
+   <div class="hmenu"><a class="hm-set" href="#settings">${GEAR}${L('الإعدادات','Settings')}</a>
    <div class="switches">
     <div class="seg" role="group" aria-label="Language"><button data-lang="ar" aria-pressed="${S.lang==='ar'}">عربي</button><button data-lang="en" aria-pressed="${S.lang==='en'}">EN</button></div>${themeBtn()}
    </div>
@@ -2438,7 +2517,7 @@ async function fbInit(){
   const base='https://www.gstatic.com/firebasejs/10.12.2/';
   const [app,auth,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
   const a=app.initializeApp(FIREBASE_CONFIG);fb={auth:auth.getAuth(a),A:auth,db:fs.getFirestore(a),F:fs};
-  auth.onAuthStateChanged(fb.auth,async u=>{fbUser=u;if(u)await pullCloud();renderShell();DRAW[curView()]()});
+  auth.onAuthStateChanged(fb.auth,async u=>{fbUser=u;authReady=true;gate();if(u)await pullCloud();renderShell();DRAW[curView()]()});
   return fb;
 }
 async function signIn(){
@@ -2821,7 +2900,7 @@ let navCount=0;
 window.addEventListener('hashchange',()=>navCount++);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-again]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();renderWatch()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='myLinkForm')return;e.preventDefault();myLink=$('myLinkIn').value.trim();store.set('fr-mylink',myLink);if(location.hash==='#watch/link')renderWatch();else location.hash='#watch/link'});
-const PARENT={read:h=>h.includes('/')?'#read':'#more',watch:()=>'#more',test:()=>'#today'};
+const PARENT={read:h=>h.includes('/')?'#read':'#more',watch:()=>'#more',test:()=>'#today',settings:()=>'#today'};
 function drawBackbar(v){const b=$('backbar');b.hidden=!PARENT[v];if(!b.hidden)$('backBtn').textContent=L('→ رجوع','← Back')}
 $('backBtn').addEventListener('click',()=>{const v=curView();if(navCount>0){navCount-=2;history.back()}else location.hash=PARENT[v](location.hash)});
 /* =========================================================
@@ -2895,10 +2974,10 @@ function boboVoice(m){
   }).catch(()=>boboTalk(m,text)); // no recording: the browser voice with syllable lip sync
 }
 // XP: points for every bit of practice, a daily goal, and Bobo cheering you on
-const XP_GOAL=50;
+let XP_GOAL=50; // the user can pick 20, 50 or 100 in Settings
 let xp=store.get('fr-xp',{t:0,d:today(),n:0});if(xp.d!==today())xp={t:xp.t||0,d:today(),n:0};
 const pickOne=a=>a[Math.floor(Math.random()*a.length)];
-const CHEER=[['برافو! ✨','Nice one! ✨'],['عاش يا بطل!','You got it!'],['ممتاز، كمّل كده!','Great, keep going!'],['إنجليزيك بيتحسن!','Your English is growing!'],['حلو أوي!','Awesome!']];
+const CHEER=[['برافو!','Nice one!'],['عاش يا بطل!','You got it!'],['ممتاز، كمّل كده!','Great, keep going!'],['إنجليزيك بيتحسن!','Your English is growing!'],['حلو أوي!','Awesome!']];
 const OOPS=[['ولا يهمك، هترجعلك تاني','No worries, it will come back'],['قربت جدًا!','So close!'],['الغلط بيعلّم، جرّب تاني','Mistakes teach. Try again']];
 let coachT=0;
 function coach(msg,mood='happy',ms=2600){
@@ -2933,16 +3012,90 @@ function greetHTML(streak){
 }
 console.assert(mascot('cheer').includes('m-cheer')&&greetHTML(0).includes('goal-ring'),'mascot');
 /* =========================================================
+   app mode, settings, sign-in screen, intro
+   ========================================================= */
+const isApp=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+if(isApp)document.documentElement.classList.add('is-app');
+// look settings live on this device only (fr-ui): font, text size, daily goal
+const FONTS={readex:['Readex Pro','"Readex Pro"',''],cairo:['Cairo','"Cairo"','Cairo:wght@400;600;700'],tajawal:['Tajawal','"Tajawal"','Tajawal:wght@400;500;700'],plex:['IBM Plex Arabic','"IBM Plex Sans Arabic"','IBM+Plex+Sans+Arabic:wght@400;500;700'],almarai:['Almarai','"Almarai"','Almarai:wght@400;700']};
+const SIZES=[[.9,'صغير','Small'],[1,'عادي','Normal'],[1.12,'كبير','Large'],[1.25,'أكبر','Larger']];
+const GOALS=[20,50,100];
+let ui=Object.assign({font:'readex',size:1,goal:50},store.get('fr-ui',{}));
+function applyUI(){
+  const f=FONTS[ui.font]||FONTS.readex,R=document.documentElement.style;
+  if(f[2]&&!document.querySelector(`link[data-font="${ui.font}"]`))document.head.insertAdjacentHTML('beforeend',`<link rel="stylesheet" data-font="${ui.font}" href="https://fonts.googleapis.com/css2?family=${f[2]}&display=swap">`);
+  R.setProperty('--f-body',`${f[1]},"Readex Pro","Segoe UI",Tahoma,system-ui,sans-serif`);
+  R.setProperty('--zoom',ui.size);XP_GOAL=GOALS.includes(+ui.goal)?+ui.goal:50;
+}
+applyUI();
+const GEAR='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+function renderSettings(){
+  const opt=(k,v,label,on)=>`<button data-set="${k}" data-v="${v}" aria-pressed="${on}">${label}</button>`;
+  const th=document.documentElement.getAttribute('data-theme')||'auto';
+  $('v-settings').innerHTML=`<div class="stack">
+   <h1 class="st">${L('الإعدادات','Settings')}</h1>
+   <div class="set-group"><h2>${L('الحساب','Account')}</h2>
+    <div class="set-row">${fbUser?`<div class="set-acct">${fbUser.photoURL?`<img src="${esc(fbUser.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<span><strong>${esc(fbUser.displayName||'')}</strong><br><small class="muted">${L('تقدمك بيتحفظ على حسابك','Your progress is saved to your account')}</small></span></div><button class="btn ghost" data-auth="out">${L('تسجيل الخروج','Sign out')}</button>`:`<span>${L('مش مسجّل دخول','Not signed in')}</span><button class="gbtn" data-auth="in">${G_ICON}${L('الدخول بجوجل','Sign in with Google')}</button>`}</div></div>
+   <div class="set-group"><h2>${L('الشكل','Look')}</h2>
+    <div class="set-row"><span>${L('الوضع','Theme')}</span><div class="set-opts">${opt('theme','light',L('فاتح','Light'),th==='light')}${opt('theme','dark',L('غامق','Dark'),th==='dark')}${opt('theme','auto',L('زي الموبايل','Like my phone'),th==='auto')}</div></div>
+    <div class="set-row"><span>${L('الخط','Font')}</span><div class="set-opts">${Object.entries(FONTS).map(([k,f])=>`<button data-set="font" data-v="${k}" aria-pressed="${ui.font===k}" style="font-family:${f[1].replace(/"/g,"'")},sans-serif">${f[0]}</button>`).join('')}</div></div>
+    <div class="set-row"><span>${L('حجم الكلام','Text size')}</span><div class="set-opts">${SIZES.map(([v,a,e])=>opt('size',v,L(a,e),+ui.size===v)).join('')}</div>
+      <p class="set-preview">${L('ده شكل الكلام في التطبيق. ','This is how text looks in the app. ')}<span class="en" dir="ltr">The quick brown fox jumps over the lazy dog.</span></p></div>
+    <div class="set-row"><span>${L('الحركة','Motion')}<small>${L('الأنيميشن والانتقالات','Animations and transitions')}</small></span><div class="set-opts">${opt('motion','1',L('شغالة','On'),motionPref())}${opt('motion','0',L('مقفولة','Off'),!motionPref())}</div></div>
+   </div>
+   <div class="set-group"><h2>${L('التعلم','Learning')}</h2>
+    <div class="set-row"><span>${L('لغة التطبيق','App language')}</span><div class="set-opts">${opt('lang','ar','عربي',S.lang==='ar')}${opt('lang','en','English',S.lang==='en')}</div></div>
+    <div class="set-row"><span>${L('اللهجة','Accent')}<small>${L('الأصوات اللي بتسمعها','The voices you hear')}</small></span><div class="set-opts">${opt('accent','us',L('أمريكي','American'),S.accent==='us')}${opt('accent','uk',L('بريطاني','British'),S.accent==='uk')}</div></div>
+    <div class="set-row"><span>${L('هدف اليوم','Daily goal')}<small>${L('عدد النقط اللي عايز توصلها كل يوم','How many XP you aim for each day')}</small></span><div class="set-opts">${GOALS.map(g=>opt('goal',g,`<span class="en">${g} XP</span>`,XP_GOAL===g)).join('')}</div></div>
+   </div>
+   <div class="set-group"><h2>${L('عن التطبيق','About')}</h2>
+    <div class="set-row"><span>Fluent Route<small>${L('ببلاش، ومن غير إعلانات. الكتب من Project Gutenberg.','Free, with no ads. Books from Project Gutenberg.')}</small></span></div></div>
+  </div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-set]');if(!b)return;const k=b.dataset.set,v=b.dataset.v;
+  if(k==='theme'){if(v==='auto'){document.documentElement.removeAttribute('data-theme');store.set('fr-theme',null)}else{document.documentElement.setAttribute('data-theme',v);store.set('fr-theme',v)}}
+  else if(k==='motion'){if((v==='1')!==motionPref())document.querySelector('[data-motion]')?.click()}
+  else if(k==='lang'){S.lang=v;store.set('fr-lang',v);renderShell()}
+  else if(k==='accent'){S.accent=v;store.set('fr-accent',v);say(v==='uk'?'Hello, this is British English.':'Hi, this is American English.')}
+  else{ui[k]=k==='font'?v:+v;store.set('fr-ui',ui);applyUI()}
+  renderSettings();
+});
+// sign-in is required: on the website everything but the landing page, in the app everything
+let authReady=false;
+const GATE_ICONS=[ICONS.path,ICONS.speak,ICONS.more];
+function gate(){
+  const need=authReady&&!!fb&&!fbUser&&(isApp||curView()!=='home'),g=$('gate');
+  if(need)g.innerHTML=`<div class="gate-in">${mascot('wave',150)}
+    <h1>${L('أهلًا بيك في Fluent Route','Welcome to Fluent Route')}</h1>
+    <p>${L('سجّل دخولك عشان تقدمك يتحفظ وتكمل من أي جهاز.','Sign in so your progress is saved and follows you to any device.')}</p>
+    <ul class="gate-feats">${[[L('اختبار بيحدد مستواك الحقيقي، وبعده خريطة على قدك','A test finds your real level, then a map made for you')],[L('اتكلم بالمايك، وخد تصحيح لكل كلمة','Speak into the mic and get each word checked')],[L('كتب ومشاهد ومسلسلات جوه التطبيق','Books, scenes and series inside the app')]].map(([t],i)=>`<li><svg viewBox="0 0 24 24">${GATE_ICONS[i]}</svg><span>${t}</span></li>`).join('')}</ul>
+    <button class="gbtn" data-auth="in">${G_ICON}${L('كمّل بحساب جوجل','Continue with Google')}</button>
+    <small>${L('بنستخدم حسابك بس عشان نحفظ تقدمك.','We only use your account to save your progress.')}</small>
+    <button class="gate-lang" data-gate-lang>${S.lang==='ar'?'English':'عربي'}</button></div>`;
+  g.hidden=!need;document.body.classList.toggle('gated',need);
+}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-gate-lang]'))return;S.lang=S.lang==='ar'?'en':'ar';store.set('fr-lang',S.lang);renderAll()});
+// intro: runs once per visit (every launch in the app); tap skips it
+(function(){
+  const el=$('intro');if(!el||!document.documentElement.classList.contains('intro-on'))return;
+  sessionStorage.setItem('fr-intro','1');
+  const end=()=>{if(el.classList.contains('out'))return;el.classList.add('out');setTimeout(()=>{document.documentElement.classList.remove('intro-on');el.remove()},500)};
+  el.addEventListener('click',end);setTimeout(end,motionPref()?2600:500);
+})();
+/* =========================================================
    routing
    ========================================================= */
-const VIEWS=['home','today','path','speak','words','more','test','read','watch'];
+const VIEWS=['home','today','path','speak','words','more','test','read','watch','settings'];
 let shown=null;
 // new visitors land on the landing page; returning learners go straight to Today
 const hasProgress=()=>!!place||Object.keys(checks).length>0||Object.keys(srs).length>0||!!store.get('fr-lastTest',null);
 const curView=()=>{const h=location.hash.slice(1).split('/')[0];return VIEWS.includes(h)?h:'home'};
-function markNav(){const v=['read','watch'].includes(curView())?'more':curView();document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function markNav(){const v=['read','watch'].includes(curView())?'more':curView();const at=document.querySelector('.app-title'),nv=NAV.find(n=>n[0]===v);if(at)at.textContent=nv?L(nv[1],nv[2]):{test:L('اختبار المستوى','Level test'),settings:L('الإعدادات','Settings')}[v]||'Fluent Route';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 function route(){
   const v=curView();
+  if(isApp&&v==='home'){location.replace('#today');return} // the app has no landing page
+  $('head').classList.remove('open');
   document.body.classList.toggle('on-home',v==='home');
   if(v!=='speak')stopRec();
   if(v!=='read')rdStop();
@@ -2951,12 +3104,12 @@ function route(){
   VIEWS.forEach(x=>{const el=$('v-'+x);el.hidden=x!==v;if(x!==v)el.innerHTML=''});
   drawBackbar(v);DRAW[v]();
   const el=$('v-'+v);el.classList.remove('view');void el.offsetWidth;el.classList.add('view');
-  markNav();if(shown!==null)window.scrollTo(0,0);shown=v;
+  markNav();gate();if(shown!==null)window.scrollTo(0,0);shown=v;
 }
 // each screen draws itself only while it is the one in view
-const DRAW={home:renderHome,today:renderToday,path:renderPath,speak:renderSpeak,words:renderWords,more:renderMore,test:renderTest,read:renderRead,watch:renderWatch};
+const DRAW={home:renderHome,today:renderToday,path:renderPath,speak:renderSpeak,words:renderWords,more:renderMore,test:renderTest,read:renderRead,watch:renderWatch,settings:renderSettings};
 const onlyIf=(k,f)=>(...a)=>{if(curView()===k)return f(...a)};
-renderHome=onlyIf('home',renderHome);renderToday=onlyIf('today',renderToday);renderPath=onlyIf('path',renderPath);renderWords=onlyIf('words',renderWords);renderSpeak=onlyIf('speak',renderSpeak);renderMore=onlyIf('more',renderMore);renderTest=onlyIf('test',renderTest);renderRead=onlyIf('read',renderRead);renderWatch=onlyIf('watch',renderWatch);
+renderHome=onlyIf('home',renderHome);renderToday=onlyIf('today',renderToday);renderPath=onlyIf('path',renderPath);renderWords=onlyIf('words',renderWords);renderSpeak=onlyIf('speak',renderSpeak);renderMore=onlyIf('more',renderMore);renderTest=onlyIf('test',renderTest);renderRead=onlyIf('read',renderRead);renderWatch=onlyIf('watch',renderWatch);renderSettings=onlyIf('settings',renderSettings);
 function renderAll(){renderShell();route()}
 window.addEventListener('hashchange',route);
 renderAll();
