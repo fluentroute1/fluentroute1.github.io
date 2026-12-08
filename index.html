@@ -951,6 +951,44 @@ main{zoom:var(--zoom,1)}
 }
 .is-app .web-only{display:none!important}
 
+/* IELTS */
+.ie-entry{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--ink);color:var(--bg);text-decoration:none;box-shadow:var(--sh)}
+.ie-entry>b{font:800 13px/1 system-ui;letter-spacing:.08em;padding:10px 8px;border-radius:12px;background:#FFC83D;color:#121935}
+.ie-entry span{display:grid;gap:2px;min-width:0}.ie-entry small{opacity:.75}
+.ie-hero{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:20px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent-deep,#2b37b8));color:#fff;box-shadow:var(--sh)}
+.ie-hero h1{margin:4px 0;font-size:clamp(22px,5vw,30px);color:#fff}.ie-hero p{margin:0;opacity:.9}.ie-hero small{opacity:.8;letter-spacing:.04em}
+.ie-big{display:grid;justify-items:center;gap:2px;flex:none;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.16)}.ie-big b{font-size:34px;line-height:1}.ie-big span{font-size:12px;opacity:.85}
+.ie-type{display:grid;gap:10px;grid-template-columns:1fr 1fr}.ie-type button{display:grid;gap:4px;text-align:start;padding:14px;border-radius:14px;border:2px solid var(--line,#ddd);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.ie-type button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}.ie-type span{font-size:13px;opacity:.75}
+.ie-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ie-steps{display:flex;gap:6px;flex-wrap:wrap}.ie-steps span{font-size:13px;padding:6px 10px;border-radius:99px;background:var(--surface);opacity:.6}.ie-steps .on{opacity:1;background:var(--accent);color:#fff}.ie-steps .done{opacity:1}
+.ie-top{display:flex;justify-content:space-between;align-items:center;position:sticky;top:64px;z-index:2;padding:8px 12px;border-radius:12px;background:var(--surface);box-shadow:var(--sh)}
+.ie-clock{font:700 16px/1 ui-monospace,monospace}.ie-clock.over{color:#D93A3A}
+.ie-ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.ie-qs{margin:0;padding-inline-start:22px;display:grid;gap:14px}.ie-q p{margin:0 0 6px}
+.ie-q.ok{--c:#12A372}.ie-q.bad{--c:#D93A3A}.ie-q.ok,.ie-q.bad{border-inline-start:3px solid var(--c);padding-inline-start:8px}.ie-fb{color:var(--c);font-size:14px;margin:6px 0 0!important}
+.ie-opts{display:flex;gap:8px;flex-wrap:wrap}.ie-opts.col{flex-direction:column}.ie-opts label{display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--bg);cursor:pointer;direction:ltr;text-align:left}
+.ie-opts input{accent-color:var(--accent);margin:0}
+.ie-gap,.ie-sel,#ieTxt,#ieSay{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line,#ccc);background:var(--bg);color:var(--ink);font:16px/1.5 inherit;font-family:inherit}
+.ie-gap{max-width:260px;direction:ltr}#ieTxt,#ieSay{resize:vertical}
+.ie-pass{line-height:1.75;text-align:left}.ie-pass h2{margin-top:0}.ie-heads{text-align:left;line-height:1.8}
+.ie-script{margin-top:10px;font-size:14px}.ie-prompt{font-weight:600;line-height:1.6}
+.ie-wc{text-align:end;margin:0}.ie-wc.over{color:#12A372}
+.ie-chart{margin:12px 0 0;color:var(--ink)}.ie-chart svg{width:100%;height:auto;direction:ltr}.ie-chart figcaption{font-size:13px}
+.ie-crit .ie-bar,.ie-skill{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;margin:8px 0}
+.ie-bar i{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--accent) var(--w),color-mix(in srgb,var(--ink) 10%,transparent) var(--w))}
+.ie-track{position:relative;height:10px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.ie-track i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);border-radius:9px}.ie-track .st{background:color-mix(in srgb,var(--accent) 35%,transparent)}.ie-track .nw{background:var(--accent);height:4px;top:3px}
+.ie-track em{position:absolute;top:-4px;bottom:-4px;inset-inline-start:var(--w);width:3px;border-radius:2px;background:#F2A93B}
+.ie-skill b{font-size:13px;white-space:nowrap}
+.ie-tips{margin:10px 0;padding-inline-start:20px;display:grid;gap:6px}
+.ie-card{text-align:left;border:2px dashed var(--accent)}.ie-card ul{margin:6px 0 0}
+.ie-askq p{font-size:18px}.ie-live{min-height:1.5em;text-align:left;opacity:.8}.ie-prep{font:700 15px ui-monospace,monospace;text-align:center}
+[data-irec].rec{background:#D93A3A}
+.ie-verdict{display:flex;gap:14px;align-items:center}.ie-verdict.yes{border:2px solid #12A372}.ie-verdict.no{border:2px solid #F2A93B}.ie-verdict p{margin:4px 0 10px}
+.ie-lesson{margin:0;padding-inline-start:20px;display:grid;gap:10px;line-height:1.7}
+@media(max-width:560px){.ie-type{grid-template-columns:1fr}.ie-hero{flex-direction:column;align-items:flex-start}.ie-crit .ie-bar,.ie-skill{grid-template-columns:70px 1fr auto}}
+
 </style>
 
 <!-- opening animation: Bobo pops in, says hello, the name rises letter by letter; tap to skip -->
@@ -1004,6 +1042,7 @@ main{zoom:var(--zoom,1)}
   <section id="v-read" hidden></section>
   <section id="v-watch" hidden></section>
   <section id="v-settings" hidden></section>
+  <section id="v-ielts" hidden></section>
 </div></main>
 
 <script>
@@ -1546,6 +1585,7 @@ function renderToday(){
      <a class="btn big continue" href="#path">${L('كمّل المسار','Continue your route')}</a>
    </div>
    ${(()=>{const bk=lastBook()||recBook()[0],b=bookFor(bk),bp=bookPct(bk),due=dueCards('all').length;return `<div class="quick"><a href="#speak" style="--t:#F2545B"><svg viewBox="0 0 24 24">${ICONS.speak}</svg><b>${L('اتكلم','Speak')}</b><small>${L('قلّد، إملاء، ودنك','Repeat, dictation, ear')}</small></a><a href="#words" style="--t:#12A372"><svg viewBox="0 0 24 24">${ICONS.words}</svg><b>${L('كلمات','Words')}</b><small>${due?L(`${due} للمراجعة`,`${due} to review`):L('كله متراجع','All reviewed')}</small></a><a href="#read/${bk}" style="--t:#E8890C"><svg viewBox="0 0 24 24">${ICONS.more}</svg><b>${lastBook()?L('كمّل قراية','Keep reading'):L('اقرا','Read')}</b><small class="en" dir="ltr">${esc(b[1])}${bp?' · '+bp+'%':''}</small></a><a href="#watch/random" style="--t:#7C4DFF"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><b>${L('اتفرج','Watch')}</b><small>${L('مشهد على مستواك','A scene at your level')}</small></a></div>`})()}
+   <a class="ie-entry" href="#ielts"><b>IELTS</b><span><strong>${ie&&ie.diag?L(`خطة IELTS: اليوم ${ieDay()+1}`,`IELTS plan: day ${ieDay()+1}`):L('جهّز نفسك لامتحان IELTS','Get ready for IELTS')}</strong><small>${ie&&ie.diag?L(`مستواك ${fmtB(ieOverall(Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]))))} · هدفك ${fmtB(ie.target)}`,`Level ${fmtB(ieOverall(Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]))))} · target ${fmtB(ie.target)}`):L('اختبار، خطة يومية، واختبار نهائي','A test, a daily plan and a final test')}</small></span></a>
    ${fbUser?'':`<div class="panel" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>${L('سجّل بجوجل عشان تقدمك يتحفظ على كل أجهزتك','Sign in with Google to keep your progress on every device')}</span><button class="gbtn" data-auth="in">${G_ICON}${L('تسجيل الدخول / حساب جديد','Sign in / Sign up')}</button></div>`}
    </div><div class="stack">
    <div class="sec-head"><h2>${L('روتين النهارده','Today\'s routine')}</h2><small>${n===T.length?L('خلصت النهارده','All done today'):L(`${n} من ${T.length} · بتتعلّم لوحدها لما تخلصها`,`${n} of ${T.length} · they tick themselves when you finish`)}</small></div>
@@ -1758,6 +1798,7 @@ function renderMore(){
     v.innerHTML=tabs+`<div class="sec-head"><h1 class="st">${L('المكتبة','Library')}</h1><small>${L(`${list.length} مصدر`,`${list.length} resources`)}</small></div>
      <div class="chips">${[[-1,L('كل المستويات','All levels')],...LV.map((l,i)=>[i,l])].map(([k,t])=>`<button class="chip" data-l="${k}" aria-pressed="${k===fLv}">${t}</button>`).join('')}</div>
      <div class="chips">${[['all',L('الكل','All')],...Object.entries(TYPES).map(([k,p])=>[k,tx(p)])].map(([k,t])=>`<button class="chip" data-t="${k}" aria-pressed="${k===fType}">${t}</button>`).join('')}</div>
+     ${fType==='all'?`<a class="cta" href="#ielts" style="text-decoration:none;color:inherit"><div><strong>${L('قسم IELTS','IELTS prep')}</strong><p>${L('اختبار يعرّفك مستواك، خطة يومية لحد ما تبقى جاهز، واختبار نهائي.','A test, a daily plan until you are ready, and a final test.')}</p></div><span class="btn">${L('ابدأ','Start')}</span></a>`:''}
      ${fType==='all'||fType==='book'?`<a class="cta" href="#read" style="text-decoration:none;color:inherit"><div><strong>${L('اقرا ١٢ كتاب كامل جوه الموقع','Read 12 whole books inside the site')}</strong><p>${L('دوس على أي كلمة تسمعها وتعرف معناها وتحفظها في بطاقاتك.','Tap any word to hear it, see its meaning and save it to your cards.')}</p></div><span class="btn">${L('افتح الكتب','Open the books')}</span></a>`:''}
      <div class="list" id="libList">${list.map(r=>itemHTML(r,true)).join('')||`<p class="muted">${L('مفيش حاجة بالاختيار ده.','Nothing matches.')}</p>`}</div>`;
     stagger($('libList'));
@@ -2507,7 +2548,7 @@ $('v-home').addEventListener('click',e=>{
    Until it is filled in, the sign-in button explains that it is not set up yet.
    ========================================================= */
 const FIREBASE_CONFIG={apiKey:'AIzaSyBd_zM8rg6D9x0gtQHk44AQc5uW1kxlBR4',authDomain:'fluent-route-ed587.firebaseapp.com',projectId:'fluent-route-ed587',storageBucket:'fluent-route-ed587.firebasestorage.app',messagingSenderId:'990654544590',appId:'1:990654544590:web:1b0ee75a81abaded8f6e9f'};
-const SYNC_KEYS=['fr-checks','fr-place','fr-srs','fr-day','fr-days','fr-lastTest','fr-lang','fr-accent','fr-lv','fr-map','fr-mapdone','fr-test','fr-read','fr-mywords','fr-lastbook','fr-xp'];
+const SYNC_KEYS=['fr-checks','fr-place','fr-srs','fr-day','fr-days','fr-lastTest','fr-lang','fr-accent','fr-lv','fr-map','fr-mapdone','fr-test','fr-read','fr-mywords','fr-lastbook','fr-xp','fr-ielts'];
 const G_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 let fb=null,fbUser=null,pushTimer=null;
 const authHTML=()=>fbUser?`<span class="who">${fbUser.photoURL?`<img src="${esc(fbUser.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc((fbUser.displayName||'').split(' ')[0])}</span><button data-auth="out">${L('خروج','Sign out')}</button></span>`
@@ -2546,6 +2587,7 @@ function mergeData(loc,cld){
     else if(k==='fr-read'){const m={...b};for(const s in a){const x=a[s],y=m[s];m[s]=y?{n:x.n||y.n,ch:Math.max(x.ch||0,y.ch||0),pg:(x.ch||0)===(y.ch||0)?Math.max(x.pg||0,y.pg||0):((x.ch||0)>(y.ch||0)?x.pg:y.pg)||0,done:{...y.done,...x.done}}:x}out[k]=m}
     else if(k==='fr-place'||k==='fr-lastTest')out[k]=later(a,b,'date');
     else if(k==='fr-xp')out[k]=a.d===b.d?{t:Math.max(a.t||0,b.t||0),d:a.d,n:Math.max(a.n||0,b.n||0)}:{...later(a,b,'d'),t:Math.max(a.t||0,b.t||0)};
+    else if(k==='fr-ielts')out[k]=later(a,b,'u');
     else if(k==='fr-map')out[k]=later(loc['fr-place'],cld['fr-place'],'date')===loc['fr-place']?a:b; // the map follows the newer test
     else out[k]=a; // settings and an unfinished test: this device's own
   }
@@ -2900,7 +2942,7 @@ let navCount=0;
 window.addEventListener('hashchange',()=>navCount++);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-again]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();renderWatch()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='myLinkForm')return;e.preventDefault();myLink=$('myLinkIn').value.trim();store.set('fr-mylink',myLink);if(location.hash==='#watch/link')renderWatch();else location.hash='#watch/link'});
-const PARENT={read:h=>h.includes('/')?'#read':'#more',watch:()=>'#more',test:()=>'#today',settings:()=>'#today'};
+const PARENT={read:h=>h.includes('/')?'#read':'#more',watch:()=>'#more',test:()=>'#today',settings:()=>'#today',ielts:h=>h.includes('/')?'#ielts':'#today'};
 function drawBackbar(v){const b=$('backbar');b.hidden=!PARENT[v];if(!b.hidden)$('backBtn').textContent=L('→ رجوع','← Back')}
 $('backBtn').addEventListener('click',()=>{const v=curView();if(navCount>0){navCount-=2;history.back()}else location.hash=PARENT[v](location.hash)});
 /* =========================================================
@@ -3084,14 +3126,500 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-gate-lang]'))r
   el.addEventListener('click',end);setTimeout(end,motionPref()?2600:500);
 })();
 /* =========================================================
+   IELTS prep: original practice material written for this site in the style of the exam
+   (not copied from any real paper). q types: tf = True/False/Not Given, gap = up to n words,
+   head = paragraph heading, mc = the first option is right (shown shuffled)
+   ========================================================= */
+const IE_LISTEN={
+ d:{t:'Diagnostic listening',parts:[
+  {h:'Part 1: a phone call',lines:[
+   ['Leo','Good morning, Riverside Sports Centre. How can I help?'],
+   ['Sara','Hi, I would like to join the adult swimming class, please.'],
+   ['Leo','Of course. Can I take your surname?'],
+   ['Sara','It is Holloway. H, O, L, L, O, W, A, Y.'],
+   ['Leo','Thank you. The beginners group meets on Tuesdays, but the improvers group is on Thursday evenings. Which would suit you?'],
+   ['Sara','I can already swim a little, so Thursday, please.'],
+   ['Leo','Great. The class starts at six thirty and finishes at half past seven.'],
+   ['Sara','And how much does it cost?'],
+   ['Leo','It is forty five pounds for the whole term, which is ten weeks.'],
+   ['Sara','Is there anything I need to bring?'],
+   ['Leo','Just a swimming cap. We provide towels, so you do not need one of those.']],
+  qs:[{type:'gap',n:1,q:'Surname: ______',a:['holloway']},{type:'gap',n:1,q:'Day of the improvers class: ______',a:['thursday','thursdays']},{type:'gap',n:2,q:'Start time: ______ pm',a:['6.30','6:30','six thirty','630']},{type:'gap',n:2,q:'Cost for the term: £______',a:['45','forty five','forty-five']},{type:'gap',n:1,q:'She must bring a swimming ______',a:['cap']}]},
+  {h:'Part 2: a short talk',lines:[
+   ['Emma','Today I want to talk about bees in cities. Many people assume bees prefer the countryside, but city gardens often contain a wider range of flowers than farmland, where a single crop may cover huge areas.'],
+   ['Emma','This variety means city bees can find food for more months of the year. However, there is a problem. Some cities have encouraged so many people to keep honeybees on rooftops that wild bees now struggle to find enough food.'],
+   ['Emma','So what can be done? Experts now suggest that, instead of adding more hives, cities should plant more flowers, especially ones that bloom early in spring and late in autumn, when food is hardest to find.'],
+   ['Emma','Finally, leaving some areas of grass uncut gives wild bees places to nest, and it costs nothing at all.']],
+  qs:[{type:'mc',q:'Why can city gardens be good for bees?',o:['They have a greater variety of flowers','They are warmer than the countryside','They have fewer insects','They are near rooftops']},
+   {type:'mc',q:'What problem does the speaker mention?',o:['Too many honeybees compete with wild bees','Rooftop gardens are too small','City flowers are poisonous','Farmers use too many chemicals']},
+   {type:'mc',q:'What do experts recommend?',o:['Planting flowers that bloom early and late in the year','Adding more hives in parks','Moving bees to farms','Cutting grass more often']},
+   {type:'mc',q:'When is food hardest for bees to find?',o:['In early spring and late autumn','In the middle of summer','At night','After rain']},
+   {type:'mc',q:'What does the speaker say about uncut grass?',o:['It gives wild bees places to nest and costs nothing','It attracts honeybees to rooftops','It is expensive to maintain','It should be removed']}]}]},
+ f:{t:'Final listening',parts:[
+  {h:'Part 1: renting a flat',lines:[
+   ['Jack','Hello, I am calling about the flat advertised on your website.'],
+   ['Emma','Yes, the one on Maple Street? Spelled M, A, P, L, E.'],
+   ['Jack','That is right. How much is the rent?'],
+   ['Emma','It is eight hundred and fifty pounds a month, and bills are not included.'],
+   ['Jack','And is there a deposit?'],
+   ['Emma','Yes, we ask for six weeks of rent as a deposit.'],
+   ['Jack','When would it be available?'],
+   ['Emma','You could move in on the fourteenth of March.'],
+   ['Jack','One more thing. Is there somewhere to leave a bicycle?'],
+   ['Emma','There is no parking for cars, but there is a secure bike store behind the building.']],
+  qs:[{type:'gap',n:1,q:'Street: ______ Street',a:['maple']},{type:'gap',n:4,q:'Monthly rent: £______',a:['850','eight hundred and fifty','eight hundred fifty']},{type:'gap',n:1,q:'Deposit: ______ weeks of rent',a:['6','six']},{type:'gap',n:1,q:'Moving date: 14th ______',a:['march']},{type:'gap',n:1,q:'There is a secure store for ______',a:['bikes','bicycles','bike','bicycle']}]},
+  {h:'Part 2: two students plan a project',lines:[
+   ['Leo','So, for our project on recycling, should we focus on glass or plastic?'],
+   ['Sara','Plastic, I think. There is much more recent research, and our tutor said glass has been studied a lot already.'],
+   ['Leo','Fair point. How should we collect our data? A survey of students?'],
+   ['Sara','A survey is easy, but people often say they recycle more than they really do. I would rather count what actually goes into the bins in our building for two weeks.'],
+   ['Leo','That will take longer, but the results will be more reliable. What about the presentation?'],
+   ['Sara','Let us keep it short. Ten minutes, with one clear chart rather than lots of slides.'],
+   ['Leo','Agreed. I will ask the caretaker for permission to look at the bins tomorrow.']],
+  qs:[{type:'mc',q:'Why do they choose plastic?',o:['There is more recent research on it','It is easier to collect','Their tutor prefers glass','Glass is not recycled']},
+   {type:'mc',q:'What is Sara\'s concern about a survey?',o:['People may not report honestly what they recycle','It takes too long','Students will not answer','It is too expensive']},
+   {type:'mc',q:'How will they collect data?',o:['By counting what goes into the bins','By interviewing the caretaker','By reading research papers','By asking their tutor']},
+   {type:'mc',q:'What do they decide about the presentation?',o:['It will be short with one clear chart','It will use many slides','It will last thirty minutes','It will be a written report']},
+   {type:'mc',q:'What will Leo do tomorrow?',o:['Ask the caretaker for permission','Start the survey','Buy new bins','Email the tutor']}]}]},
+ p:[
+  {t:'Joining a library',parts:[{h:'Part 1 style: form completion',lines:[
+   ['Sara','Hello, I would like to become a member of the library.'],['Leo','Certainly. What is your first name?'],['Sara','Nadia. N, A, D, I, A.'],
+   ['Leo','And your postcode?'],['Sara','It is B, T, seven, four, R, Q.'],['Leo','Thanks. Membership is free, but there is a charge of two pounds if you want a printed card instead of the app.'],
+   ['Sara','The app is fine. How many books can I borrow?'],['Leo','Up to twelve at a time, for three weeks.'],['Sara','And are you open on Sundays?'],['Leo','Only in the afternoon, from one until five.']],
+   qs:[{type:'gap',n:1,q:'First name: ______',a:['nadia']},{type:'gap',n:2,q:'Postcode: ______',a:['bt7 4rq','bt74rq']},{type:'gap',n:1,q:'A printed card costs £______',a:['2','two']},{type:'gap',n:1,q:'Maximum number of books: ______',a:['12','twelve']},{type:'gap',n:1,q:'Sunday opening: 1 pm to ______ pm',a:['5','five']}]}]},
+  {t:'A campus tour',parts:[{h:'Part 2 style: a talk',lines:[
+   ['Jack','Welcome to the university. We are standing outside the main library, which is open twenty four hours a day during exams.'],
+   ['Jack','To your left is the student centre. The careers office has moved from the ground floor to the second floor, next to the cafe.'],
+   ['Jack','The sports hall is a ten minute walk away. Membership is included in your fees, but you must book courts online.'],
+   ['Jack','Finally, if you feel unwell, the health clinic is behind the science building. You do not need an appointment in the mornings.']],
+   qs:[{type:'mc',q:'When is the library open all day and night?',o:['During exams','At weekends','All year','In summer']},{type:'mc',q:'Where is the careers office now?',o:['On the second floor next to the cafe','On the ground floor','In the library','In the sports hall']},
+    {type:'mc',q:'What must students do to use sports courts?',o:['Book online','Pay an extra fee','Bring a card','Ask a teacher']},{type:'mc',q:'What is true about the health clinic?',o:['No appointment is needed in the mornings','It is inside the library','It opens only in the afternoon','Students must pay']}]}]},
+  {t:'A history talk',parts:[{h:'Part 4 style: a lecture',lines:[
+   ['Emma','The history of the bicycle is shorter than many people think. The first two wheeled machine, built in Germany in 1817, had no pedals at all. Riders pushed it along with their feet.'],
+   ['Emma','Pedals arrived in the 1860s, attached directly to the front wheel. To go faster, makers made the front wheel larger and larger, which made the machines dangerous.'],
+   ['Emma','The real breakthrough was the safety bicycle of the 1880s, with two wheels of equal size and a chain driving the back wheel. Its basic design has hardly changed since.'],
+   ['Emma','Bicycles also changed society. They gave women in particular a new freedom to travel independently, and they even influenced fashion, as clothing became more practical.']],
+   qs:[{type:'gap',n:1,q:'The first machine in 1817 had no ______',a:['pedals']},{type:'mc',q:'Why did early pedal bicycles become dangerous?',o:['Their front wheels became very large','They had no brakes','They were too heavy','They used chains']},
+    {type:'gap',n:1,q:'The safety bicycle had a ______ driving the back wheel',a:['chain']},{type:'mc',q:'According to the speaker, bicycles gave women',o:['more freedom to travel independently','better jobs','the right to vote','cheaper clothes']}]}]}]
+};
+const IE_READ={
+ d:{t:'Losing the Dark',p:[
+  'For most of human history, a clear night revealed thousands of stars. Today, more than a third of the world\'s population can no longer see the Milky Way from where they live. The cause is artificial light at night, often called light pollution, which has grown steadily as cities expand and outdoor lighting becomes cheaper.',
+  'The switch to LED street lamps was expected to reduce the problem, because LEDs can be aimed more precisely than older bulbs. In practice, the opposite has often happened. Because LEDs cost less to run, many towns have installed more of them and left them on for longer. A study based on reports from thousands of volunteer stargazers found that the night sky over many regions grew brighter by almost ten percent a year between 2011 and 2022, far faster than satellite measurements had suggested. Satellites, the researchers explained, are poor at detecting the bluish light that LEDs produce.',
+  'The effects go beyond astronomy. Many animals depend on darkness. Young sea turtles find the ocean by moving towards the brightest horizon, which is naturally the sea; lights from hotels and roads can lead them inland instead. Migrating birds can circle lit buildings until they are exhausted. Insects are drawn to lamps in huge numbers, and some scientists believe this contributes to the decline of insect populations, although the size of that effect is still debated.',
+  'Humans may also pay a price. Our bodies use darkness as a signal to produce melatonin, a hormone that regulates sleep. Bright screens and streetlights shining into bedrooms can delay this process. Several studies have linked night-time light to poorer sleep, though it is difficult to separate light from other features of city life such as noise.',
+  'Unlike many environmental problems, light pollution can be reversed quickly. Shielding lamps so that they point downwards, using warmer colours and dimming lights late at night can all make a large difference at low cost. Some places have gone further: a number of towns and parks have been certified as dark sky areas, which attract visitors who want to see the stars. For these communities, darkness has become something to protect rather than a problem to solve.'],
+  qs:[{type:'tf',q:'More than one third of people cannot see the Milky Way from their homes.',a:'T'},{type:'tf',q:'LED lamps have reduced light pollution in most towns.',a:'F'},{type:'tf',q:'Volunteer reports showed the sky getting brighter faster than satellites suggested.',a:'T'},{type:'tf',q:'Newly hatched sea turtles are guided by the moon.',a:'NG'},
+   {type:'gap',n:1,q:'Satellites find it hard to detect the ______ light from LEDs.',a:['bluish','blue']},{type:'gap',n:1,q:'Darkness signals the body to produce a hormone called ______.',a:['melatonin']},{type:'gap',n:2,q:'Scientists still debate how far lamps contribute to the decline of ______.',a:['insects','insect populations','insect population']},
+   {type:'mc',q:'Why have some towns installed more lights?',o:['LEDs are cheaper to run','Residents asked for brighter streets','Older bulbs were banned','Satellites recommended it']},
+   {type:'mc',q:'What does the writer say about light and sleep?',o:['The effect is hard to separate from other city factors','Every study has proved it','It only affects children','It is caused by noise']},
+   {type:'mc',q:'What is the main point of the last paragraph?',o:['Light pollution can be fixed quickly and cheaply','Dark sky parks are too expensive','Cities should stop using LEDs','Tourists cause light pollution']}]},
+ f:{t:'Forests in the City',p:[
+  'When people imagine a forest, they rarely picture a motorway junction. Yet some of the fastest growing woodlands in Europe are now appearing on small, neglected patches of urban land. Many of them follow a method developed in the 1970s by the Japanese botanist Akira Miyawaki, who argued that a forest could be created in decades rather than centuries if the right native species were planted close together.',
+  'A Miyawaki forest can be as small as a tennis court. The soil is first improved with organic material, and then three to five young trees are planted per square metre, far more densely than in a normal plantation. Because the plants compete for light, they grow upwards quickly. Supporters claim these forests grow ten times faster than conventional ones, although independent scientists point out that this figure comes mainly from the method\'s own promoters and has not been widely tested.',
+  'What is less disputed is the effect of trees on city temperatures. Streets with dense tree cover can be several degrees cooler on summer afternoons than nearby streets without trees, partly because leaves provide shade and partly because water evaporates from them. As heatwaves become more frequent, local governments increasingly see trees as part of public health planning rather than decoration.',
+  'Tiny forests also offer benefits that are harder to measure. Schools that have planted them report that children spend more time outside and learn to identify plants and insects. Neighbours who help with planting often meet for the first time. However, critics warn that small forests should not distract from protecting large existing woodlands, which store far more carbon.',
+  'Cost is another concern. Because so many trees are planted and the soil must be prepared carefully, the initial cost per square metre is high. Maintenance is needed for the first two or three years, mainly watering and weeding; after that, the forest is expected to look after itself. Whether these young forests will stay healthy over many decades is a question that only time can answer.'],
+  qs:[{type:'tf',q:'Miyawaki believed forests could be created much faster than in nature.',a:'T'},{type:'tf',q:'A Miyawaki forest must be larger than a football pitch.',a:'F'},{type:'tf',q:'Many independent studies have confirmed the forests grow ten times faster.',a:'F'},{type:'tf',q:'Most Miyawaki forests are planted near hospitals.',a:'NG'},
+   {type:'gap',n:1,q:'Between three and ______ trees are planted per square metre.',a:['five','5']},{type:'gap',n:1,q:'Trees cool streets through shade and the evaporation of ______.',a:['water']},{type:'gap',n:1,q:'Large existing woodlands store much more ______.',a:['carbon']},
+   {type:'mc',q:'Why do the young trees grow upwards quickly?',o:['They compete for light','They get extra water','The soil is poor','They are cut regularly']},
+   {type:'mc',q:'Local governments now increasingly see trees as',o:['part of public health planning','decoration only','too expensive','a cause of heat']},
+   {type:'mc',q:'What is expected after the first two or three years?',o:['The forest will look after itself','The trees must be replanted','The soil must be replaced','The forest will be cut down']}]},
+ p:[
+  {t:'Sleep and Memory',p:[
+   'Scientists have long suspected that sleep helps us remember what we learn, but only recently have they begun to understand how. During deep sleep, the brain appears to replay the activity of the day, moving important information from short-term storage in an area called the hippocampus to longer-term storage in the outer layer of the brain.',
+   'In one experiment, students learned a list of word pairs in the evening. Those who slept normally remembered about twenty percent more the next morning than those who stayed awake all night. Interestingly, even a short afternoon nap of around ninety minutes produced a smaller but clear improvement.',
+   'Not all sleep is equal, however. Alcohol and some medicines reduce the amount of deep sleep, which may explain why people often feel they have slept but still struggle to concentrate. For students preparing for exams, the advice is simple: studying late into the night may be less effective than getting a full night of rest.'],
+   qs:[{type:'tf',q:'The link between sleep and memory has only recently been suspected.',a:'F'},{type:'tf',q:'Students who slept remembered more than those who stayed awake.',a:'T'},{type:'tf',q:'Naps are more effective than a full night of sleep.',a:'F'},{type:'tf',q:'Coffee increases the amount of deep sleep.',a:'NG'},
+    {type:'gap',n:1,q:'Short-term memories are stored in the ______.',a:['hippocampus']},{type:'mc',q:'What does alcohol do, according to the text?',o:['It reduces deep sleep','It improves memory','It causes longer naps','It has no effect']}]},
+  {t:'Farming Upwards',head:['i','The high cost of running indoor farms','ii','How farms are moving into buildings','iii','A future beyond leafy vegetables','iv','Why farmers are leaving the countryside','v','Using less water and no soil','vi','The history of greenhouses'],p:[
+   'A. In warehouses and old factories around the world, lettuce and herbs are growing in stacked trays under pink LED lights. These vertical farms aim to produce food close to the cities that eat it, cutting the distance food travels from field to plate.',
+   'B. Most vertical farms grow plants without soil, feeding the roots with water that contains nutrients. Because this water is collected and reused, some farms say they use up to ninety five percent less water than traditional fields.',
+   'C. The main problem is energy. Replacing the sun with electric lights is expensive, and several well-funded companies have closed after their electricity bills rose. Critics argue that unless the power comes from renewable sources, the environmental benefits are limited.',
+   'D. For now, vertical farms grow mostly leafy greens, which grow quickly and sell for a high price. Researchers are testing strawberries, wheat and even rice, but these crops need more light and space, so it may be years before they can be grown profitably indoors.'],
+   qs:[{type:'head',q:'Paragraph A',a:'ii'},{type:'head',q:'Paragraph B',a:'v'},{type:'head',q:'Paragraph C',a:'i'},{type:'head',q:'Paragraph D',a:'iii'},
+    {type:'gap',n:1,q:'Vertical farms aim to reduce the ______ food travels.',a:['distance']},{type:'mc',q:'Why have some companies closed?',o:['Their electricity costs rose','They used too much water','Their lettuce did not sell','They lacked space']}]},
+  {t:'The Language of Bees',p:[
+   'In the 1940s, the Austrian scientist Karl von Frisch noticed that when a honeybee found a good source of food, other bees from the same hive soon arrived at the same place. He discovered that the returning bee performs a movement, now called the waggle dance, on the surface of the honeycomb.',
+   'The direction of the dance tells other bees the direction of the food in relation to the sun, while the length of the waggle shows how far away it is. Remarkably, bees adjust the angle of the dance during the day to allow for the movement of the sun.',
+   'Von Frisch\'s ideas were doubted at first, and some researchers argued that bees simply followed smells. Later experiments with robotic bees, however, showed that the dance alone could send bees to a particular place. In 1973 he shared the Nobel Prize for his work on animal behaviour.'],
+   qs:[{type:'tf',q:'Von Frisch noticed bees arriving at the same food source.',a:'T'},{type:'tf',q:'The length of the waggle shows the distance to the food.',a:'T'},{type:'tf',q:'All scientists accepted von Frisch\'s ideas immediately.',a:'F'},{type:'tf',q:'Robotic bees are now used on farms.',a:'NG'},
+    {type:'gap',n:1,q:'Bees change the dance during the day because the ______ moves.',a:['sun']},{type:'gap',n:1,q:'Von Frisch won the Nobel Prize in ______.',a:['1973']}]}]
+};
+// Task 2 essays: [0] is the first test, [1] the final test, the rest are for practice
+const IE_W2=[
+ 'Some people believe that learning a foreign language should be compulsory in all schools. To what extent do you agree or disagree?',
+ 'In some countries, many older people choose to keep working after the usual retirement age. What are the reasons for this, and is it a positive or negative development?',
+ 'Some people think children should start school at a very early age, while others believe they should begin later. Discuss both views and give your own opinion.',
+ 'In many countries, people are spending more time working and less time with their families. What are the causes of this, and what effects does it have?',
+ 'Governments should spend money on public transport rather than on building new roads. To what extent do you agree or disagree?',
+ 'More and more people are choosing to study online instead of attending classes in person. Is this a positive or negative development?',
+ 'Tourism brings many benefits to a country, but it can also cause problems. Do the advantages outweigh the disadvantages?',
+ 'Some say the best way to improve public health is to build more sports facilities. Others think this would have little effect. Discuss both views and give your opinion.',
+ 'Many young people today want to become famous rather than have a stable career. Why is this, and is it a good thing?',
+ 'Plastic waste is a growing problem around the world. What are the main causes, and what can be done to solve it?'];
+// Task 1 academic: a bar chart drawn from these numbers
+const IE_W1A=[
+ {q:'The chart shows the percentage of households with internet access in three countries in 2005, 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',unit:'%',cats:['2005','2015','2025'],series:[['Country A',[40,75,96]],['Country B',[20,55,88]],['Country C',[10,30,70]]]},
+ {q:'The chart shows the average number of hours per day that different age groups spent on social media in 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',unit:'h',cats:['16-24','25-34','35-44','45-54','55+'],series:[['Hours per day',[3.6,2.9,2.1,1.6,1.1]]]},
+ {q:'The chart compares the number of visitors (in millions) to a city museum in each season in 2020 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',unit:'m',cats:['Spring','Summer','Autumn','Winter'],series:[['2020',[1.2,2.5,1.1,.6]],['2025',[1.8,3.4,1.5,1.2]]]}];
+const IE_W1G=[
+ 'You recently bought a kitchen appliance, but it stopped working after a week. Write a letter to the shop manager. In your letter: describe the problem, explain what happened when you took it back to the shop, and say what you would like the manager to do.',
+ 'A friend from another country is coming to stay in your town for a week. Write a letter to your friend. In your letter: suggest some places to visit, explain what they should bring, and arrange where you will meet.',
+ 'You need to take a week off work for an important family event. Write a letter to your manager. In your letter: explain why you need the time off, suggest how your work could be covered, and say when you will return.'];
+const IE_S1=[
+ ['Your home','Do you live in a house or a flat?','What do you like most about your home?','Would you like to move somewhere else in the future?'],
+ ['Work or study','Do you work or are you a student?','What do you enjoy about it?','What would you like to change about your job or studies?'],
+ ['Free time','What do you usually do in your free time?','Did you have the same hobbies when you were a child?','Is there a new hobby you would like to try?'],
+ ['Food','What kind of food do you like?','Do you prefer eating at home or in restaurants?','Has the food people eat in your country changed?'],
+ ['Weather','What is the weather usually like where you live?','What kind of weather do you like most?','Does the weather affect your mood?'],
+ ['Technology','How often do you use your phone each day?','What do you mainly use the internet for?','Do you think people use technology too much?']];
+// Part 2 cards: [0] first test, [1] final test, the rest practice
+const IE_S2=[
+ {c:'Describe a teacher who influenced you.',b:['who this teacher was','what subject they taught','what they did that was special','and explain how they influenced you'],p3:['What makes a good teacher?','Will computers replace teachers in the future?']},
+ {c:'Describe a goal you hope to achieve in the future.',b:['what the goal is','why it is important to you','what you are doing to achieve it','and explain how you will feel when you achieve it'],p3:['Why do some people never achieve their goals?','Should parents set goals for their children?']},
+ {c:'Describe a skill you learned that you are proud of.',b:['what the skill is','when and how you learned it','how difficult it was','and explain why you are proud of it'],p3:['Which skills are most useful for young people today?','Is it better to learn skills at school or at work?']},
+ {c:'Describe a place you would like to visit.',b:['where it is','how you know about it','what you would do there','and explain why you want to go there'],p3:['Why do people like travelling to other countries?','How has tourism changed in recent years?']},
+ {c:'Describe a person who helped you at an important time.',b:['who the person is','when they helped you','what they did','and explain how you felt about their help'],p3:['Do people help each other less than in the past?','Should helping others be taught at school?']},
+ {c:'Describe a book or film that made you think.',b:['what it was','when you read or watched it','what it was about','and explain why it made you think'],p3:['Do people read less than they used to?','Should films be used in education?']},
+ {c:'Describe a useful app on your phone.',b:['what the app is','how you found it','how often you use it','and explain why it is useful'],p3:['Are people too dependent on their phones?','How will phones change in the future?']},
+ {c:'Describe a memorable journey you made.',b:['where you went','who you went with','what happened on the way','and explain why it was memorable'],p3:['Why do people enjoy travelling with friends?','Is travel becoming too expensive?']}];
+// short strategy lessons, in the site's own words: [ar title, en title, [[ar, en], ...]]
+const IE_LESSONS=[
+ ['امتحان IELTS ايه أصلًا؟','What is IELTS?',[
+  ['نوعين: <b>Academic</b> للجامعة والدراسة بره، و<b>General Training</b> للشغل والهجرة. الاستماع والكلام واحد في الاتنين، والقراية والكتابة بيختلفوا.','Two types: <b>Academic</b> for university, <b>General Training</b> for work and migration. Listening and speaking are the same; reading and writing differ.'],
+  ['٤ أجزاء: استماع ٣٠ دقيقة (٤٠ سؤال)، قراية ٦٠ دقيقة (٤٠ سؤال)، كتابة ٦٠ دقيقة (مهمتين)، وكلام من ١١ لـ ١٤ دقيقة مع ممتحن.','4 parts: listening 30 min (40 questions), reading 60 min (40), writing 60 min (2 tasks), speaking 11 to 14 min with an examiner.'],
+  ['الدرجة من ٠ لـ ٩ لكل جزء، والدرجة الكلية متوسطهم مقرّب لأقرب نص درجة. أغلب الجامعات بتطلب ٦ أو ٦.٥، وبعضها ٧.','Each part is scored 0 to 9; the overall band is their average rounded to the nearest half. Most universities ask for 6 or 6.5, some 7.'],
+  ['بتمتحنه على ورق أو على كمبيوتر في مركز امتحانات، والشهادة صالحة سنتين.','You take it on paper or on computer at a test centre. Results are valid for two years.']]],
+ ['القراية: True / False / Not Given','Reading: True / False / Not Given',[
+  ['<b>True</b>: النص بيقول نفس المعنى بكلام تاني. <b>False</b>: النص بيقول عكسه. <b>Not Given</b>: النص مبيتكلمش عن النقطة دي خالص.','<b>True</b>: the text says the same thing in other words. <b>False</b>: it says the opposite. <b>Not Given</b>: it says nothing about it.'],
+  ['متستخدمش معلوماتك انت. لو الجملة صح في الحقيقة بس النص مقالهاش، إجابتها Not Given.','Never use your own knowledge. If it is true in real life but the text does not say it, the answer is Not Given.'],
+  ['خلي بالك من كلمات زي all وalways وonly وmost. كلمة واحدة منهم ممكن تقلب الإجابة من True لـ False.','Watch words like all, always, only, most. One of them can turn True into False.'],
+  ['الأسئلة ماشية بترتيب النص، فإجابة سؤال ٤ بتيجي بعد إجابة سؤال ٣.','The questions follow the order of the text.']]],
+ ['القراية: إكمال الجمل','Reading: completion questions',[
+  ['اقرا الحد المسموح: "ONE WORD ONLY" أو "NO MORE THAN TWO WORDS". لو كتبت أكتر، الإجابة غلط حتى لو المعنى صح.','Read the limit: "ONE WORD ONLY" or "NO MORE THAN TWO WORDS". Extra words make the answer wrong.'],
+  ['انقل الكلمة من النص زي ما هي، ومكتوبة صح.','Copy the word exactly from the text, spelled correctly.'],
+  ['شوف المكان الفاضي محتاج ايه: اسم؟ رقم؟ فعل؟ ده بيضيّق الاختيارات.','Ask what the gap needs: a noun, a number, a verb.']]],
+ ['القراية: عناوين الفقرات','Reading: matching headings',[
+  ['العنوان بيوصف فكرة الفقرة كلها، مش تفصيلة صغيرة فيها.','A heading describes the main idea of the whole paragraph, not one detail.'],
+  ['اقرا أول جملتين وآخر جملة في الفقرة الأول، غالبًا الفكرة هناك.','Read the first two sentences and the last one first.'],
+  ['دايمًا فيه عناوين زيادة مش هتستخدمها.','There are always extra headings you will not use.']]],
+ ['الاستماع: بتسمع مرة واحدة','Listening: you hear it once',[
+  ['في الامتحان بتسمع كل جزء مرة واحدة بس. اقرا الأسئلة قبل الكلام ما يبدأ عشان تعرف بتدور على ايه.','You hear each part once. Read the questions before the audio starts.'],
+  ['الأسماء بتتهجّى حرف حرف، والأرقام لازم تتكتب صح: fifteen غير fifty.','Names are spelled letter by letter; get numbers right: fifteen is not fifty.'],
+  ['المتكلم ساعات بيغيّر كلامه: "Tuesday... no, Thursday". الإجابة هي آخر حاجة اتقالت.','Speakers often correct themselves. The last thing said is the answer.']]],
+ ['الكتابة: Task 1','Writing: Task 1',[
+  ['<b>Academic:</b> بتوصف رسم بياني في ١٥٠ كلمة على الأقل في ٢٠ دقيقة. ابدأ بجملة تشرح الرسم بكلامك، وبعدها <b>Overview</b> فيه أهم حاجتين، وبعدها التفاصيل بالأرقام.','<b>Academic:</b> describe a chart in at least 150 words in 20 minutes. Paraphrase the question, write an <b>overview</b> of the two main trends, then details with numbers.'],
+  ['متقولش رأيك ومتشرحش أسباب. قارن وبس: the highest, twice as much, rose sharply, remained stable.','No opinions or reasons. Just compare: the highest, twice as much, rose sharply, remained stable.'],
+  ['<b>General:</b> بتكتب جواب ١٥٠ كلمة. غطّي التلات نقط المطلوبة، واختار الأسلوب: رسمي لمدير أو شركة، وعادي لصاحبك.','<b>General:</b> a 150-word letter. Cover all three points and use the right tone: formal for a manager, friendly for a friend.']]],
+ ['الكتابة: Task 2','Writing: Task 2',[
+  ['مقال ٢٥٠ كلمة على الأقل في ٤٠ دقيقة، ودرجته ضعف درجة Task 1.','An essay of at least 250 words in 40 minutes, worth twice as much as Task 1.'],
+  ['٤ فقرات: مقدمة تعيد فيها صياغة السؤال وتقول رأيك، فقرتين كل واحدة فيها فكرة ومثال، وخاتمة.','4 paragraphs: an introduction that paraphrases and gives your position, two body paragraphs with one idea and an example each, a conclusion.'],
+  ['بيتصحح بأربع حاجات بنفس الوزن: إجابة السؤال، الترابط (however وtherefore)، تنوّع الكلمات، والقواعد.','Four equal criteria: task response, coherence (however, therefore), vocabulary, grammar.'],
+  ['جاوب على كل أجزاء السؤال. لو السؤال فيه "causes and effects" ونسيت الـ effects، الدرجة بتقع.','Answer every part of the question. Missing one part pulls the band down.']]],
+ ['الكلام: التلات أجزاء','Speaking: the three parts',[
+  ['<b>Part 1</b> (٤ لـ ٥ دقايق): أسئلة عنك. جاوب بجملتين أو تلاتة، مش بكلمة واحدة.','<b>Part 1</b> (4 to 5 min): questions about you. Answer in two or three sentences.'],
+  ['<b>Part 2</b>: كارت عليه موضوع، دقيقة تحضّر فيها وبعدها تتكلم لحد دقيقتين. اكتب ٤ كلمات مفتاحية بس، واتكلم عن كل نقطة في الكارت.','<b>Part 2</b>: a topic card, one minute to prepare, then up to two minutes. Note four key words and cover every point.'],
+  ['<b>Part 3</b>: أسئلة أعمق عن نفس الموضوع. قول رأيك، واشرح ليه، وادي مثال.','<b>Part 3</b>: deeper questions. Give an opinion, explain why, add an example.'],
+  ['لو مفهمتش السؤال، عادي تقول: Could you repeat the question, please?','If you miss a question, it is fine to say: Could you repeat the question, please?']]],
+ ['يوم الامتحان','Exam day',[
+  ['نام كويس الليلة اللي قبلها، وروح بدري ومعاك نفس الباسبور اللي سجّلت بيه.','Sleep well, arrive early and bring the passport you registered with.'],
+  ['في القراية متقعدش على سؤال صعب. كمّل وارجعله في الآخر، ومتسيبش سؤال فاضي.','In reading, skip a hard question and come back. Never leave a blank.'],
+  ['في الكتابة ممكن تبدأ بـ Task 2 لو الوقت بيقلقك، لأن درجتها أكبر.','In writing you may start with Task 2; it carries more marks.']]]];
+
+/* ---------- IELTS: first test -> personal plan -> final test ----------
+   fr-ielts: {u, type 'ac'|'gt', target, weeks, diag:{L,R,W,S,o}, plan:[[task]], done:{'day:task':band},
+              hist:{L:[],R:[],W:[],S:[]}, cur:{mode:'diag'|'final', res:{}}, final:{...,ready}} */
+let ie=store.get('fr-ielts',null);
+const IE_SK=['L','R','W','S'],IE_NAME={L:['الاستماع','Listening'],R:['القراية','Reading'],W:['الكتابة','Writing'],S:['الكلام','Speaking']};
+const saveIe=()=>{ie.u=new Date().toISOString();store.set('fr-ielts',ie)};
+// official-style raw score (out of 40) to band, used on a shorter set by scaling the raw score
+const LR_BAND=[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[0,2]];
+const rawBand=(c,n)=>{const r=Math.round(c/n*40);return LR_BAND.find(([m])=>r>=m)[1]};
+// overall band: the average rounded to the nearest half (.25 goes up to .5, .75 up to the next whole band)
+const ieOverall=b=>Math.round(IE_SK.reduce((a,s)=>a+b[s],0)/4*2)/2;
+const half=x=>Math.round(Math.min(9,Math.max(0,x))*2)/2;
+const fmtB=b=>b==null?'–':(+b).toFixed(1);
+console.assert(rawBand(10,10)===9&&rawBand(6,10)===6&&ieOverall({L:6.5,R:6.5,W:5,S:7})===6.5&&ieOverall({L:6,R:6,W:6,S:6.5})===6,'ielts bands');
+const ieNow=s=>{const h=(ie.hist||{})[s]||[];return h.length?half(h.slice(-3).reduce((a,b)=>a+b,0)/Math.min(3,h.length)):ie.diag?ie.diag[s]:null};
+const ieReady=b=>ieOverall(b)>=ie.target&&IE_SK.every(s=>b[s]>=ie.target-.5);
+
+// ---- automatic estimates for writing and speaking (rough: based on length, linking words, word range and grammar errors)
+const LINKERS=['however','moreover','furthermore','therefore','although','whereas','in contrast','for example','for instance','as a result','consequently','on the other hand','in addition','firstly','secondly','finally','in conclusion','to sum up','nevertheless','despite','overall','similarly','thus','because','while','instead'];
+const IE_STOP=new Set('about after again their there these those which would could should people other some think believe while being where what when that this with have from they them your than then into more most such many very also only just because rather whether extent agree disagree discuss views give opinion reasons development positive negative'.split(' '));
+function ieWords(t){return (t.match(/[A-Za-z']+/g)||[]).map(w=>w.toLowerCase())}
+function ieLex(w){const c=w.filter(x=>x.length>3);return {ttr:new Set(c).size/Math.max(1,c.length),long:w.filter(x=>x.length>=8).length/Math.max(1,w.length)}}
+function ieLinks(w){const j=' '+w.join(' ')+' ';return LINKERS.filter(k=>j.includes(' '+k+' ')).length}
+function estWriting(text,prompt,minW,errs){
+  const w=ieWords(text),n=w.length,paras=text.split(/\n+/).filter(p=>(p.match(/[A-Za-z]+/g)||[]).length>=12).length;
+  const keys=[...new Set((prompt.toLowerCase().match(/[a-z]{5,}/g)||[]).filter(k=>!IE_STOP.has(k)))];
+  const cover=keys.filter(k=>w.some(x=>x.startsWith(k.slice(0,5)))).length/Math.max(1,keys.length);
+  const {ttr,long}=ieLex(w),links=ieLinks(w),per100=errs==null?null:errs/Math.max(1,n)*100;
+  const TR=Math.min(8,3.5+2*Math.min(1,n/minW)+2.5*cover),CC=Math.min(8,3.5+Math.min(links,8)*.4+(paras>=4?1.2:paras>=3?.7:paras>=2?.3:0));
+  const LR=Math.min(8,2.5+ttr*4+long*12),GRA=per100==null?null:Math.min(8,Math.max(3,8-per100*.55));
+  const crit={TR,CC,LR,GRA},vals=Object.values(crit).filter(v=>v!=null);
+  let band=half(vals.reduce((a,b)=>a+b,0)/vals.length);if(n<minW)band=Math.min(band,n<minW*.75?5:6);if(cover<.3)band=Math.min(band,5);if(n<minW*.5)band=Math.min(band,4);if(n<40)band=Math.min(band,3);
+  return {band,crit,n,paras,links,per100,cover}
+}
+function estSpeaking(text,secs,wantWords,errs){
+  const w=ieWords(text),n=w.length,wpm=secs?n/(secs/60):null,{ttr,long}=ieLex(w),per100=errs==null?null:errs/Math.max(1,n)*100;
+  const FC=Math.min(8,3+3.2*Math.min(1,n/wantWords)+(wpm==null?.6:wpm>=95&&wpm<=190?1.2:wpm>=70?.6:0));
+  const LR=Math.min(8,2.8+ttr*3.8+long*12),GRA=per100==null?null:Math.min(8,Math.max(3,8-per100*.45));
+  const crit={FC,LR,GRA},vals=Object.values(crit).filter(v=>v!=null);
+  let band=half(vals.reduce((a,b)=>a+b,0)/vals.length);if(n<wantWords*.3)band=Math.min(band,4);
+  return {band,crit,n,wpm}
+}
+console.assert(estWriting('short text','Discuss education',250,0).band<=3&&estWriting('cats '.repeat(300),'Discuss whether governments should fund museums',250,0).band<=5,'short or off-topic essays score low');
+
+// ---- the plan: weaker skills get more days; strategy lessons first; the final test on the last day
+const IE_NEXT={L:i=>'l'+(i%3),R:i=>'r'+(i%3),W:i=>i%2?'w1-'+(Math.floor(i/2)%3):'w2-'+(2+Math.floor(i/2)%8),S:i=>i%2?'s2-'+(2+Math.floor(i/2)%6):'s1-'+(Math.floor(i/2)%6)};
+function iePlan(b,target,days,les=true){
+  const need=s=>Math.max(.5,target-b[s]+.5),tot=IE_SK.reduce((a,s)=>a+need(s),0),cred={L:0,R:0,W:0,S:0},cyc={L:0,R:0,W:0,S:0},out=[];
+  for(let d=0;d<days;d++){
+    IE_SK.forEach(s=>cred[s]+=need(s));
+    const day=IE_SK.slice().sort((a,c)=>cred[c]-cred[a]).slice(0,2).map(s=>{cred[s]-=tot/2;return IE_NEXT[s](cyc[s]++)});
+    if(les&&d<IE_LESSONS.length)day.unshift('les-'+d);out.push(day)}
+  return out;
+}
+console.assert((()=>{const p=iePlan({L:7,R:7,W:5,S:6},7,24),c=s=>p.flat().filter(t=>t[0]===s).length;return p.length===24&&c('w')>c('l')&&p[0][0]==='les-0'})(),'plan favours the weak skill');
+const ieKey=(d,t)=>d+':'+t;
+const ieDay=()=>{const i=(ie.plan||[]).findIndex((ts,d)=>ts.some(t=>!(ieKey(d,t) in ie.done)));return i<0?ie.plan.length-1:i};
+const ieTaskName=t=>{const [k,i]=t.split('-'),n=+i;
+  if(t==='final')return L('الاختبار النهائي','Final test');
+  if(k==='les')return L('درس: ','Lesson: ')+tx(IE_LESSONS[n]);
+  if(t[0]==='l')return L('استماع: ','Listening: ')+IE_LISTEN.p[+t.slice(1)].t;
+  if(t[0]==='r')return L('قراية: ','Reading: ')+IE_READ.p[+t.slice(1)].t;
+  if(k==='w2')return L('كتابة Task 2: مقال','Writing Task 2: essay');
+  if(k==='w1')return ie.type==='gt'?L('كتابة Task 1: جواب','Writing Task 1: letter'):L('كتابة Task 1: رسم بياني','Writing Task 1: chart');
+  if(k==='s1')return L('كلام Part 1: ','Speaking Part 1: ')+IE_S1[n][0];
+  if(k==='s2')return L('كلام Part 2: كارت','Speaking Part 2: cue card');return t};
+const ieSkillOf=t=>({l:'L',r:'R',w:'W',s:'S'})[t[0]];
+
+// ---- question rendering and marking
+const ieShuf=(o,seed)=>{const a=o.map((x,i)=>[x,i]);let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function ieQ(q,id,heads){
+  const lim=q.n?`<small class="muted"> (${q.n===1?'ONE WORD AND/OR A NUMBER':'NO MORE THAN '+['','ONE','TWO','THREE','FOUR'][q.n]+' WORDS'})</small>`:'';
+  let body='';
+  if(q.type==='tf')body=`<div class="ie-opts">${['T','F','NG'].map(v=>`<label><input type="radio" name="${id}" value="${v}"><span>${{T:'TRUE',F:'FALSE',NG:'NOT GIVEN'}[v]}</span></label>`).join('')}</div>`;
+  else if(q.type==='mc')body=`<div class="ie-opts col">${ieShuf(q.o,q.q).map(([o,i])=>`<label><input type="radio" name="${id}" value="${i}"><span>${esc(o)}</span></label>`).join('')}</div>`;
+  else if(q.type==='head')body=`<select name="${id}" class="ie-sel"><option value="">…</option>${heads.filter((_,i)=>i%2===0).map(h=>`<option value="${h}">${h}</option>`).join('')}</select>`;
+  else body=`<input name="${id}" class="ie-gap" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+  return `<li class="ie-q" data-q="${id}"><p dir="ltr" class="ltr">${esc(q.q)}${lim}</p>${body}<p class="ie-fb" hidden></p></li>`;
+}
+const ieNorm=s=>s.toLowerCase().replace(/[£$,.]/g,m=>m==='.'?'.':'').replace(/\s+/g,' ').trim();
+function ieMark(qs,root,pre){
+  let c=0;qs.forEach((q,i)=>{const id=pre+i,li=root.querySelector(`[data-q="${id}"]`);let v='',ok=false,right='';
+    if(q.type==='gap'){v=ieNorm(li.querySelector('input').value);ok=q.a.some(a=>ieNorm(a)===v||ieNorm(a).replace(/\./g,'')===v.replace(/[.:]/g,''));right=q.a[0]}
+    else if(q.type==='head'){v=li.querySelector('select').value;ok=v===q.a;right=q.a}
+    else{const r=li.querySelector('input:checked');v=r?r.value:'';ok=q.type==='mc'?v==='0':v===q.a;right=q.type==='mc'?q.o[0]:{T:'TRUE',F:'FALSE',NG:'NOT GIVEN'}[q.a]}
+    if(ok)c++;li.classList.add(ok?'ok':'bad');li.querySelectorAll('input,select').forEach(x=>x.disabled=true);
+    const fb=li.querySelector('.ie-fb');fb.hidden=false;fb.innerHTML=ok?L('صح ✓','Correct ✓'):`${L('الإجابة:','Answer:')} <b dir="ltr">${esc(right)}</b>`});
+  return c;
+}
+function ieChart(d){
+  const W=320,H=180,max=Math.max(...d.series.flatMap(s=>s[1]))*1.1,n=d.cats.length,k=d.series.length,gw=(W-40)/n,bw=Math.min(22,(gw-10)/k),col=['#4352F0','#F2A93B','#12A372'];
+  return `<figure class="ie-chart"><svg viewBox="0 0 ${W} ${H+34}" role="img" aria-label="bar chart">
+   ${[0,.25,.5,.75,1].map(f=>`<line x1="34" x2="${W}" y1="${H-f*H*.9}" y2="${H-f*H*.9}" stroke="currentColor" opacity=".12"/><text x="30" y="${H-f*H*.9+4}" font-size="9" text-anchor="end" fill="currentColor">${Math.round(max*f*10)/10}</text>`).join('')}
+   ${d.cats.map((c,i)=>d.series.map((s,j)=>{const v=s[1][i],h=v/max*H*.9,x=40+i*gw+(gw-bw*k)/2+j*bw;return `<rect x="${x}" y="${H-h}" width="${bw-2}" height="${h}" rx="2" fill="${col[j]}"/><text x="${x+bw/2-1}" y="${H-h-3}" font-size="8" text-anchor="middle" fill="currentColor">${v}</text>`}).join('')+`<text x="${40+i*gw+gw/2}" y="${H+14}" font-size="10" text-anchor="middle" fill="currentColor">${c}</text>`).join('')}
+   ${k>1?d.series.map((s,j)=>`<rect x="${40+j*90}" y="${H+22}" width="10" height="10" fill="${col[j]}"/><text x="${54+j*90}" y="${H+31}" font-size="10" fill="currentColor">${s[0]}</text>`).join(''):''}
+  </svg><figcaption class="muted">${L('الوحدة: ','Unit: ')}${{'%':L('نسبة مئوية','percent'),h:L('ساعات','hours'),m:L('مليون زائر','million visitors')}[d.unit]}</figcaption></figure>`;
+}
+
+// ---- one section at a time: listening, reading, writing, speaking. done(band, detail) moves on
+let ieTimer=0;
+function ieClock(el,limit){clearInterval(ieTimer);const t0=Date.now();el.textContent=`0:00 / ${limit}:00`;ieTimer=setInterval(()=>{if(!document.body.contains(el)){clearInterval(ieTimer);return}const s=Math.floor((Date.now()-t0)/1000);el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} / ${limit}:00`;el.classList.toggle('over',s>limit*60)},1000)}
+function ieListening(box,set,once,done){
+  const parts=set.parts;
+  box.innerHTML=`<p class="note">${once?L('زي الامتحان: هتسمع كل جزء مرة واحدة بس. اقرا الأسئلة الأول، وبعدين دوس اسمع.','Like the exam: you hear each part once. Read the questions first, then press Listen.'):L('اقرا الأسئلة، وبعدين اسمع. في التمرين تقدر تسمع تاني.','Read the questions, then listen. In practice you can replay.')}</p>
+   ${parts.map((p,pi)=>`<div class="panel ie-part"><div class="ie-ph"><b class="ltr" dir="ltr">${esc(p.h)}</b><button class="btn" data-iplay="${pi}">▶ ${L('اسمع','Listen')}</button></div>
+    <ol class="ie-qs">${p.qs.map((q,i)=>ieQ(q,'p'+pi+'q'+i)).join('')}</ol>
+    <details class="ie-script" hidden><summary>${L('نص الكلام','Transcript')}</summary>${p.lines.map(([w,t])=>`<p dir="ltr" class="ltr"><b>${w}:</b> ${esc(t)}</p>`).join('')}</details></div>`).join('')}
+   <button class="btn big wide" data-idone>${L('سلّم الإجابات','Submit answers')}</button><div class="ie-res"></div>`;
+  box.querySelectorAll('[data-iplay]').forEach(b=>b.onclick=()=>{
+    const p=parts[+b.dataset.iplay];b.disabled=true;b.textContent=L('بيتكلم...','Playing...');
+    playLines(p.lines,{rate:.95,onDone:()=>{b.textContent=once?L('خلص','Done'):'▶ '+L('اسمع تاني','Listen again');b.disabled=once},onFail:()=>{b.disabled=false;b.textContent='▶ '+L('اسمع','Listen');toast(L('الصوت مشتغلش، جرّب تاني.','Audio did not play, try again.'))}})});
+  box.querySelector('[data-idone]').onclick=e=>{
+    try{speechSynthesis.cancel()}catch(_){}
+    let c=0,n=0;parts.forEach((p,pi)=>{c+=ieMark(p.qs,box,'p'+pi+'q');n+=p.qs.length});
+    box.querySelectorAll('.ie-script').forEach(d=>d.hidden=false);e.target.remove();done(rawBand(c,n),{c,n});
+  };
+}
+function ieReading(box,set,limit,done){
+  const qs=set.qs,heads=set.head||[];
+  box.innerHTML=`<div class="ie-top"><span class="ie-clock" dir="ltr"></span><small class="muted">${L('الوقت المقترح','Suggested time')}</small></div>
+   <article class="panel ie-pass" dir="ltr"><h2>${esc(set.t)}</h2>${set.p.map(p=>`<p>${esc(p)}</p>`).join('')}</article>
+   ${heads.length?`<div class="panel ie-heads" dir="ltr"><b>List of headings</b>${heads.map((h,i)=>i%2?`<span> ${esc(h)}</span><br>`:`<b>${h}</b>`).join('')}</div>`:''}
+   <div class="panel"><ol class="ie-qs">${qs.map((q,i)=>ieQ(q,'r'+i,heads)).join('')}</ol></div>
+   <button class="btn big wide" data-idone>${L('سلّم الإجابات','Submit answers')}</button><div class="ie-res"></div>`;
+  ieClock(box.querySelector('.ie-clock'),limit);
+  box.querySelector('[data-idone]').onclick=e=>{clearInterval(ieTimer);const c=ieMark(qs,box,'r');e.target.remove();done(rawBand(c,qs.length),{c,n:qs.length})};
+}
+function ieWriting(box,task,done){
+  const [k,i]=task.split('-'),t1=k==='w1',gt=ie.type==='gt',minW=t1?150:250,limit=t1?20:40;
+  const prompt=t1?(gt?IE_W1G[+i]:IE_W1A[+i].q):IE_W2[+i];
+  box.innerHTML=`<div class="ie-top"><span class="ie-clock" dir="ltr"></span><small class="muted">${L(`اكتب ${minW} كلمة على الأقل`,`Write at least ${minW} words`)}</small></div>
+   <div class="panel"><p class="label">${t1?(gt?'Task 1 · Letter':'Task 1 · Academic'):'Task 2 · Essay'}</p><p dir="ltr" class="ltr ie-prompt">${esc(prompt)}</p>${t1&&!gt?ieChart(IE_W1A[+i]):''}</div>
+   <textarea id="ieTxt" dir="ltr" rows="14" placeholder="${t1&&gt?'Dear ...,':'Start writing here...'}" spellcheck="false"></textarea>
+   <p class="muted ie-wc" dir="ltr">0 words</p>
+   <button class="btn big wide" data-idone>${L('سلّم وصحّح','Submit and mark')}</button><div class="ie-res"></div>`;
+  ieClock(box.querySelector('.ie-clock'),limit);
+  const ta=box.querySelector('#ieTxt'),wc=box.querySelector('.ie-wc');ta.oninput=()=>{const n=ieWords(ta.value).length;wc.textContent=n+' words';wc.classList.toggle('over',n>=minW)};
+  box.querySelector('[data-idone]').onclick=async e=>{
+    const text=ta.value;if(ieWords(text).length<20){toast(L('اكتب أكتر من كده الأول.','Write a bit more first.'));return}
+    clearInterval(ieTimer);e.target.disabled=true;e.target.textContent=L('بيصحّح...','Marking...');
+    const ms=await ltCheck(text,false),r=estWriting(text,prompt,minW,ms?ms.length:null);ta.readOnly=true;e.target.remove();
+    const res=box.querySelector('.ie-res');
+    res.innerHTML=`<div class="panel ie-crit"><p class="label">${L('تقدير الدرجة (تقريبي)','Estimated band (rough)')}: <b class="en">${fmtB(r.band)}</b></p>
+     ${[['TR',L('إجابة السؤال','Task response')],['CC',L('الترابط','Coherence')],['LR',L('الكلمات','Vocabulary')],['GRA',L('القواعد','Grammar')]].map(([c,nm])=>`<div class="ie-bar"><span>${nm}</span><i style="--w:${(r.crit[c]||0)/9*100}%"></i><b class="en">${r.crit[c]==null?'–':fmtB(half(r.crit[c]))}</b></div>`).join('')}
+     <ul class="ie-tips">${[r.n<minW?L(`كتبت ${r.n} كلمة بس. المطلوب ${minW} على الأقل، وده بينزّل الدرجة.`,`Only ${r.n} words. ${minW} is the minimum and short answers lose marks.`):'',
+       r.paras<(t1?3:4)?L(`قسّم كلامك لـ ${t1?3:4} فقرات، وسيب سطر فاضي بين كل فقرة والتانية.`,`Split it into ${t1?3:4} paragraphs with a blank line between them.`):'',
+       r.links<4?L('استخدم كلمات ربط أكتر: However, Moreover, For example, As a result.','Use more linking words: However, Moreover, For example, As a result.'):'',
+       r.cover<.3?L('كلامك بعيد عن السؤال. جاوب على المطلوب بالظبط واستخدم كلمات من السؤال.','Your answer drifts from the question. Answer exactly what is asked.'):'',
+       r.per100!=null&&r.per100>3?L('فيه أخطاء قواعد كتير. شوفها تحت وصلّحها.','Quite a few grammar mistakes. See them below.'):''].filter(Boolean).map(t=>`<li>${t}</li>`).join('')||`<li>${L('شغل كويس! حاول تستخدم كلمات أصعب وأمثلة أوضح.','Good work! Try richer words and clearer examples.')}</li>`}</ul>
+     <p class="muted" style="font-size:13px">${L('التقدير ده من طول الكلام والترابط وتنوع الكلمات وأخطاء القواعد. الممتحن الحقيقي بيحكم على الأفكار كمان، فخده كمؤشر.','This estimate is based on length, linking, word range and grammar errors. A real examiner also judges your ideas, so treat it as a guide.')}</p></div>
+     <div class="panel">${ltHTML(text,ms)}</div>`;
+    done(r.band,{n:r.n});
+  };
+}
+function ieSpeaking(box,task,done){
+  const [k,i]=task.split('-'),p2=k==='s2',set=p2?IE_S2[+i]:IE_S1[+i];
+  const qs=p2?[set.c]:set.slice(1),want=p2?190:45,typed=!SR;
+  let qi=0,answers=[],secs=0;
+  const qHTML=()=>p2?`<div class="panel ie-card" dir="ltr"><b>${esc(set.c)}</b><p>You should say:</p><ul>${set.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`
+    :`<div class="panel ie-askq"><span class="muted">${L(`سؤال ${qi+1} من ${qs.length}`,`Question ${qi+1} of ${qs.length}`)}</span><p dir="ltr" class="ltr"><b>${esc(qs[qi])}</b></p><button class="btn ghost" data-isay>🔊 ${L('اسمع السؤال','Hear the question')}</button></div>`;
+  const draw=()=>{
+    box.innerHTML=`<p class="note">${p2?L('معاك دقيقة تحضّر فيها (اكتب ٣-٤ كلمات في دماغك)، وبعدها اتكلم لحد دقيقتين عن كل نقطة في الكارت.','You have one minute to prepare, then talk for up to two minutes about every point on the card.'):L('جاوب على كل سؤال بجملتين أو تلاتة، زي ما بتكلم حد.','Answer each question in two or three sentences, as in a real conversation.')}${typed?' '+L('المايك مش متاح هنا، فاكتب اللي كنت هتقوله.','The mic is not available here, so type what you would say.'):''}</p>
+     ${qHTML()}<div class="ie-rec">${p2?`<p class="ie-prep" dir="ltr"></p>`:''}
+     ${typed?`<textarea id="ieSay" dir="ltr" rows="${p2?10:4}" placeholder="Type your answer..."></textarea><button class="btn big wide" data-inext>${L('التالي','Next')}</button>`
+      :`<button class="btn big wide" data-irec>🎙 ${L('ابدأ الكلام','Start speaking')}</button><p class="ie-live" dir="ltr"></p>`}</div><div class="ie-res"></div>`;
+    const sq=box.querySelector('[data-isay]');if(sq){sq.onclick=()=>say(qs[qi]);say(qs[qi])}
+    if(p2){const pr=box.querySelector('.ie-prep');let left=60;pr.textContent='Preparation: 1:00';const t=setInterval(()=>{if(!document.body.contains(pr)||left<=0){clearInterval(t);return}left--;pr.textContent=left?`Preparation: 0:${String(left).padStart(2,'0')}`:L('يلا اتكلم!','Start talking!')},1000)}
+    const nx=box.querySelector('[data-inext]');if(nx)nx.onclick=()=>{answers.push(box.querySelector('#ieSay').value);next()};
+    const rb=box.querySelector('[data-irec]');if(rb)rb.onclick=()=>{
+      if(sp.rec){stopRec();return}
+      const live=box.querySelector('.ie-live'),t0=Date.now();let txt='';rb.textContent='■ '+L('خلصت','Done');rb.classList.add('rec');
+      const cap=setTimeout(()=>stopRec(),(p2?120:45)*1000);
+      sp.rec=listen({continuous:true,onText:t=>{txt=t;live.textContent=t},onError:c=>{if(c!=='no-speech'&&c!=='aborted')toast(micMsg(c))},onEnd:()=>{clearTimeout(cap);sp.rec=null;secs+=(Date.now()-t0)/1000;answers.push(txt);next()}});
+    };
+  };
+  const next=async()=>{
+    if(!p2&&++qi<qs.length){draw();return}
+    const text=answers.join(' ').trim();if(ieWords(text).length<5){answers=[];qi=0;draw();toast(L('ماسمعتش كلام كفاية. جرّب تاني.','Not enough speech. Try again.'));return}
+    box.innerHTML=`<p class="muted">${L('بيصحّح...','Marking...')}</p>`;
+    const sp2=text.replace(/\bi\b/g,'I'),ms=await ltCheck(sp2,true),r=estSpeaking(text,typed?0:secs,want*(p2?1:qs.length)/(p2?1:1),ms?ms.length:null);
+    box.innerHTML=`<div class="panel ie-crit"><p class="label">${L('تقدير الدرجة (تقريبي)','Estimated band (rough)')}: <b class="en">${fmtB(r.band)}</b></p>
+     ${[['FC',L('الطلاقة','Fluency')],['LR',L('الكلمات','Vocabulary')],['GRA',L('القواعد','Grammar')]].map(([c,nm])=>`<div class="ie-bar"><span>${nm}</span><i style="--w:${(r.crit[c]||0)/9*100}%"></i><b class="en">${r.crit[c]==null?'–':fmtB(half(r.crit[c]))}</b></div>`).join('')}
+     <p class="muted" style="font-size:13px">${L(`قلت ${r.n} كلمة`,`You said ${r.n} words`)}${r.wpm?L(` بسرعة ${Math.round(r.wpm)} كلمة في الدقيقة`,` at ${Math.round(r.wpm)} words a minute`):''}. ${L('النطق مش بيتقاس هنا، فالدرجة الحقيقية ممكن تفرق.','Pronunciation is not measured here, so a real score may differ.')}</p>
+     ${p2?`<p class="label">${L('أسئلة Part 3 تتمرن عليها:','Part 3 questions to practise:')}</p><ul dir="ltr" class="ltr">${set.p3.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}</div>
+     <div class="panel"><p class="label">${L('اللي قلته','What you said')}</p>${ltHTML(sp2,ms)}</div>`;
+    done(r.band,{n:r.n});
+  };
+  draw();
+}
+
+// ---- tests: the first test builds the plan, the final test says if you are ready
+const IE_TEST={d:{L:['d'],R:'d',W:'w2-0',S:'s2-0'},f:{L:['f'],R:'f',W:'w2-1',S:'s2-1'}};
+function ieRunTest(v){
+  const mode=ie.cur.mode,m=mode==='final'?'f':'d',sk=IE_SK.find(s=>ie.cur.res[s]==null),step=IE_SK.indexOf(sk)+1;
+  v.innerHTML=`<div class="stack"><div class="ie-steps">${IE_SK.map((s,i)=>`<span class="${ie.cur.res[s]!=null?'done':s===sk?'on':''}">${i+1}. ${tx(IE_NAME[s])}</span>`).join('')}</div>
+   <h1 class="st">${mode==='final'?L('الاختبار النهائي','Final test'):L('الاختبار الأول','First test')} · ${tx(IE_NAME[sk])}</h1>
+   <p class="muted">${L(`الجزء ${step} من ٤. كل جزء بيتحفظ لوحده، فممكن تكمل بعدين.`,`Part ${step} of 4. Each part is saved, so you can continue later.`)}</p><div id="ieBox" class="stack"></div></div>`;
+  const box=$('ieBox'),fin=(band)=>{ie.cur.res[sk]=band;saveIe();addXP(10,{msg:L('جزء خلص!','Part done!')});
+    box.insertAdjacentHTML('beforeend',`<button class="btn big wide" data-inxt>${IE_SK.every(s=>ie.cur.res[s]!=null)?L('شوف النتيجة','See the result'):L('الجزء اللي بعده','Next part')}</button>`);
+    box.querySelector('[data-inxt]').onclick=()=>{if(IE_SK.every(s=>ie.cur.res[s]!=null))ieFinish();else renderIelts()}};
+  if(sk==='L')ieListening(box,IE_LISTEN[m],true,fin);
+  else if(sk==='R')ieReading(box,IE_READ[m],20,fin);
+  else if(sk==='W')ieWriting(box,IE_TEST[m].W,fin);
+  else ieSpeaking(box,IE_TEST[m].S,fin);
+}
+function ieFinish(){
+  const b={...ie.cur.res};b.o=ieOverall(b);b.date=today();
+  if(ie.cur.mode==='final'){b.ready=ieReady(b);ie.final=b}
+  else{ie.diag=b;ie.plan=iePlan(b,ie.target,ie.weeks*6);ie.plan.push(['final']);ie.done={};ie.hist={L:[],R:[],W:[],S:[]}}
+  IE_SK.forEach(s=>(ie.hist[s]=ie.hist[s]||[]).push(b[s]));
+  ie.cur=null;saveIe();if(b.ready)confetti();if(location.hash==='#ielts')renderIelts();else location.hash='ielts';
+}
+
+// ---- screens
+function renderIelts(){
+  const v=$('v-ielts'),h=location.hash.slice(1).split('/');clearInterval(ieTimer);
+  if(!ie||h[1]==='setup')return ieSetup(v);
+  if(h[1]==='test'&&ie.cur)return ieRunTest(v);
+  if(h[1]==='l')return ieLesson(v,+h[2]);
+  if(h[1]==='p')return iePractice(v,+h[2],h[3]);
+  if(ie.cur&&!ie.diag)return ieRunTest(v);
+  const d=ieDay(),tasks=ie.plan[d],nT=ie.plan.flat().length,nD=Object.keys(ie.done).length,cur=Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]));
+  const fin=ie.final;
+  v.innerHTML=`<div class="stack">
+   <div class="ie-hero"><div><small>IELTS ${ie.type==='gt'?'General Training':'Academic'}</small><h1>${L('خطتك لـ IELTS','Your IELTS plan')}</h1>
+     <p>${L(`هدفك ${fmtB(ie.target)} · اليوم ${d+1} من ${ie.plan.length}`,`Target ${fmtB(ie.target)} · day ${d+1} of ${ie.plan.length}`)}</p></div>
+     <div class="ie-big"><b class="en">${fmtB(ieOverall(cur))}</b><span>${L('مستواك دلوقتي','your level now')}</span></div></div>
+   ${fin?`<div class="panel ie-verdict ${fin.ready?'yes':'no'}">${mascot(fin.ready?'cheer':'think',80)}<div><strong>${fin.ready?L('انت جاهز للامتحان!','You are ready for the exam!'):L('لسه شوية','Not quite yet')}</strong>
+     <p>${fin.ready?L(`درجتك في الاختبار النهائي ${fmtB(fin.o)}، وده يوصّل لهدفك ${fmtB(ie.target)}. احجز امتحانك.`,`Your final test scored ${fmtB(fin.o)}, which reaches your target of ${fmtB(ie.target)}. Book your exam.`)
+       :L(`درجتك ${fmtB(fin.o)} وهدفك ${fmtB(ie.target)}. ركّز على ${IE_SK.filter(s=>fin[s]<ie.target).map(s=>tx(IE_NAME[s])).join(' و')}.`,`You scored ${fmtB(fin.o)}; your target is ${fmtB(ie.target)}. Focus on ${IE_SK.filter(s=>fin[s]<ie.target).map(s=>tx(IE_NAME[s])).join(' and ')}.`)}</p>
+     ${fin.ready?'':`<button class="btn" data-iextend>${L('زوّد أسبوعين على الخطة','Add two more weeks')}</button>`}</div></div>`:''}
+   <div class="panel"><p class="label">${L('كل مهارة: البداية ← دلوقتي ← الهدف','Each skill: start → now → target')}</p>
+    ${IE_SK.map(s=>`<div class="ie-skill"><span>${tx(IE_NAME[s])}</span><div class="ie-track"><i class="st" style="--w:${ie.diag[s]/9*100}%"></i><i class="nw" style="--w:${cur[s]/9*100}%"></i><em style="--w:${ie.target/9*100}%"></em></div><b class="en" dir="ltr">${fmtB(ie.diag[s])} → ${fmtB(cur[s])}</b></div>`).join('')}
+    <div class="line" style="margin-top:12px"><i style="width:${nD/nT*100}%"></i></div><p class="muted" style="font-size:13px">${L(`خلصت ${nD} من ${nT} مهمة`,`${nD} of ${nT} tasks done`)}</p></div>
+   <div class="sec-head"><h2>${L(`مهام اليوم ${d+1}`,`Day ${d+1} tasks`)}</h2><small>${L('حوالي ٤٥ دقيقة','about 45 minutes')}</small></div>
+   <ul class="tasks">${tasks.map(t=>{const k=ieKey(d,t),dn=k in ie.done;return `<li class="task ${dn?'done':''}"><span class="tick">${tick}</span><span><span class="t-title">${ieTaskName(t)}</span>${dn&&ie.done[k]!=null&&t[0]!=='f'&&!t.startsWith('les')?`<span class="t-sub">${L('درجتك','Your band')} <b class="en">${fmtB(ie.done[k])}</b></span>`:''}</span>
+     <a class="btn ${dn?'ghost':''}" href="#ielts/${t==='final'?'test':t.startsWith('les')?'l/'+t.split('-')[1]:'p/'+d+'/'+t}" ${t==='final'?'data-ifinal':''}>${dn?L('تاني','Again'):L('ابدأ','Start')}</a></li>`}).join('')}</ul>
+   <div class="row" style="justify-content:flex-start"><a class="btn ghost" href="#ielts/test" data-ifinal>${L('اعمل الاختبار النهائي دلوقتي','Take the final test now')}</a><button class="btn ghost" data-ireset>${L('ابدأ خطة جديدة','Start a new plan')}</button></div>
+   <div class="sec-head"><h2>${L('دروس الامتحان','Exam lessons')}</h2></div>
+   <div class="list">${IE_LESSONS.map((l,i)=>`<a class="item" href="#ielts/l/${i}"><span class="top"><b>${tx(l)}</b></span></a>`).join('')}</div>
+  </div>`;
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-ifinal]')&&ie&&ie.diag){ie.cur={mode:'final',res:{}};saveIe()}
+  if(e.target.closest('[data-ireset]')){if(confirm(L('هتمسح الخطة والنتايج وتبدأ من الأول؟','Delete this plan and start over?'))){ie=null;store.set('fr-ielts',null);location.hash='ielts/setup'}}
+  if(e.target.closest('[data-iextend]')){const n=ie.plan.length-1,cur=Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]));ie.plan.splice(n,0,...iePlan(cur,ie.target,12,false));ie.final=null;saveIe();renderIelts()}
+});
+function ieSetup(v){
+  const st={type:'ac',target:6.5,weeks:8};
+  const draw=()=>{v.innerHTML=`<div class="stack">
+   <div class="ie-hero"><div><small>IELTS</small><h1>${L('جهّز نفسك لامتحان IELTS','Get ready for IELTS')}</h1><p>${L('اختبار أول يعرّفك مستواك في كل مهارة، وبعده خطة يومية على قد الوقت اللي معاك، وفي الآخر اختبار نهائي يقولك انت جاهز ولا لأ.','A first test shows your level in each skill, then a daily plan that fits your time, and a final test tells you if you are ready.')}</p></div>${mascot('wave',90)}</div>
+   <div class="panel"><p class="label">${L('١. نوع الامتحان','1. Which test?')}</p><div class="ie-type">
+    <button data-st="type" data-v="ac" aria-pressed="${st.type==='ac'}"><b>Academic</b><span>${L('للجامعة أو الدراسات العليا بره','For university or postgraduate study abroad')}</span></button>
+    <button data-st="type" data-v="gt" aria-pressed="${st.type==='gt'}"><b>General Training</b><span>${L('للشغل أو الهجرة (كندا، أستراليا، بريطانيا)','For work or migration (Canada, Australia, UK)')}</span></button></div>
+    <p class="muted" style="font-size:13px;margin-top:8px">${L('مش متأكد؟ شوف الجهة اللي هتقدّم لها بتطلب أنهي واحد. الجامعات غالبًا Academic.','Not sure? Check what your university or visa asks for. Universities usually want Academic.')}</p></div>
+   <div class="panel"><p class="label">${L('٢. الدرجة اللي محتاجها','2. The band you need')}</p><div class="set-opts">${[5.5,6,6.5,7,7.5,8].map(b=>`<button data-st="target" data-v="${b}" aria-pressed="${st.target===b}" class="en">${fmtB(b)}</button>`).join('')}</div>
+    <p class="muted" style="font-size:13px;margin-top:8px">${L('أغلب الجامعات بتطلب ٦ أو ٦.٥. لو مش عارف، اختار ٦.٥.','Most universities ask for 6 or 6.5. If unsure, pick 6.5.')}</p></div>
+   <div class="panel"><p class="label">${L('٣. فاضلك قد ايه على الامتحان؟','3. How long until your exam?')}</p><div class="set-opts">${[4,6,8,12].map(w=>`<button data-st="weeks" data-v="${w}" aria-pressed="${st.weeks===w}">${L(`${w} أسابيع`,`${w} weeks`)}</button>`).join('')}</div></div>
+   <div class="panel"><p class="label">${L('الاختبار الأول (حوالي ٤٥ دقيقة)','The first test (about 45 minutes)')}</p><ul class="ie-list">
+    <li>🎧 ${L('استماع: جزئين، ١٠ أسئلة','Listening: two parts, 10 questions')}</li><li>📖 ${L('قراية: قطعة و١٠ أسئلة (٢٠ دقيقة)','Reading: one passage, 10 questions (20 min)')}</li>
+    <li>✍️ ${L('كتابة: مقال Task 2 (٤٠ دقيقة)','Writing: a Task 2 essay (40 min)')}</li><li>🎙 ${L('كلام: كارت Part 2 (٣ دقايق)','Speaking: a Part 2 card (3 min)')}</li></ul></div>
+   <button class="btn big wide" data-istart>${L('ابدأ الاختبار الأول','Start the first test')}</button></div>`;
+   v.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const k=b.dataset.st;st[k]=k==='type'?b.dataset.v:+b.dataset.v;draw()});
+   v.querySelector('[data-istart]').onclick=()=>{ie={...st,done:{},hist:{L:[],R:[],W:[],S:[]},cur:{mode:'diag',res:{}}};saveIe();location.hash='ielts/test'};
+  };draw();
+}
+function ieLesson(v,i){
+  const l=IE_LESSONS[i];if(!l){location.hash='ielts';return}
+  v.innerHTML=`<div class="stack"><h1 class="st">${tx(l)}</h1><div class="panel"><ul class="ie-lesson">${l[2].map(p=>`<li>${tx(p)}</li>`).join('')}</ul></div>
+   <button class="btn big wide" data-iles>${L('فهمت ✓','Got it ✓')}</button></div>`;
+  v.querySelector('[data-iles]').onclick=()=>{if(ie&&ie.plan){const d=ie.plan.findIndex((ts,dd)=>ts.includes('les-'+i)&&!(ieKey(dd,'les-'+i) in ie.done));if(d>=0){ie.done[ieKey(d,'les-'+i)]=null;saveIe();addXP(5,{silent:true})}}location.hash='ielts'};
+}
+function iePractice(v,d,t){
+  if(!t||!ie.plan){location.hash='ielts';return}
+  const s=ieSkillOf(t);
+  v.innerHTML=`<div class="stack"><h1 class="st">${ieTaskName(t)}</h1><div id="ieBox" class="stack"></div></div>`;
+  const box=$('ieBox'),fin=band=>{ie.done[ieKey(d,t)]=band;(ie.hist[s]=ie.hist[s]||[]).push(band);saveIe();addXP(15,{msg:L(`درجة ${fmtB(band)}!`,`Band ${fmtB(band)}!`)});
+    box.insertAdjacentHTML('beforeend',`<a class="btn big wide" href="#ielts">${L('رجوع للخطة','Back to the plan')}</a>`)};
+  if(s==='L')ieListening(box,IE_LISTEN.p[+t.slice(1)],false,fin);
+  else if(s==='R')ieReading(box,IE_READ.p[+t.slice(1)],12,fin);
+  else if(s==='W')ieWriting(box,t,fin);
+  else ieSpeaking(box,t,fin);
+}
+
+/* =========================================================
    routing
    ========================================================= */
-const VIEWS=['home','today','path','speak','words','more','test','read','watch','settings'];
+const VIEWS=['home','today','path','speak','words','more','test','read','watch','settings','ielts'];
 let shown=null;
 // new visitors land on the landing page; returning learners go straight to Today
 const hasProgress=()=>!!place||Object.keys(checks).length>0||Object.keys(srs).length>0||!!store.get('fr-lastTest',null);
 const curView=()=>{const h=location.hash.slice(1).split('/')[0];return VIEWS.includes(h)?h:'home'};
-function markNav(){const v=['read','watch'].includes(curView())?'more':curView();const at=document.querySelector('.app-title'),nv=NAV.find(n=>n[0]===v);if(at)at.textContent=nv?L(nv[1],nv[2]):{test:L('اختبار المستوى','Level test'),settings:L('الإعدادات','Settings')}[v]||'Fluent Route';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function markNav(){const v=['read','watch'].includes(curView())?'more':curView();const at=document.querySelector('.app-title'),nv=NAV.find(n=>n[0]===v);if(at)at.textContent=nv?L(nv[1],nv[2]):{test:L('اختبار المستوى','Level test'),settings:L('الإعدادات','Settings'),ielts:'IELTS'}[v]||'Fluent Route';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 function route(){
   const v=curView();
   if(isApp&&v==='home'){location.replace('#today');return} // the app has no landing page
@@ -3099,6 +3627,7 @@ function route(){
   document.body.classList.toggle('on-home',v==='home');
   if(v!=='speak')stopRec();
   if(v!=='read')rdStop();
+  if(v!=='ielts'){clearInterval(ieTimer);try{if(curPlay)curPlay.finish(false)}catch(_){}}
   if($('sheet')&&!$('sheet').hidden)closeSheet(); // a link inside a lesson goes to another screen
   // only the screen in view is in the page (one h1 per screen, less work); the others are emptied
   VIEWS.forEach(x=>{const el=$('v-'+x);el.hidden=x!==v;if(x!==v)el.innerHTML=''});
@@ -3107,9 +3636,9 @@ function route(){
   markNav();gate();if(shown!==null)window.scrollTo(0,0);shown=v;
 }
 // each screen draws itself only while it is the one in view
-const DRAW={home:renderHome,today:renderToday,path:renderPath,speak:renderSpeak,words:renderWords,more:renderMore,test:renderTest,read:renderRead,watch:renderWatch,settings:renderSettings};
+const DRAW={home:renderHome,today:renderToday,path:renderPath,speak:renderSpeak,words:renderWords,more:renderMore,test:renderTest,read:renderRead,watch:renderWatch,settings:renderSettings,ielts:renderIelts};
 const onlyIf=(k,f)=>(...a)=>{if(curView()===k)return f(...a)};
-renderHome=onlyIf('home',renderHome);renderToday=onlyIf('today',renderToday);renderPath=onlyIf('path',renderPath);renderWords=onlyIf('words',renderWords);renderSpeak=onlyIf('speak',renderSpeak);renderMore=onlyIf('more',renderMore);renderTest=onlyIf('test',renderTest);renderRead=onlyIf('read',renderRead);renderWatch=onlyIf('watch',renderWatch);renderSettings=onlyIf('settings',renderSettings);
+renderHome=onlyIf('home',renderHome);renderToday=onlyIf('today',renderToday);renderPath=onlyIf('path',renderPath);renderWords=onlyIf('words',renderWords);renderSpeak=onlyIf('speak',renderSpeak);renderMore=onlyIf('more',renderMore);renderTest=onlyIf('test',renderTest);renderRead=onlyIf('read',renderRead);renderWatch=onlyIf('watch',renderWatch);renderSettings=onlyIf('settings',renderSettings);renderIelts=onlyIf('ielts',renderIelts);
 function renderAll(){renderShell();route()}
 window.addEventListener('hashchange',route);
 renderAll();
