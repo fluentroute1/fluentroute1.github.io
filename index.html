@@ -6,6 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="اتعلم الإنجليزي ببلاش من A1 لحد ما تتكلم بطلاقة: اختبار تحديد مستوى، تدريب على الكلام بالمايك، إملاء، تدريب الودن على النطق، بطاقات كلمات، ومكتبة بودكاست ومسلسلات وكتب لكل مستوى.">
 <link rel="canonical" href="https://fluent-route.pages.dev/">
+<link rel="alternate" hreflang="ar" href="https://fluent-route.pages.dev/?lang=ar"><link rel="alternate" hreflang="en" href="https://fluent-route.pages.dev/?lang=en"><link rel="alternate" hreflang="es" href="https://fluent-route.pages.dev/?lang=es"><link rel="alternate" hreflang="fr" href="https://fluent-route.pages.dev/?lang=fr"><link rel="alternate" hreflang="pt" href="https://fluent-route.pages.dev/?lang=pt"><link rel="alternate" hreflang="de" href="https://fluent-route.pages.dev/?lang=de"><link rel="alternate" hreflang="it" href="https://fluent-route.pages.dev/?lang=it"><link rel="alternate" hreflang="tr" href="https://fluent-route.pages.dev/?lang=tr"><link rel="alternate" hreflang="ru" href="https://fluent-route.pages.dev/?lang=ru"><link rel="alternate" hreflang="hi" href="https://fluent-route.pages.dev/?lang=hi"><link rel="alternate" hreflang="id" href="https://fluent-route.pages.dev/?lang=id"><link rel="alternate" hreflang="zh-CN" href="https://fluent-route.pages.dev/?lang=zh-CN"><link rel="alternate" hreflang="ja" href="https://fluent-route.pages.dev/?lang=ja"><link rel="alternate" hreflang="ko" href="https://fluent-route.pages.dev/?lang=ko"><link rel="alternate" hreflang="ur" href="https://fluent-route.pages.dev/?lang=ur"><link rel="alternate" hreflang="fa" href="https://fluent-route.pages.dev/?lang=fa"><link rel="alternate" hreflang="vi" href="https://fluent-route.pages.dev/?lang=vi"><link rel="alternate" hreflang="x-default" href="https://fluent-route.pages.dev/">
 <meta name="theme-color" content="#121935">
 <script id="themeInit">try{var t=JSON.parse(localStorage.getItem("fr-theme"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script id="introInit">try{if(!sessionStorage.getItem("fr-intro")){document.documentElement.classList.add("intro-on");if(JSON.parse(localStorage.getItem("fr-lang"))==="en")document.documentElement.classList.add("intro-en")}var u=JSON.parse(localStorage.getItem("fr-ui"));if(u&&u.size)document.documentElement.style.setProperty("--zoom",u.size)}catch(e){}</script>
@@ -924,6 +925,10 @@ body.gated{overflow:hidden}
 .gate-in .gbtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .gate-in small{color:rgba(255,255,255,.7);font-size:12.5px}
 .gate-lang{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:99px;padding:6px 16px;font-size:14px}
+.lang-sel{appearance:none;-webkit-appearance:none;font:inherit;font-size:14px;line-height:1.2;padding-block:7px;padding-inline:12px 30px;border-radius:99px;border:1px solid var(--line);color:var(--ink);cursor:pointer;max-width:170px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/13px}
+:dir(rtl) .lang-sel,[dir=rtl] .lang-sel{background-position:left 10px center}
+.seg-sel{background-color:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--band-fg,inherit)}
+.seg-sel option,.lang-sel option{color:#121935;background:#fff}
 
 /* sign-in v5: a moving stage with Bobo, then a white card */
 #gate{background:#0D1233;padding:0;display:flex;flex-direction:column;place-items:initial}
@@ -1152,9 +1157,28 @@ document.documentElement.classList.add('js');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const motionPref=()=>{const m=store.get('fr-motion',null);return m===null?!matchMedia('(prefers-reduced-motion: reduce)').matches:m};
 document.documentElement.classList.toggle('motion',motionPref());
-const S={lang:store.get('fr-lang','ar'),accent:store.get('fr-accent','us')};
-const L=(ar,en)=>S.lang==='ar'?ar:en;          // inline bilingual text
-const tx=p=>Array.isArray(p)?p[S.lang==='ar'?0:1]:p; // [ar,en] pair
+// languages: Arabic and English are written in the code; the rest are machine-translated files in i18n/ (keyed by the English text)
+const LANGS=[['ar','العربية'],['en','English'],['es','Español'],['fr','Français'],['pt','Português'],['de','Deutsch'],['it','Italiano'],['tr','Türkçe'],['ru','Русский'],['hi','हिन्दी'],['id','Indonesia'],['zh-CN','中文'],['ja','日本語'],['ko','한국어'],['ur','اردو'],['fa','فارسی'],['vi','Tiếng Việt']];
+const RTL=new Set(['ar','ur','fa']);
+const pickLang=()=>{const q=new URLSearchParams(location.search).get('lang'),ok=c=>LANGS.some(l=>l[0]===c);if(ok(q))return q;
+  const st=store.get('fr-lang',null);if(ok(st))return st;
+  for(const n of navigator.languages||[navigator.language||'']){const c=n==='zh'||/^zh/i.test(n)?'zh-CN':n.slice(0,2).toLowerCase();if(ok(c))return c}return 'en'};
+const S={lang:pickLang(),accent:store.get('fr-accent','us')};
+let I18N={lang:null,d:{},p:[]};
+function trn(en){const d=I18N.d;if(d[en]!==undefined)return d[en];
+  for(const [re,t] of I18N.p){const m=re.exec(en);if(m)return t.replace(/\{(\d+)\}/g,(_,i)=>m[+i+1])}return en}
+// "{0} of {1} done" -> /^([\s\S]*?) of ([\s\S]*?) done$/ (slots in a key are always numbered in order)
+const slotRe=k=>new RegExp('^'+k.split(/\{\d+\}/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('([\\s\\S]*?)')+'$');
+console.assert(slotRe('{0} of {1} (x)').exec('3 of 7 (x)')[2]==='7','slotRe');
+async function loadLang(l){if(l==='ar'||l==='en'||I18N.lang===l)return;
+  try{const d=await (await fetch('i18n/'+l+'.json')).json();
+    const p=Object.keys(d).filter(k=>/\{\d+\}/.test(k)).sort((a,b)=>b.length-a.length).map(k=>[slotRe(k),d[k]]);
+    I18N={lang:l,d,p}}catch(e){}}
+function setLang(v){S.lang=v;store.set('fr-lang',v);loadLang(v).then(renderAll)}
+const langSel=(cls='')=>`<select class="lang-sel ${cls}" data-lang-sel aria-label="Language">${LANGS.map(([c,n])=>`<option value="${c}" ${c===S.lang?'selected':''}>${n}</option>`).join('')}</select>`;
+document.addEventListener('change',e=>{const x=e.target.closest('[data-lang-sel]');if(x)setLang(x.value)});
+const L=(ar,en)=>S.lang==='ar'?ar:I18N.lang===S.lang?trn(en):en;          // inline text: Arabic, English, or the English looked up in i18n/
+const tx=p=>Array.isArray(p)?L(p[0],p[1]):p; // [ar,en] pair
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LV=['A1','A2','B1','B2','C1','C2','Native'];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1638,14 +1662,14 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-theme-tgl]'))r
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>document.querySelectorAll('[data-theme-tgl]').forEach(b=>b.outerHTML=themeBtn()));
 const NAV=[['today','النهارده','Today'],['path','المسار','Path'],['speak','تدريب','Practice'],['words','الكلمات','Words'],['more','المكتبة','Library']];
 function renderShell(){
-  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
+  document.documentElement.lang=S.lang;document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.title='Fluent Route | '+L('اتعلم إنجليزي من الصفر للطلاقة','Learn English from zero to fluent');if(location.search.includes('lang='))document.querySelector('link[rel=canonical]')?.setAttribute('href','https://fluent-route.pages.dev/?lang='+S.lang);
   const total=STAGES.reduce((a,s)=>a+s.c.length,0),n=STAGES.reduce((a,_,i)=>a+stageDone(i),0),p=Math.round(n/total*100);
   $('head').innerHTML=`<a class="brand" href="#home" style="color:inherit;text-decoration:none">${LOGO}<div><b class="en" dir="ltr">Fluent <span>Route</span></b><span class="app-title"></span><small>${L('من الصفر لحد ما الإنجليزي يطلع لوحده','From zero until English comes out on its own')}</small></div></a>
    <div class="hstats"><span class="hs fire" title="${L('أيام ورا بعض','Day streak')}">🔥 <b class="en">${streakFrom(fullDays,today())}</b></span><span class="hs xp" title="${L('نقط النهارده','XP today')}">⚡ <b class="en" data-xp>${xp.n}</b></span></div>
    <button class="hmenu-btn" data-hmenu aria-expanded="false" aria-label="${L('حسابي والإعدادات','Account and settings')}">${fbUser&&fbUser.photoURL?`<img src="${esc(fbUser.photoURL)}" alt="" referrerpolicy="no-referrer">`:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'}</button>
    <div class="hmenu"><a class="hm-set" href="#settings">${GEAR}${L('الإعدادات','Settings')}</a>
    <div class="switches">
-    <div class="seg" role="group" aria-label="Language"><button data-lang="ar" aria-pressed="${S.lang==='ar'}">عربي</button><button data-lang="en" aria-pressed="${S.lang==='en'}">EN</button></div>${themeBtn()}
+    ${langSel('seg-sel')}${themeBtn()}
    </div>
    <div class="authbox">${authHTML()}<button class="motion-tgl" data-motion>${motionPref()?L('وقّف الحركة','Turn motion off'):L('شغّل الحركة','Turn motion on')}</button></div></div>
    <div class="pb"><div class="ring" style="--p:${p}" aria-label="${p}%"><div><strong class="en">${p}%</strong><em>${LV[currentStage()]}</em></div></div>
@@ -1716,7 +1740,7 @@ function renderToday(){
   const lv=currentStage(),s=STAGES[lv],done=stageDone(lv),nextJ=s.c.findIndex((_,j)=>!checks[lv+'-'+j]);
   rollDay();const T=tasksFor(lv),n=T.filter(t=>day.done[t.k]).length,ks=T.map(t=>t.k);
   if((day.ks||[]).join()!==ks.join()){day.ks=ks;store.set('fr-day',day)}
-  const late=day.from&&day.from!==today(),wd=late?new Date(day.from+'T12:00').toLocaleDateString(S.lang==='ar'?'ar-EG':'en-GB',{weekday:'long'}):'';
+  const late=day.from&&day.from!==today(),wd=late?new Date(day.from+'T12:00').toLocaleDateString(S.lang==='ar'?'ar-EG':S.lang==='en'?'en-GB':S.lang,{weekday:'long'}):'';
   const v=$('v-today');
   const nextK=(T.find(t=>!day.done[t.k])||{}).k;
   v.innerHTML=`<div class="today-grid"><div class="stack">
@@ -1786,7 +1810,7 @@ function renderWords(){
    <div class="chips">${Object.entries(CATS).filter(([k])=>k!=='my'||myWords.length).map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${tx(v)}</button>`).join('')}</div>
    ${cur?`<div class="flip" id="flip"><div class="flip-in">
       <div class="face"><span class="kind">${tx(CATS[cur[0]])}${cur[5]!=null?` · <span class="en">${LV[cur[5]]}</span>`:''}</span><p class="word en" dir="ltr"><span>${esc(cur[1])}</span></p><p class="ex" dir="ltr">${esc(cur[3])}</p><p class="muted">${L('قول الجملة بصوت عالي وخمّن المعنى','Say the sentence out loud and guess the meaning')}</p></div>
-      <div class="face back"><span class="kind">${tx(CATS[cur[0]])}${cur[5]!=null?` · <span class="en">${LV[cur[5]]}</span>`:''}</span><p class="word en" dir="ltr"><span>${esc(cur[1])}</span></p><p class="ar"${S.lang==='en'?' dir="ltr"':''}>${esc(S.lang==='ar'?cur[2]||cur[4]:cur[4]||cur[2])}</p>${S.lang==='en'?`<p class="muted" dir="rtl">${esc(cur[2])}</p>`:''}<p class="ex" dir="ltr">${esc(cur[3])}</p></div>
+      <div class="face back"><span class="kind">${tx(CATS[cur[0]])}${cur[5]!=null?` · <span class="en">${LV[cur[5]]}</span>`:''}</span><p class="word en" dir="ltr"><span>${esc(cur[1])}</span></p><p class="ar"${S.lang==='en'?' dir="ltr"':''}>${esc(S.lang==='ar'?cur[2]||cur[4]:(I18N.lang===S.lang&&I18N.d['w|'+cur[1]])||cur[4]||cur[2])}</p>${S.lang==='en'?`<p class="muted" dir="rtl">${esc(cur[2])}</p>`:''}<p class="ex" dir="ltr">${esc(cur[3])}</p></div>
      </div></div>
      <div class="row" style="margin-top:14px" id="cardBtns"><button class="btn ghost" data-say="${esc(cur[3])}">${L('اسمع','Listen')}</button><button class="btn" id="flipBtn">${L('اعرض المعنى','Show meaning')}</button></div>`
    :`<div class="empty-card"><p class="ar">${L('خلصت مراجعة النهارده','Done for today')}</p><p class="muted">${L('ارجع بكرة، البطاقات هترجعلك في ميعادها.','Come back tomorrow. Cards return when they are due.')}</p></div>`}`;
@@ -2635,7 +2659,7 @@ function renderHome(){
     <a class="lp-brand" href="#home">${LOGO}<span dir="ltr">Fluent <span>Route</span></span></a>
     <button class="lp-menu" id="lpMenu" aria-expanded="false" aria-controls="lpLinks" aria-label="${L('القايمة','Menu')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="lp-links" id="lpLinks" role="navigation" aria-label="${L('أقسام الصفحة','On this page')}"><a href="#home" data-go="lp-feats">${L('المميزات','Features')}</a><a href="#home" data-go="lp-route">${L('المسار','The route')}</a><a href="#home" data-go="lp-steps">${L('ازاي بتمشي','How it works')}</a></div>
-    <div class="lp-act">${themeBtn()}<button class="seg-lang gbtn" data-lang="${S.lang==='ar'?'en':'ar'}">${S.lang==='ar'?'EN':'عربي'}</button>${authHTML()}</div>
+    <div class="lp-act">${themeBtn()}${langSel('seg-sel')}${authHTML()}</div>
   </div></div>
 
   <div class="wrap">
@@ -3261,7 +3285,7 @@ function renderSettings(){
     <div class="set-row"><span>${L('الحركة','Motion')}<small>${L('الأنيميشن والانتقالات','Animations and transitions')}</small></span><div class="set-opts">${opt('motion','1',L('شغالة','On'),motionPref())}${opt('motion','0',L('مقفولة','Off'),!motionPref())}</div></div>
    </div>
    <div class="set-group"><h2>${L('التعلم','Learning')}</h2>
-    <div class="set-row"><span>${L('لغة التطبيق','App language')}</span><div class="set-opts">${opt('lang','ar','عربي',S.lang==='ar')}${opt('lang','en','English',S.lang==='en')}</div></div>
+    <div class="set-row"><span>${L('لغة التطبيق','App language')}</span><div class="set-opts">${langSel()}</div></div>
     <div class="set-row"><span>${L('اللهجة','Accent')}<small>${L('الأصوات اللي بتسمعها','The voices you hear')}</small></span><div class="set-opts">${opt('accent','us',L('أمريكي','American'),S.accent==='us')}${opt('accent','uk',L('بريطاني','British'),S.accent==='uk')}</div></div>
     <div class="set-row"><span>${L('هدف اليوم','Daily goal')}<small>${L('عدد النقط اللي عايز توصلها كل يوم','How many XP you aim for each day')}</small></span><div class="set-opts">${GOALS.map(g=>opt('goal',g,`<span class="en">${g} XP</span>`,XP_GOAL===g)).join('')}</div></div>
    </div>
@@ -3307,12 +3331,12 @@ function gate(){
      <ul class="gate-feats2">${[[L('اختبار يحدد مستواك','A test finds your level'),L('أو اختار مستواك بنفسك','or pick your level yourself')],[L('خطة يومية على قدك','A daily plan that fits you'),L('اللي يفوتك بيستناك لحد ما تخلصه','What you miss waits until you finish it')],[L('اتكلم بالمايك كل يوم','Speak with the mic every day'),L('وبوبو بيصححلك','and Bobo corrects you')]].map(([b,s],i)=>`<li><svg viewBox="0 0 24 24">${GATE_ICONS[i]}</svg><div><b>${b}</b><span>${s}</span></div></li>`).join('')}</ul>
      <button class="g-google" data-auth="in"><span class="g-ic">${G_ICON}</span><span>${L('كمّل بحساب Google','Continue with Google')}</span></button>
      <small>${L('بنستخدم حسابك بس عشان نحفظ تقدمك على كل أجهزتك.','We only use your account to save your progress on all your devices.')}</small>
-     <button class="gate-lang" data-gate-lang>${S.lang==='ar'?'English':'عربي'}</button></div>`;
+     ${langSel('gate-lang')}</div>`;
   else if(choose)g.innerHTML=gatePick===null?`<div class="gate-card solo">${mascot('wave',96)}
      <h1>${L('نبدأ منين؟','Where do we start?')}</h1><p>${L('عشان نعملك خطة يومية على قد مستواك بالظبط.','So your daily plan fits your level exactly.')}</p>
      <a class="start-opt main" href="#test"><b>${savedTest()?L('كمّل اختبار المستوى','Continue the level test'):L('اعمل اختبار المستوى','Take the level test')}</b><span>${L('٦ أجزاء في حوالي ٣٠ دقيقة. الأدق، وبيعملك خريطة على نقاط ضعفك.','6 parts, about 30 minutes. The most accurate, with a map on your weak spots.')}</span><em>${L('مُقترح','Recommended')}</em></a>
      <button class="start-opt" data-pick-open><b>${L('أنا عارف مستواي','I know my level')}</b><span>${L('اختار مستواك بنفسك وابدأ علطول.','Pick your level yourself and start now.')}</span></button>
-     <button class="gate-lang" data-gate-lang>${S.lang==='ar'?'English':'عربي'}</button></div>`
+     ${langSel('gate-lang')}</div>`
    :`<div class="gate-card solo"><h1>${L('اختار مستواك','Pick your level')}</h1><p>${L('اختار الجملة اللي بتوصفك. ممكن تعمل الاختبار بعدين في أي وقت.','Pick the line that describes you. You can take the test any time later.')}</p>
      <div class="lv-picks">${LV.map((l,i)=>`<button class="lv-pick" data-pick="${i}" aria-pressed="${gatePick===i}"><b class="en">${l}</b><span>${tx(LV_CAN[i])}</span></button>`).join('')}</div>
      <button class="btn big wide" data-pick-go ${gatePick<0?'disabled':''}>${gatePick>=0?L(`ابدأ من ${LV[gatePick]}`,`Start at ${LV[gatePick]}`):L('اختار مستوى','Pick a level')}</button>
@@ -3336,7 +3360,6 @@ function setLevel(lv){
   day={d:today(),n:1,from:today(),done:{},c:{}};store.set('fr-day',day);gatePick=null;
   location.hash='today';gate();renderShell();coach(L(`هنبدأ من ${LV[lv]}. المراحل اللي قبلها اتعلّمت إنك عدّيتها.`,`We start at ${LV[lv]}. Earlier stages are marked as passed.`),'cheer',4200);
 }
-document.addEventListener('click',e=>{if(!e.target.closest('[data-gate-lang]'))return;S.lang=S.lang==='ar'?'en':'ar';store.set('fr-lang',S.lang);renderAll()});
 // intro: runs once per visit (every launch in the app); tap skips it
 (function(){
   const el=$('intro');if(!el||!document.documentElement.classList.contains('intro-on'))return;
@@ -3994,6 +4017,7 @@ const DRAW={home:renderHome,today:renderToday,path:renderPath,speak:renderSpeak,
 const onlyIf=(k,f)=>(...a)=>{if(curView()===k)return f(...a)};
 renderHome=onlyIf('home',renderHome);renderToday=onlyIf('today',renderToday);renderPath=onlyIf('path',renderPath);renderWords=onlyIf('words',renderWords);renderSpeak=onlyIf('speak',renderSpeak);renderMore=onlyIf('more',renderMore);renderTest=onlyIf('test',renderTest);renderRead=onlyIf('read',renderRead);renderWatch=onlyIf('watch',renderWatch);renderSettings=onlyIf('settings',renderSettings);renderIelts=onlyIf('ielts',renderIelts);renderFluent=onlyIf('fluent',renderFluent);
 function renderAll(){renderShell();route()}
+if(S.lang!=='ar'&&S.lang!=='en')loadLang(S.lang).then(()=>I18N.lang&&renderAll());
 window.addEventListener('hashchange',route);
 renderAll();
 </script>
