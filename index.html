@@ -508,7 +508,7 @@ html:not(.motion) .mpath path{stroke-dashoffset:0}
 .ctest{word-spacing:.12em}.ctest .cw{white-space:nowrap}
 .ctest input{font:600 1em/1.35 var(--f-body);font-variant-ligatures:none;letter-spacing:.02em;color:var(--ink);background:var(--surface);border:0;border-bottom:2px solid var(--accent);border-radius:6px 6px 0 0;padding:1px 3px;margin:0 2px 0 0;text-align:left;vertical-align:baseline;min-width:2.4ch;box-sizing:content-box;max-width:12ch}
 .ctest input:focus{outline:2px solid var(--accent-soft)}
-.toast{position:fixed;inset-inline:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;z-index:20;text-align:center;animation:rise .3s var(--ease)}
+.toast{position:fixed;inset-inline:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;z-index:70;text-align:center;animation:rise .3s var(--ease)}
 .gbtn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 14px;font:600 14px var(--f-body);cursor:pointer;transition:transform .15s,border-color .2s}
 .gbtn:hover{border-color:var(--accent)}
 .gbtn:active{transform:scale(.97)}
@@ -2395,7 +2395,7 @@ const testEl=()=>$('v-test');
 document.addEventListener('keydown',e=>{if(location.hash!=='#test'||!tst||tst.step!=='vocab')return;const k=e.key.toLowerCase();if(k==='y'||k==='n'){const btn=document.querySelector(`[data-yn="${k==='y'?1:0}"]`);btn&&btn.click()}});
 
 /* small helpers: toast, confetti */
-function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3800)}
+function toast(msg,ms=3800){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),ms)}
 function confetti(){
   if(!document.documentElement.classList.contains('motion'))return;
   const c=document.createElement('canvas');c.className='confetti';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);
@@ -2707,6 +2707,7 @@ async function fbInit(){
   const base='https://www.gstatic.com/firebasejs/10.12.2/';
   const [app,auth,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
   const a=app.initializeApp(FIREBASE_CONFIG);fb={auth:auth.getAuth(a),A:auth,db:fs.getFirestore(a),F:fs};
+  auth.getRedirectResult(fb.auth).catch(e=>toast(L('مقدرتش أسجّل الدخول: ','Could not sign in: ')+(e.code||e.message),6000));
   auth.onAuthStateChanged(fb.auth,async u=>{fbUser=u;authReady=true;gate();if(u)await pullCloud();renderShell();DRAW[curView()]()});
   return fb;
 }
@@ -2716,9 +2717,16 @@ async function signIn(){
   // Android app: Google blocks sign-in pages inside an app's WebView, so the native Google sheet gives the token
   const nat=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?Capacitor.Plugins.FirebaseAuthentication:null;
   if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&!nat){toast(L('تسجيل الدخول في التطبيق لسه بيتجهز. تقدمك محفوظ على الموبايل.','Sign-in in the app is not ready yet. Your progress is saved on this phone.'));return}
+  // Instagram/Facebook/TikTok in-app browsers: Google refuses sign-in there (disallowed_useragent)
+  if(!nat&&/FBAN|FBAV|Instagram|TikTok|musical_ly|Snapchat|Line\//i.test(navigator.userAgent)){toast(L('جوجل مش بيسمح بالدخول من المتصفح ده. افتح الموقع في Chrome أو Safari (من ⋮ ← فتح في المتصفح).','Google blocks sign-in in this browser. Open the site in Chrome or Safari.'),6000);return}
+  const prov=new f.A.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
   try{if(nat){const r=await nat.signInWithGoogle();await f.A.signInWithCredential(f.auth,f.A.GoogleAuthProvider.credential(r.credential.idToken))}
-    else await f.A.signInWithPopup(f.auth,new f.A.GoogleAuthProvider())}
-  catch(e){if(e.code!=='auth/popup-closed-by-user')toast(L('مقدرتش أسجّل الدخول: ','Could not sign in: ')+(e.code||e.message))}
+    else await f.A.signInWithPopup(f.auth,prov)}
+  catch(e){
+    // popup blocked (phones, strict browsers): go to Google in this tab and come back signed in
+    if(!nat&&['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))return f.A.signInWithRedirect(f.auth,prov);
+    if(e.code==='auth/unauthorized-domain')toast(L('الدومين ده مش متضاف في Firebase. افتح الموقع على fluentroute1.github.io.','This domain is not allowed in Firebase. Open fluentroute1.github.io.'),6000);
+    else if(e.code!=='auth/popup-closed-by-user')toast(L('مقدرتش أسجّل الدخول: ','Could not sign in: ')+(e.code||e.message),6000)}
 }
 // Signing in merges this device with the cloud, key by key, so neither device can wipe the other's progress
 // (the old rule "newest save wins" let a fresh phone that only picked a language replace a laptop's whole progress).
