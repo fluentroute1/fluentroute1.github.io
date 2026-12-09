@@ -2110,8 +2110,7 @@ function renderMore(){
     v.innerHTML=tabs+`<div class="sec-head"><h1 class="st">${L('المكتبة','Library')}</h1><small>${L(`${list.length} مصدر`,`${list.length} resources`)}</small></div>
      <div class="chips">${[[-1,L('كل المستويات','All levels')],...LV.map((l,i)=>[i,l])].map(([k,t])=>`<button class="chip" data-l="${k}" aria-pressed="${k===fLv}">${t}</button>`).join('')}</div>
      <div class="chips">${[['all',L('الكل','All')],...Object.entries(TYPES).map(([k,p])=>[k,tx(p)])].map(([k,t])=>`<button class="chip" data-t="${k}" aria-pressed="${k===fType}">${t}</button>`).join('')}</div>
-     ${fType==='all'?`<a class="cta" href="#ielts" style="text-decoration:none;color:inherit"><div><strong>${L('قسم IELTS','IELTS prep')}</strong><p>${L('اختبار يعرّفك مستواك، خطة يومية لحد ما تبقى جاهز، واختبار نهائي.','A test, a daily plan until you are ready, and a final test.')}</p></div><span class="btn">${L('ابدأ','Start')}</span></a>`:''}
-     ${fType==='all'||fType==='book'?`<a class="cta" href="#read" style="text-decoration:none;color:inherit"><div><strong>${L('اقرا ١٢ كتاب كامل جوه الموقع','Read 12 whole books inside the site')}</strong><p>${L('دوس على أي كلمة تسمعها وتعرف معناها وتحفظها في بطاقاتك.','Tap any word to hear it, see its meaning and save it to your cards.')}</p></div><span class="btn">${L('افتح الكتب','Open the books')}</span></a>`:''}
+     ${fType==='book'?`<a class="cta" href="#read" style="text-decoration:none;color:inherit"><div><strong>${L('اقرا ١٢ كتاب كامل جوه الموقع','Read 12 whole books inside the site')}</strong><p>${L('دوس على أي كلمة تسمعها وتعرف معناها وتحفظها في بطاقاتك.','Tap any word to hear it, see its meaning and save it to your cards.')}</p></div><span class="btn">${L('افتح الكتب','Open the books')}</span></a>`:''}
      <div class="list" id="libList">${list.map(r=>itemHTML(r,true)).join('')||`<p class="muted">${L('مفيش حاجة بالاختيار ده.','Nothing matches.')}</p>`}</div>`;
     stagger($('libList'));
   }else{
