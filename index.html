@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fluent Route | اتعلم إنجليزي من الصفر للطلاقة</title>
+<title>Fluent Route | Learn English from zero to fluent</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="اتعلم الإنجليزي ببلاش من A1 لحد ما تتكلم بطلاقة: اختبار تحديد مستوى، تدريب على الكلام بالمايك، إملاء، تدريب الودن على النطق، بطاقات كلمات، ومكتبة بودكاست ومسلسلات وكتب لكل مستوى.">
+<meta name="description" content="Learn English free from A1 to fluent speaking: a placement test, speaking practice with your mic, dictation, ear training, a daily plan and a 12-week fluency plan.">
 <link rel="canonical" href="https://fluent-route.pages.dev/">
 <link rel="alternate" hreflang="ar" href="https://fluent-route.pages.dev/?lang=ar"><link rel="alternate" hreflang="en" href="https://fluent-route.pages.dev/?lang=en"><link rel="alternate" hreflang="es" href="https://fluent-route.pages.dev/?lang=es"><link rel="alternate" hreflang="fr" href="https://fluent-route.pages.dev/?lang=fr"><link rel="alternate" hreflang="pt" href="https://fluent-route.pages.dev/?lang=pt"><link rel="alternate" hreflang="de" href="https://fluent-route.pages.dev/?lang=de"><link rel="alternate" hreflang="it" href="https://fluent-route.pages.dev/?lang=it"><link rel="alternate" hreflang="tr" href="https://fluent-route.pages.dev/?lang=tr"><link rel="alternate" hreflang="ru" href="https://fluent-route.pages.dev/?lang=ru"><link rel="alternate" hreflang="hi" href="https://fluent-route.pages.dev/?lang=hi"><link rel="alternate" hreflang="id" href="https://fluent-route.pages.dev/?lang=id"><link rel="alternate" hreflang="zh-CN" href="https://fluent-route.pages.dev/?lang=zh-CN"><link rel="alternate" hreflang="ja" href="https://fluent-route.pages.dev/?lang=ja"><link rel="alternate" hreflang="ko" href="https://fluent-route.pages.dev/?lang=ko"><link rel="alternate" hreflang="ur" href="https://fluent-route.pages.dev/?lang=ur"><link rel="alternate" hreflang="fa" href="https://fluent-route.pages.dev/?lang=fa"><link rel="alternate" hreflang="vi" href="https://fluent-route.pages.dev/?lang=vi"><link rel="alternate" hreflang="x-default" href="https://fluent-route.pages.dev/">
 <meta name="theme-color" content="#121935">
@@ -16,12 +16,12 @@
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fluent Route">
-<meta property="og:title" content="Fluent Route | اتعلم إنجليزي من الصفر للطلاقة">
-<meta property="og:description" content="اختبار مستوى دقيق، تدريب كلام بالمايك، إملاء ونطق، ومسار من A1 لـ C2. ببلاش.">
+<meta property="og:title" content="Fluent Route | Learn English from zero to fluent">
+<meta property="og:description" content="A real placement test, speaking practice with your mic, dictation and pronunciation, and a route from A1 to C2. Free.">
 <meta property="og:url" content="https://fluent-route.pages.dev/">
 <meta property="og:image" content="https://fluent-route.pages.dev/og.png">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fluent Route","url":"https://fluent-route.pages.dev/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":["ar","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free English learning path from A1 to fluency: adaptive placement test, speaking practice with the microphone, dictation, pronunciation ear training, flashcards and a library of podcasts, series and books."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1162,7 +1162,7 @@ const LANGS=[['ar','العربية'],['en','English'],['es','Español'],['fr','F
 const RTL=new Set(['ar','ur','fa']);
 const pickLang=()=>{const q=new URLSearchParams(location.search).get('lang'),ok=c=>LANGS.some(l=>l[0]===c);if(ok(q))return q;
   const st=store.get('fr-lang',null);if(ok(st))return st;
-  for(const n of navigator.languages||[navigator.language||'']){const c=n==='zh'||/^zh/i.test(n)?'zh-CN':n.slice(0,2).toLowerCase();if(ok(c))return c}return 'en'};
+  return 'en'}; // everyone starts in English; a language they pick is saved and synced (fr-lang)
 const S={lang:pickLang(),accent:store.get('fr-accent','us')};
 let I18N={lang:null,d:{},p:[]};
 function trn(en){const d=I18N.d;if(d[en]!==undefined)return d[en];
@@ -2750,7 +2750,7 @@ async function fbInit(){
   const [app,auth,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
   const a=app.initializeApp(FIREBASE_CONFIG);fb={auth:auth.getAuth(a),A:auth,db:fs.getFirestore(a),F:fs};
   auth.getRedirectResult(fb.auth).catch(e=>toast(L('مقدرتش أسجّل الدخول: ','Could not sign in: ')+(e.code||e.message),6000));
-  auth.onAuthStateChanged(fb.auth,async u=>{fbUser=u;authReady=true;gate();if(u)await pullCloud();renderShell();DRAW[curView()]()});
+  auth.onAuthStateChanged(fb.auth,async u=>{fbUser=u;authReady=true;gate();if(u)await pullCloud();const sl=store.get('fr-lang',null);if(u&&sl&&sl!==S.lang&&!location.search.includes('lang=')&&LANGS.some(l=>l[0]===sl))return setLang(sl);renderShell();DRAW[curView()]()});
   return fb;
 }
 async function signIn(){
