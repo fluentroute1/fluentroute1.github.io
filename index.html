@@ -165,7 +165,7 @@ main .wrap{padding-block:22px 110px}
   .side nav svg{width:20px;height:20px}
   main{margin-inline-start:272px}
   main .wrap{max-width:1080px;padding:40px max(40px,env(safe-area-inset-right,0px)) 64px max(40px,env(safe-area-inset-left,0px))}
-  .today-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px}
+  .today-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px}
   #v-speak,#v-test,#v-words{max-width:760px;margin-inline:auto}
   .stages{grid-template-columns:1fr}
   h2{font-size:22px}
@@ -978,6 +978,24 @@ body.gated{overflow:hidden}
 .lv-pick[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}.lv-pick[aria-pressed=true] b{background:var(--accent);color:#fff}
 .carry{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,#F2A93B 16%,var(--surface));border:1px solid color-mix(in srgb,#F2A93B 45%,transparent)}
 .carry p{margin:0;display:grid;gap:2px}.carry span{font-size:13.5px;color:var(--muted)}
+/* Today v6: the plan is the main card; the next task glows, bars fill in on open */
+.plan-card{display:grid;gap:12px;padding:18px;border-radius:24px;background:var(--surface);box-shadow:var(--sh);border:1px solid var(--line)}
+.plan-card .sec-head{margin:0}
+.plan-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.plan-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--ok))}
+.plan-card .tasks{background:none;box-shadow:none;border-radius:0}
+.task{transition:transform .2s var(--ease),box-shadow .2s,background .25s,border-color .25s}
+.task:not(.done):hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.task.next{border:1.5px solid var(--accent)!important;background:color-mix(in srgb,var(--accent) 9%,var(--surface))!important;border-radius:16px!important;position:relative}
+.task.next .t-title::after{content:attr(data-now);margin-inline-start:8px;padding:2px 8px;border-radius:99px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+.motion .task.next{animation:nextglow 2.6s ease-in-out infinite}
+@keyframes nextglow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 16%,transparent)}}
+.motion .plan-bar i,.motion .t-prog i,.motion .line i{animation:grow 1s .25s var(--ease) both;transform-origin:left}
+.motion :dir(rtl) .plan-bar i,.motion :dir(rtl) .t-prog i,.motion :dir(rtl) .line i{transform-origin:right}
+@keyframes grow{from{transform:scaleX(0)}}
+.motion .ie-entry{transition:transform .2s var(--ease)}.motion .ie-entry:hover{transform:translateY(-3px)}
+.motion .ie-entry>b{animation:badgebob 3s ease-in-out infinite}
+@keyframes badgebob{50%{transform:translateY(-3px) rotate(-4deg)}}
 .passed{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}.passed span{display:flex;gap:4px;align-items:center;padding:5px 11px 5px 8px;border-radius:99px;background:color-mix(in srgb,#12A372 15%,transparent);color:#0B7A58}
 .passed svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3}.passed small{color:var(--muted)}
 /* phone tab bar v5: a floating dock, the current tab is a filled pill */
@@ -1700,25 +1718,25 @@ function renderToday(){
   if((day.ks||[]).join()!==ks.join()){day.ks=ks;store.set('fr-day',day)}
   const late=day.from&&day.from!==today(),wd=late?new Date(day.from+'T12:00').toLocaleDateString(S.lang==='ar'?'ar-EG':'en-GB',{weekday:'long'}):'';
   const v=$('v-today');
+  const nextK=(T.find(t=>!day.done[t.k])||{}).k;
   v.innerHTML=`<div class="today-grid"><div class="stack">
    ${greetHTML(streakFrom(fullDays,today()))}
    ${place||store.get('fr-lastTest',null)?'':`<div class="cta"><div><strong>${savedTest()?L('كمّل اختبارك من مكانك','Continue your test'):L('اعرف مستواك الحقيقي الأول','Find your real level first')}</strong><p>${L('اختبار تحديد مستوى من ٦ أجزاء في حوالي ٣٠ دقيقة، وبعده هتبدأ من المرحلة الصح.','A 6-part placement test, about 30 minutes. Then you start at the right stage.')}</p></div><a class="btn" href="#test">${L('ابدأ الاختبار','Start the test')}</a></div>`}
+   ${late&&n<T.length?`<div class="carry">${mascot('think',54)}<p><b>${L(`لسه مخلصتش مهام يوم ${wd}`,`${wd}'s tasks are not finished yet`)}</b><span>${L('خلصهم الأول، وبعدها يفتحلك اليوم اللي بعده. اللي عملته قبل كده محفوظ.','Finish them first and the next day opens. What you already did is kept.')}</span></p></div>`:''}
+   <div class="plan-card"><div class="sec-head"><h2>${L(`خطتك · يوم ${day.n||1}`,`Your plan · day ${day.n||1}`)}</h2><small>${n===T.length?L('خلصت النهارده','All done today'):L(`${n} من ${T.length} · بتتعلّم لوحدها لما تخلصها`,`${n} of ${T.length} · they tick themselves when you finish`)}</small></div>
+   <div class="plan-bar"><i style="width:${n/T.length*100}%"></i></div>
+   <ul class="tasks" id="tasks">${T.map(t=>`<li class="task ${day.done[t.k]?'done':t.k===nextK?'next':''}"><span class="tick" role="img" aria-label="${day.done[t.k]?L('خلصت','Done'):L('لسه','Not yet')}">${tick}</span><span><span class="t-title" data-now="${L('ابدأ هنا','Start here')}">${t.t}</span><span class="t-sub">${t.s}</span>${day.done[t.k]?'':(()=>{const [ck,g]=TASK_GOAL[t.k],v=Math.min(day.c[ck]||0,g),sec=ck==='listen'||ck==='watch'||ck==='readsec';return `<span class="t-prog"><i style="width:${v/g*100}%"></i></span><span class="t-num en">${sec?Math.floor(v/60)+'/'+g/60+' min':v+'/'+g}</span>`})()}</span><span class="mins en">${t.m}m</span></li>`).join('')}</ul></div>
+   </div><div class="stack">
    <div class="panel now">
-     <div class="lvl"><span class="badge en">${LV[lv]}</span><div><h1 class="st">${L('النهارده','Today')}</h1><p class="muted">${L('انت في مرحلة','Your stage')}: <strong>${tx(s.n)}</strong></p></div></div>
+     <div class="lvl"><span class="badge en">${LV[lv]}</span><div><h2 class="st">${L('مرحلتك','Your stage')}</h2><p class="muted"><strong>${tx(s.n)}</strong></p></div></div>
      <p>${tx(s.g)}</p>
      <div class="line"><i style="width:${done/s.c.length*100}%"></i></div>
      <p class="muted" style="font-size:14px">${L(`${done} من ${s.c.length} اتعملت · المدة المتوقعة ${tx(s.d)}`,`${done} of ${s.c.length} done · expected ${tx(s.d)}`)}${place?` · <a href="#test">${L('اعيد الاختبار','Retake the test')}</a>`:''}</p>
      ${nextJ>=0?`<div class="next"><b>${L('الجاية:','Next:')}</b><span>${tx(s.c[nextJ])}</span></div>`:''}
      <a class="btn big continue" href="#path">${L('كمّل المسار','Continue your route')}</a>
    </div>
-   ${(()=>{const bk=lastBook()||recBook()[0],b=bookFor(bk),bp=bookPct(bk),due=dueCards('all').length;return `<div class="quick"><a href="#speak" style="--t:#F2545B"><svg viewBox="0 0 24 24">${ICONS.speak}</svg><b>${L('اتكلم','Speak')}</b><small>${L('قلّد، إملاء، ودنك','Repeat, dictation, ear')}</small></a><a href="#words" style="--t:#12A372"><svg viewBox="0 0 24 24">${ICONS.words}</svg><b>${L('كلمات','Words')}</b><small>${due?L(`${due} للمراجعة`,`${due} to review`):L('كله متراجع','All reviewed')}</small></a><a href="#read/${bk}" style="--t:#E8890C"><svg viewBox="0 0 24 24">${ICONS.more}</svg><b>${lastBook()?L('كمّل قراية','Keep reading'):L('اقرا','Read')}</b><small class="en" dir="ltr">${esc(b[1])}${bp?' · '+bp+'%':''}</small></a><a href="#watch/random" style="--t:#7C4DFF"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><b>${L('اتفرج','Watch')}</b><small>${L('مشهد على مستواك','A scene at your level')}</small></a></div>`})()}
    <a class="ie-entry fl" href="#fluent"><b>12W</b><span><strong>${fl?L(`خطة الطلاقة: اليوم ${flDay()+1} من ${FL_DAYS}`,`Fluency plan: day ${flDay()+1} of ${FL_DAYS}`):L('اتكلم إنجليزي بطلاقة في ١٢ أسبوع','Speak fluently in 12 weeks')}</strong><small>${fl?tx(flWeek(flDay())):L('٢٠ دقيقة كلام في اليوم','20 minutes of speaking a day')}</small></span></a>
    <a class="ie-entry" href="#ielts"><b>IELTS</b><span><strong>${ie&&ie.diag?L(`خطة IELTS: اليوم ${ieDay()+1}`,`IELTS plan: day ${ieDay()+1}`):L('جهّز نفسك لامتحان IELTS','Get ready for IELTS')}</strong><small>${ie&&ie.diag?L(`مستواك ${fmtB(ieOverall(Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]))))} · هدفك ${fmtB(ie.target)}`,`Level ${fmtB(ieOverall(Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]))))} · target ${fmtB(ie.target)}`):L('اختبار، خطة يومية، واختبار نهائي','A test, a daily plan and a final test')}</small></span></a>
-   ${fbUser?'':`<div class="panel" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>${L('سجّل بجوجل عشان تقدمك يتحفظ على كل أجهزتك','Sign in with Google to keep your progress on every device')}</span><button class="gbtn" data-auth="in">${G_ICON}${L('تسجيل الدخول / حساب جديد','Sign in / Sign up')}</button></div>`}
-   </div><div class="stack">
-   ${late&&n<T.length?`<div class="carry">${mascot('think',54)}<p><b>${L(`لسه مخلصتش مهام يوم ${wd}`,`${wd}'s tasks are not finished yet`)}</b><span>${L('خلصهم الأول، وبعدها يفتحلك اليوم اللي بعده. اللي عملته قبل كده محفوظ.','Finish them first and the next day opens. What you already did is kept.')}</span></p></div>`:''}
-   <div class="sec-head"><h2>${L(`خطتك · يوم ${day.n||1}`,`Your plan · day ${day.n||1}`)}</h2><small>${n===T.length?L('خلصت النهارده','All done today'):L(`${n} من ${T.length} · بتتعلّم لوحدها لما تخلصها`,`${n} of ${T.length} · they tick themselves when you finish`)}</small></div>
-   <ul class="tasks" id="tasks">${T.map(t=>`<li class="task ${day.done[t.k]?'done':''}"><span class="tick" role="img" aria-label="${day.done[t.k]?L('خلصت','Done'):L('لسه','Not yet')}">${tick}</span><span><span class="t-title">${t.t}</span><span class="t-sub">${t.s}</span>${day.done[t.k]?'':(()=>{const [ck,g]=TASK_GOAL[t.k],v=Math.min(day.c[ck]||0,g),sec=ck==='listen'||ck==='watch'||ck==='readsec';return `<span class="t-prog"><i style="width:${v/g*100}%"></i></span><span class="t-num en">${sec?Math.floor(v/60)+'/'+g/60+' min':v+'/'+g}</span>`})()}</span><span class="mins en">${t.m}m</span></li>`).join('')}</ul>
    </div></div>`;
   v.querySelectorAll('.today-grid>.stack').forEach(stagger);
 }
