@@ -925,10 +925,33 @@ body.gated{overflow:hidden}
 .gate-in .gbtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .gate-in small{color:rgba(255,255,255,.7);font-size:12.5px}
 .gate-lang{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:99px;padding:6px 16px;font-size:14px}
-.lang-sel{appearance:none;-webkit-appearance:none;font:inherit;font-size:14px;line-height:1.2;padding-block:7px;padding-inline:12px 30px;border-radius:99px;border:1px solid var(--line);color:var(--ink);cursor:pointer;max-width:170px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/13px}
-:dir(rtl) .lang-sel,[dir=rtl] .lang-sel{background-position:left 10px center}
+.flag{display:inline-block;flex:none;width:22px;height:22px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px rgba(0,0,0,.12)}
+.flag svg{display:block;width:100%;height:100%}
+.lang-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;line-height:1.2;padding:6px 12px 6px 7px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;max-width:190px;transition:transform .15s,box-shadow .15s}
+[dir=rtl] .lang-btn{padding:6px 7px 6px 12px}
+.lang-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-btn .chev{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.5;opacity:.6}
+.lang-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.lang-pop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px}
+.lp-back{position:absolute;inset:0;background:rgba(6,10,24,.55);backdrop-filter:blur(4px);opacity:0;transition:opacity .2s}
+.lp-card{position:relative;width:min(620px,100%);max-height:min(86vh,640px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);opacity:0;transform:translateY(18px) scale(.97);transition:opacity .22s,transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.lang-pop.open .lp-back{opacity:1}.lang-pop.open .lp-card{opacity:1;transform:none}
+.lp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.lp-head h2{margin:0;font-size:21px}
+.lp-x{border:0;background:var(--sunk);color:var(--muted);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px}
+.lp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lp-item{display:flex;flex-direction:column;align-items:center;gap:9px;padding:16px 8px 13px;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;cursor:pointer;transition:transform .12s,border-color .15s,background .15s}
+.lp-item .flag{width:48px;height:48px;box-shadow:0 0 0 2px rgba(0,0,0,.08);transition:transform .25s}
+.lp-item b{font-size:15px;font-weight:700}
+.lp-item:hover{background:var(--sunk)}.lp-item:hover .flag{transform:scale(1.08) rotate(-4deg)}
+.lp-item:active{transform:translateY(3px);border-bottom-width:2px;margin-top:3px}
+.lp-item.on{border-color:var(--accent);background:var(--accent-soft)}
+.lp-item.on b::after{content:" ✓";color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.lang-pop.open .lp-item{animation:lpin .35s both;animation-delay:calc(var(--i)*22ms)}}
+@keyframes lpin{from{opacity:0;transform:translateY(10px) scale(.94)}}
+@media (max-width:600px){.lang-pop{place-items:end stretch;padding:0}.lp-card{border-radius:24px 24px 0 0;max-height:82vh;transform:translateY(40px)}.lp-grid{grid-template-columns:repeat(2,1fr)}}
 .seg-sel{background-color:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--band-fg,inherit)}
-.seg-sel option,.lang-sel option{color:#121935;background:#fff}
+.seg-sel option{color:#121935;background:#fff}
 
 /* sign-in v5: a moving stage with Bobo, then a white card */
 #gate{background:#0D1233;padding:0;display:flex;flex-direction:column;place-items:initial}
@@ -1175,8 +1198,37 @@ async function loadLang(l){if(l==='ar'||l==='en'||I18N.lang===l)return;
     const p=Object.keys(d).filter(k=>/\{\d+\}/.test(k)).sort((a,b)=>b.length-a.length).map(k=>[slotRe(k),d[k]]);
     I18N={lang:l,d,p}}catch(e){}}
 function setLang(v){S.lang=v;store.set('fr-lang',v);loadLang(v).then(renderAll)}
-const langSel=(cls='')=>`<select class="lang-sel ${cls}" data-lang-sel aria-label="Language">${LANGS.map(([c,n])=>`<option value="${c}" ${c===S.lang?'selected':''}>${n}</option>`).join('')}</select>`;
-document.addEventListener('change',e=>{const x=e.target.closest('[data-lang-sel]');if(x)setLang(x.value)});
+// tiny drawn flags (no image files); square 30x30, shown in a circle
+const fSt=(cs,v)=>cs.map((c,i)=>{const s=30/cs.length,o=i*s;return v?`<rect x="${o}" width="${s+.2}" height="30" fill="${c}"/>`:`<rect y="${o}" width="30" height="${s+.2}" fill="${c}"/>`}).join('');
+const fStar=(x,y,r,c)=>`<polygon fill="${c}" points="${[...Array(10)].map((_,i)=>{const a=Math.PI/5*i-Math.PI/2,q=i%2?r*.4:r;return (x+q*Math.cos(a)).toFixed(1)+','+(y+q*Math.sin(a)).toFixed(1)}).join(' ')}"/>`;
+const FLAGS={ar:fSt(['#CE1126','#fff','#000'])+'<circle cx="15" cy="15" r="2.6" fill="#C09300"/>',
+ en:'<rect width="30" height="30" fill="#012169"/><path d="M0 0L30 30M30 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L30 30M30 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M15 0V30M0 15H30" stroke="#fff" stroke-width="10"/><path d="M15 0V30M0 15H30" stroke="#C8102E" stroke-width="6"/>',
+ es:'<rect width="30" height="30" fill="#AA151B"/><rect y="7.5" width="30" height="15" fill="#F1BF00"/>',
+ fr:fSt(['#002395','#fff','#ED2939'],1),
+ pt:'<rect width="30" height="30" fill="#009C3B"/><polygon points="15,4 28,15 15,26 2,15" fill="#FFDF00"/><circle cx="15" cy="15" r="6" fill="#002776"/>',
+ de:fSt(['#000','#DD0000','#FFCE00']),it:fSt(['#009246','#fff','#CE2B37'],1),
+ tr:'<rect width="30" height="30" fill="#E30A17"/><circle cx="12" cy="15" r="7" fill="#fff"/><circle cx="13.8" cy="15" r="5.6" fill="#E30A17"/>'+fStar(20.5,15,3.2,'#fff'),
+ ru:fSt(['#fff','#0039A6','#D52B1E']),hi:fSt(['#FF9933','#fff','#138808'])+'<circle cx="15" cy="15" r="3.3" fill="none" stroke="#000080" stroke-width="1.1"/>',
+ id:fSt(['#CE1126','#fff']),'zh-CN':'<rect width="30" height="30" fill="#DE2910"/>'+fStar(9,10,5,'#FFDE00')+fStar(16,5,1.5,'#FFDE00')+fStar(19,9,1.5,'#FFDE00')+fStar(19,14,1.5,'#FFDE00')+fStar(16,18,1.5,'#FFDE00'),
+ ja:'<rect width="30" height="30" fill="#fff"/><circle cx="15" cy="15" r="7.5" fill="#BC002D"/>',
+ ko:'<rect width="30" height="30" fill="#fff"/><path d="M8 15a7 7 0 0 1 14 0z" fill="#CD2E3A"/><path d="M8 15a7 7 0 0 0 14 0z" fill="#0047A0"/>',
+ ur:'<rect width="30" height="30" fill="#01411C"/><rect width="8" height="30" fill="#fff"/><circle cx="19" cy="15" r="7" fill="#fff"/><circle cx="21" cy="13.4" r="6.2" fill="#01411C"/>'+fStar(22.5,12.5,2.4,'#fff'),
+ fa:fSt(['#239F40','#fff','#DA0000'])+'<circle cx="15" cy="15" r="2.2" fill="#DA0000"/>',
+ vi:'<rect width="30" height="30" fill="#DA251D"/>'+fStar(15,15.6,8,'#FFFF00')};
+const flag=c=>`<span class="flag" aria-hidden="true"><svg viewBox="0 0 30 30">${FLAGS[c]||''}</svg></span>`;
+const langName=c=>(LANGS.find(l=>l[0]===c)||LANGS[1])[1];
+const langSel=(cls='')=>`<button type="button" class="lang-btn ${cls}" data-lang-open aria-haspopup="dialog" aria-label="Language: ${langName(S.lang)}">${flag(S.lang)}<span>${langName(S.lang)}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
+function openLangPicker(){if($('langPop'))return;const back=document.activeElement;
+  const p=document.createElement('div');p.id='langPop';p.className='lang-pop';
+  p.innerHTML=`<div class="lp-back" data-lp-close></div><div class="lp-card" role="dialog" aria-modal="true" aria-labelledby="lpT">
+   <div class="lp-head"><h2 id="lpT">${L('اختر لغتك','Choose your language')}</h2><button class="lp-x" data-lp-close aria-label="Close">✕</button></div>
+   <div class="lp-grid">${LANGS.map(([c,n],i)=>`<button class="lp-item${c===S.lang?' on':''}" data-lp="${c}" lang="${c}" style="--i:${i}" ${c===S.lang?'aria-current="true"':''}>${flag(c)}<b>${n}</b></button>`).join('')}</div></div>`;
+  document.body.appendChild(p);requestAnimationFrame(()=>p.classList.add('open'));
+  (p.querySelector('.lp-item.on')||p.querySelector('.lp-item')).focus();
+  const close=()=>{p.classList.remove('open');document.removeEventListener('keydown',esc);setTimeout(()=>{p.remove();back&&back.focus&&back.focus()},220)};
+  const esc=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc);
+  p.addEventListener('click',e=>{const it=e.target.closest('[data-lp]');if(it){if(it.dataset.lp!==S.lang)setLang(it.dataset.lp);close()}else if(e.target.closest('[data-lp-close]'))close()})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-lang-open]'))openLangPicker()});
 const L=(ar,en)=>S.lang==='ar'?ar:I18N.lang===S.lang?trn(en):en;          // inline text: Arabic, English, or the English looked up in i18n/
 const tx=p=>Array.isArray(p)?L(p[0],p[1]):p; // [ar,en] pair
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
