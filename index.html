@@ -996,6 +996,7 @@ body.gated{overflow:hidden}
 .gate-feats2 svg{flex:none;width:40px;height:40px;padding:9px;border-radius:12px;background:var(--accent);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gate-card>p{margin:0;color:var(--muted);font-size:15px;max-width:34ch}
 .gate-card small{color:var(--muted);font-size:12.5px}
+.g-guest{width:100%;max-width:400px;height:48px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px var(--f-display);cursor:pointer;margin-top:4px;transition:background .15s}.g-guest:hover{background:var(--sunk)}
 .gate-card .gate-lang{border-color:var(--line);color:var(--muted)}
 .gate-card.solo{margin:auto;width:min(460px,calc(100% - 28px));border-radius:28px;padding:26px 20px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 30px 80px rgba(0,0,0,.5)}
 #gate:has(.solo){justify-content:center;background:radial-gradient(80% 50% at 50% 0%,#232B7A,#0D1233)}
@@ -2932,6 +2933,9 @@ const FIREBASE_CONFIG={apiKey:'AIzaSyBd_zM8rg6D9x0gtQHk44AQc5uW1kxlBR4',authDoma
 const SYNC_KEYS=['fr-checks','fr-place','fr-srs','fr-day','fr-days','fr-lastTest','fr-lang','fr-accent','fr-lv','fr-map','fr-mapdone','fr-test','fr-read','fr-mywords','fr-lastbook','fr-xp','fr-ielts','fr-fluent'];
 const G_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 let fb=null,fbUser=null,pushTimer=null;
+// guest: uses the site without an account; progress stays on this device (fr-guest is not synced)
+let guest=store.get('fr-guest',false);
+
 const authHTML=()=>fbUser?`<span class="who">${fbUser.photoURL?`<img src="${esc(fbUser.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc((fbUser.displayName||'').split(' ')[0])}</span><button data-auth="out">${L('خروج','Sign out')}</button></span>`
   :`<button class="gbtn" data-auth="in" aria-label="${L('تسجيل الدخول بجوجل','Sign in with Google')}">${G_ICON}<span class="l-long">${L('تسجيل الدخول / حساب جديد','Sign in / Sign up')}</span><span class="l-short">${L('دخول','Sign in')}</span></button>`;
 async function fbInit(){
@@ -3008,7 +3012,7 @@ function pushCloud(){
   pushTimer=setTimeout(()=>{const data={};SYNC_KEYS.forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)data[k]=v});
     fb.F.setDoc(fb.F.doc(fb.db,'users',fbUser.uid),{data:toCloud(data),updatedAt:Date.now(),name:fbUser.displayName||''}).catch(e=>console.warn('cloud save failed',e))},1500);
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-auth]');if(!a)return;if(a.dataset.auth==='in')signIn();else{fb&&fb.A.signOut(fb.auth);window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.FirebaseAuthentication&&Capacitor.Plugins.FirebaseAuthentication.signOut().catch(()=>{})}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-auth]');if(!a)return;if(a.dataset.auth==='in')signIn();else{guest=false;store.set('fr-guest',false);fb&&fb.A.signOut(fb.auth);window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.FirebaseAuthentication&&Capacitor.Plugins.FirebaseAuthentication.signOut().catch(()=>{})}});
 // every saved change marks the time and is pushed to the cloud when signed in
 const _set=store.set;store.set=(k,v)=>{_set(k,v);if(SYNC_KEYS.includes(k)){_set('fr-updated',Date.now());pushCloud()}};
 if(FIREBASE_CONFIG.apiKey)fbInit().catch(()=>{});
@@ -3509,9 +3513,9 @@ function boboAct(){
 }
 const firstRun=()=>!place&&!store.get('fr-lastTest',null);
 function gate(){
-  const g=$('gate'),signIn=authReady&&!!fb&&!fbUser;
+  const g=$('gate'),signIn=authReady&&!!fb&&!fbUser&&!guest;
   // signed in but no level yet: they choose before anything else (the test page itself stays open)
-  const choose=!signIn&&authReady&&(!fb||!!fbUser)&&firstRun()&&curView()!=='test';
+  const choose=!signIn&&authReady&&(!fb||!!fbUser||guest)&&firstRun()&&curView()!=='test';
   if(signIn)g.innerHTML=`<div class="gate-stage" aria-hidden="true"><i class="gs-blob a"></i><i class="gs-blob b"></i>
      <svg class="gs-route" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${GATE_ROUTE}"/><path class="glow" d="${GATE_ROUTE}"/></svg>
      <div class="gs-stops">${LV.slice(0,6).map((l,i)=>`<span class="gs-stop" style="--i:${i}">${l}</span>`).join('')}</div>
@@ -3523,6 +3527,7 @@ function gate(){
      <ul class="gate-feats2">${[[L('اختبار يحدد مستواك','A test finds your level'),L('أو اختار مستواك بنفسك','or pick your level yourself')],[L('خطة يومية على قدك','A daily plan that fits you'),L('اللي يفوتك بيستناك لحد ما تخلصه','What you miss waits until you finish it')],[L('اتكلم بالمايك كل يوم','Speak with the mic every day'),L('وبوبو بيصححلك','and Bobo corrects you')]].map(([b,s],i)=>`<li><svg viewBox="0 0 24 24">${GATE_ICONS[i]}</svg><div><b>${b}</b><span>${s}</span></div></li>`).join('')}</ul>
      <button class="g-google" data-auth="in"><span class="g-ic">${G_ICON}</span><span>${L('كمّل بحساب Google','Continue with Google')}</span></button>
      <small>${L('بنستخدم حسابك بس عشان نحفظ تقدمك على كل أجهزتك.','We only use your account to save your progress on all your devices.')}</small>
+     <button class="g-guest" data-guest>${L('ادخل كزائر','Continue as guest')}</button><small>${L('تقدمك هيتحفظ على الجهاز ده بس.','Your progress stays on this device only.')}</small>
      ${langSel('gate-lang')}</div>`;
   else if(choose)g.innerHTML=gatePick===null?`<div class="gate-card solo">${mascot('wave',96)}
      <h1>${L('نبدأ منين؟','Where do we start?')}</h1><p>${L('عشان نعملك خطة يومية على قد مستواك بالظبط.','So your daily plan fits your level exactly.')}</p>
@@ -3544,6 +3549,7 @@ document.addEventListener('click',e=>{
   else if(e.target.closest('[data-pick-back]')){gatePick=null;gate()}
   else if(e.target.closest('[data-pick]')){gatePick=+e.target.closest('[data-pick]').dataset.pick;gate()}
   else if(e.target.closest('[data-pick-go]')&&gatePick>=0)setLevel(gatePick);
+  else if(e.target.closest('[data-guest]')){guest=true;store.set('fr-guest',true);gate();renderShell()}
 });
 // choosing a level yourself: the same map and plan a test would give, with every skill at that level
 function setLevel(lv){
