@@ -1213,6 +1213,26 @@ a.item:hover,a.stat:hover,a.read-card:hover,.task:not(.done):hover{transform:tra
 }
 @keyframes v7in{from{opacity:0;transform:translateY(14px) scale(.97)}}
 @keyframes tickhop{0%,60%,100%{transform:none}70%{transform:translateY(-5px)}80%{transform:translateY(0)}88%{transform:translateY(-2px)}}
+/* wide screens (1400px+): use the whole width. Wider content, tasks in two columns, hero in one row, side column stays in view */
+@media (min-width:1400px){
+  main .wrap{max-width:1560px}
+  .today-grid{grid-template-columns:minmax(0,2fr) minmax(340px,1fr);gap:28px}
+  .today-grid>.stack:last-child{position:sticky;top:24px;align-self:start}
+  .hero-day{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:24px;padding:24px 28px}
+  .hero-day .hd-t strong{font-size:28px}
+  .plan-card{padding:24px}
+  .plan-card .tasks{grid-template-columns:1fr 1fr;gap:12px}
+  .plan-card .task{align-content:start}
+  /* Path: stage info and checklists on the left, the map on the right */
+  #v-path:has(>.map){display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);column-gap:40px;align-items:start}
+  #v-path:has(>.map)>*{grid-column:1}
+  #v-path>.map{grid-column:2;grid-row:1/span 99}
+  #v-path:has(>.map)>.sec-head:not(:first-child){margin-top:24px}
+  /* Settings: groups in two columns */
+  #v-settings>.stack{display:block;columns:2;column-gap:24px}
+  #v-settings>.stack>*{break-inside:avoid;margin-bottom:16px}
+  #v-settings>.stack>h1{column-span:all}
+}
 </style>
 
 <!-- opening animation: Bobo pops in, says hello, the name rises letter by letter; tap to skip -->
