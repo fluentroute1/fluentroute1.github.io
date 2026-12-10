@@ -1242,6 +1242,23 @@ a.item:hover,a.stat:hover,a.read-card:hover,.task:not(.done):hover{transform:tra
 }
 /* task circle shows only after the task is done */
 .task:not(.done){grid-template-columns:1fr auto}.task:not(.done) .tick{display:none}
+/* Bobo alive: pops in when a screen opens, blinks at random, looks around, small idle moves, jumps when tapped (driven by boboLife) */
+.mascot .eo{animation:none;transition:transform .07s}
+.mascot.bl .eo{transform:scaleY(.08)}
+.mascot .pu{translate:var(--lx,0) var(--ly,0);transition:transform .3s,translate .35s var(--ease,ease)}
+.mascot svg{transform-origin:50% 95%}
+.motion.enter .mascot svg{animation:mintro .9s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes mintro{0%{transform:translateY(40%) scale(.3,.2);opacity:0}35%{transform:translateY(-12%) scale(.9,1.15);opacity:1}55%{transform:translateY(0) scale(1.12,.86)}72%{transform:translateY(-4%) scale(.96,1.05)}86%{transform:rotate(-6deg)}100%{transform:none}}
+.mascot.i-hop svg{animation:mhop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes mhop{0%,100%{transform:none}20%{transform:scale(1.1,.88)}50%{transform:translateY(-14%) scale(.94,1.08)}75%{transform:scale(1.05,.95)}}
+.mascot.i-tilt svg{animation:mtilt 1.2s ease-in-out}
+@keyframes mtilt{0%,100%{transform:none}30%,70%{transform:rotate(-9deg)}}
+.mascot.i-wig svg{animation:mwig .8s ease-in-out}
+@keyframes mwig{0%,100%{transform:none}20%{transform:rotate(7deg)}40%{transform:rotate(-7deg)}60%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+.mascot.i-tap svg{animation:mtap .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes mtap{0%{transform:none}15%{transform:scale(1.15,.8)}45%{transform:translateY(-22%) rotate(-12deg) scale(.95,1.1)}70%{transform:scale(1.08,.92)}100%{transform:none}}
+.mascot.i-tap .ar{transform:rotate(-130deg)}.mascot.i-tap .al{transform:rotate(130deg)}
+.motion .mascot{cursor:pointer;pointer-events:auto}
 </style>
 
 <!-- opening animation: Bobo pops in, says hello, the name rises letter by letter; tap to skip -->
@@ -3366,6 +3383,17 @@ let navCount=0;
 window.addEventListener('hashchange',()=>navCount++);
 // cards pop in only when a screen opens, not on every re-render
 const popIn=()=>{const c=document.documentElement.classList;c.add('enter');clearTimeout(popIn.t);popIn.t=setTimeout(()=>c.remove('enter'),900)};popIn();window.addEventListener('hashchange',popIn);
+
+// Bobo alive: every visible Bobo blinks on his own clock (sometimes twice), glances around and now and then hops, tilts or wiggles; a tap makes him jump
+const boboLife=()=>{const now=Date.now(),on=document.documentElement.classList.contains('motion'),R=(a,b)=>a+Math.random()*(b-a);
+  for(const m of document.querySelectorAll('.mascot')){if(!m.offsetParent)continue;
+    m._b??=now+R(800,3000);m._l??=now+R(1500,4000);m._i??=now+R(5000,10000);
+    if(now>m._b){m.classList.add('bl');setTimeout(()=>m.classList.remove('bl'),140);if(Math.random()<.25)setTimeout(()=>{m.classList.add('bl');setTimeout(()=>m.classList.remove('bl'),120)},260);m._b=now+R(2200,5500)}
+    if(!on)continue;
+    if(now>m._l){const c=Math.random()<.35;m.style.setProperty('--lx',c?'0px':R(-3,3).toFixed(1)+'px');m.style.setProperty('--ly',c?'0px':R(-2.5,1.5).toFixed(1)+'px');m._l=now+R(1500,4500)}
+    if(now>m._i){const k=['i-hop','i-tilt','i-wig'][Math.floor(Math.random()*3)];m.classList.add(k);setTimeout(()=>m.classList.remove(k),1300);m._i=now+R(7000,14000)}}};
+setInterval(boboLife,200);
+document.addEventListener('click',e=>{const m=e.target.closest('.mascot');if(!m||!document.documentElement.classList.contains('motion'))return;m.classList.remove('i-tap');void m.offsetWidth;m.classList.add('i-tap');clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('i-tap'),950)});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-again]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();renderWatch()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='myLinkForm')return;e.preventDefault();myLink=$('myLinkIn').value.trim();store.set('fr-mylink',myLink);if(location.hash==='#watch/link')renderWatch();else location.hash='#watch/link'});
 const PARENT={read:h=>h.includes('/')?'#read':'#more',watch:()=>'#more',test:()=>'#today',settings:()=>'#today',ielts:h=>h.includes('/')?'#ielts':'#today',fluent:h=>h.includes('/')?'#fluent':'#today'};
