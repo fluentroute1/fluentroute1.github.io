@@ -3527,7 +3527,7 @@ function gate(){
      <ul class="gate-feats2">${[[L('اختبار يحدد مستواك','A test finds your level'),L('أو اختار مستواك بنفسك','or pick your level yourself')],[L('خطة يومية على قدك','A daily plan that fits you'),L('اللي يفوتك بيستناك لحد ما تخلصه','What you miss waits until you finish it')],[L('اتكلم بالمايك كل يوم','Speak with the mic every day'),L('وبوبو بيصححلك','and Bobo corrects you')]].map(([b,s],i)=>`<li><svg viewBox="0 0 24 24">${GATE_ICONS[i]}</svg><div><b>${b}</b><span>${s}</span></div></li>`).join('')}</ul>
      <button class="g-google" data-auth="in"><span class="g-ic">${G_ICON}</span><span>${L('كمّل بحساب Google','Continue with Google')}</span></button>
      <small>${L('بنستخدم حسابك بس عشان نحفظ تقدمك على كل أجهزتك.','We only use your account to save your progress on all your devices.')}</small>
-     <button class="g-guest" data-guest>${L('ادخل كزائر','Continue as guest')}</button><small>${L('تقدمك هيتحفظ على الجهاز ده بس.','Your progress stays on this device only.')}</small>
+     <button class="g-guest" data-guest>${L('ادخل كزائر','Continue as guest')}</button>
      ${langSel('gate-lang')}</div>`;
   else if(choose)g.innerHTML=gatePick===null?`<div class="gate-card solo">${mascot('wave',96)}
      <h1>${L('نبدأ منين؟','Where do we start?')}</h1><p>${L('عشان نعملك خطة يومية على قد مستواك بالظبط.','So your daily plan fits your level exactly.')}</p>
