@@ -1276,7 +1276,9 @@ a.item:hover,a.stat:hover,a.read-card:hover,.task:not(.done):hover{transform:tra
    ========================================================= */
 const $=id=>document.getElementById(id);
 document.documentElement.classList.add('js');
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// guest mode keeps everything in sessionStorage: starts empty, nothing from an account shows, all of it is gone when the tab closes
+const GUEST=(()=>{try{return sessionStorage.getItem('fr-guest')==='1'}catch(e){return false}})(),PREFS=['fr-lang','fr-theme','fr-motion','fr-ui'];
+const store={get(k,d){try{const v=(GUEST?sessionStorage:localStorage).getItem(k)??(GUEST&&PREFS.includes(k)?localStorage.getItem(k):null);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{(GUEST?sessionStorage:localStorage).setItem(k,JSON.stringify(v))}catch(e){}}};
 const motionPref=()=>{const m=store.get('fr-motion',null);return m===null?!matchMedia('(prefers-reduced-motion: reduce)').matches:m};
 document.documentElement.classList.toggle('motion',motionPref());
 // languages: Arabic and English are written in the code; the rest are machine-translated files in i18n/ (keyed by the English text)
@@ -2933,8 +2935,7 @@ const FIREBASE_CONFIG={apiKey:'AIzaSyBd_zM8rg6D9x0gtQHk44AQc5uW1kxlBR4',authDoma
 const SYNC_KEYS=['fr-checks','fr-place','fr-srs','fr-day','fr-days','fr-lastTest','fr-lang','fr-accent','fr-lv','fr-map','fr-mapdone','fr-test','fr-read','fr-mywords','fr-lastbook','fr-xp','fr-ielts','fr-fluent'];
 const G_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 let fb=null,fbUser=null,pushTimer=null;
-// guest: uses the site without an account; progress stays on this device (fr-guest is not synced)
-let guest=store.get('fr-guest',false);
+const guest=GUEST;
 
 const authHTML=()=>fbUser?`<span class="who">${fbUser.photoURL?`<img src="${esc(fbUser.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc((fbUser.displayName||'').split(' ')[0])}</span><button data-auth="out">${L('خروج','Sign out')}</button></span>`
   :`<button class="gbtn" data-auth="in" aria-label="${L('تسجيل الدخول بجوجل','Sign in with Google')}">${G_ICON}<span class="l-long">${L('تسجيل الدخول / حساب جديد','Sign in / Sign up')}</span><span class="l-short">${L('دخول','Sign in')}</span></button>`;
@@ -2944,7 +2945,8 @@ async function fbInit(){
   const [app,auth,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
   const a=app.initializeApp(FIREBASE_CONFIG);fb={auth:auth.getAuth(a),A:auth,db:fs.getFirestore(a),F:fs};
   auth.getRedirectResult(fb.auth).catch(e=>toast(L('مقدرتش أسجّل الدخول: ','Could not sign in: ')+(e.code||e.message),6000));
-  auth.onAuthStateChanged(fb.auth,async u=>{fbUser=u;authReady=true;gate();if(u)await pullCloud();const sl=store.get('fr-lang',null);if(u&&sl&&sl!==S.lang&&!location.search.includes('lang=')&&LANGS.some(l=>l[0]===sl))return setLang(sl);renderShell();DRAW[curView()]()});
+  auth.onAuthStateChanged(fb.auth,async u=>{if(u&&guest){sessionStorage.clear();location.reload();return} // guest signed in: drop the guest data, load the account
+    fbUser=u;authReady=true;gate();if(u)await pullCloud();const sl=store.get('fr-lang',null);if(u&&sl&&sl!==S.lang&&!location.search.includes('lang=')&&LANGS.some(l=>l[0]===sl))return setLang(sl);renderShell();DRAW[curView()]()});
   return fb;
 }
 async function signIn(){
@@ -3012,7 +3014,7 @@ function pushCloud(){
   pushTimer=setTimeout(()=>{const data={};SYNC_KEYS.forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)data[k]=v});
     fb.F.setDoc(fb.F.doc(fb.db,'users',fbUser.uid),{data:toCloud(data),updatedAt:Date.now(),name:fbUser.displayName||''}).catch(e=>console.warn('cloud save failed',e))},1500);
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-auth]');if(!a)return;if(a.dataset.auth==='in')signIn();else{guest=false;store.set('fr-guest',false);fb&&fb.A.signOut(fb.auth);window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.FirebaseAuthentication&&Capacitor.Plugins.FirebaseAuthentication.signOut().catch(()=>{})}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-auth]');if(!a)return;if(a.dataset.auth==='in')signIn();else{fb&&fb.A.signOut(fb.auth);window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.FirebaseAuthentication&&Capacitor.Plugins.FirebaseAuthentication.signOut().catch(()=>{})}});
 // every saved change marks the time and is pushed to the cloud when signed in
 const _set=store.set;store.set=(k,v)=>{_set(k,v);if(SYNC_KEYS.includes(k)){_set('fr-updated',Date.now());pushCloud()}};
 if(FIREBASE_CONFIG.apiKey)fbInit().catch(()=>{});
@@ -3549,7 +3551,7 @@ document.addEventListener('click',e=>{
   else if(e.target.closest('[data-pick-back]')){gatePick=null;gate()}
   else if(e.target.closest('[data-pick]')){gatePick=+e.target.closest('[data-pick]').dataset.pick;gate()}
   else if(e.target.closest('[data-pick-go]')&&gatePick>=0)setLevel(gatePick);
-  else if(e.target.closest('[data-guest]')){guest=true;store.set('fr-guest',true);gate();renderShell()}
+  else if(e.target.closest('[data-guest]')){sessionStorage.setItem('fr-guest','1');location.reload()}
 });
 // choosing a level yourself: the same map and plan a test would give, with every skill at that level
 function setLevel(lv){
