@@ -305,7 +305,7 @@ td button{border:0;background:transparent;padding:0;color:var(--accent);font-fam
 .t-bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}
 .t-bar i{display:block;height:100%;background:var(--accent);transition:width .4s var(--ease)}
 .q{font:600 clamp(19px,4.6vw,23px)/1.5 var(--f-display);margin-bottom:18px}
-.q .gap{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--accent);height:1em;vertical-align:baseline}
+.q .gap,.mq .gap{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--accent);height:1em;vertical-align:baseline}
 .passage{background:var(--sunk);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-family:var(--f-display);line-height:1.6}
 .opts{display:grid;gap:8px}
 .opt{text-align:start;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:13px 16px;font:500 17px var(--f-display);transition:border-color .15s,background .15s,transform .15s}
@@ -476,6 +476,15 @@ html:not(.motion) .mpath path{stroke-dashoffset:0}
 .mnode .ml{font-size:13px;font-weight:600;max-width:150px;text-align:center;line-height:1.3;background:var(--bg);border-radius:8px;padding:0 4px}
 .mnode .ml i{font-style:normal;color:var(--bad);font-size:11px}
 .mnode.next .dot{animation:pulseN 1.6s infinite}
+.mnode.next{background:none}
+.mnode.exam .dot{width:84px;height:84px;border-radius:26px;transform:rotate(45deg)}.mnode.exam .dot svg{transform:rotate(-45deg);width:36px;height:36px}
+.mnode.exam:hover .dot{transform:rotate(45deg) translateY(-3px)}.mnode.exam .ml{font-weight:800}
+.mnode.exam:active .dot{transform:rotate(45deg) translateY(4px)}
+.mnode.lock .dot{filter:grayscale(1);opacity:.55}.mnode.lock{cursor:not-allowed}
+.exam-res{display:grid;justify-items:center;text-align:center;gap:10px;padding:8px 0 4px}
+.exam-score{font-family:var(--f-display);display:flex;align-items:baseline;gap:6px}.exam-score b{font-size:56px;line-height:1}.exam-score span{font-size:22px;color:var(--muted)}
+.exam-res.pass .exam-score b{color:var(--c-mint,#17C08A)}.exam-res.fail .exam-score b{color:var(--c-coral,#FF5C6C)}
+.sheet.exam .mq{border-top:2px dashed var(--line);padding-top:12px}.sheet.exam .mq:first-child{border-top:0}
 @keyframes pulseN{0%{box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000),0 0 0 0 color-mix(in srgb,var(--c) 55%,transparent)}100%{box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000),0 0 0 20px transparent}}
 .guide{position:absolute;inset-inline-start:calc(100% + 4px);top:-14px;display:grid;justify-items:center;width:86px;pointer-events:none}
 .guide svg{width:72px;height:auto}
@@ -2698,14 +2707,53 @@ const BOBO_TIPS={gram:['جاوب الأسئلة الأول، وبعدين اقر
  read:['دوس على الكلمات الجديدة واحفظ المهم منها.','Tap new words and save the useful ones.'],
  write:['اكتب، وبعدين دوس صحّح وشوف أخطاءك.','Write, then press Check to see your mistakes.']};
 const unitTitle=u=>u.type==='gram'?tx(GRAMMAR[u.lvl][u.i].t):u.type==='vocab'?tx(VOCAB_SETS[u.lvl].t):tx(SKILLS[u.type].n)+' '+LV[u.lvl];
-const nextUnit=()=>pmap?.units.find(u=>u.id&&!mapDone[u.id]);
+// Level exams: after each level's lessons on the map comes an exam; it opens once those lessons are done, 80% passes
+SKILLS.exam={c:'#FFBE1A',n:['امتحان المستوى','Level exam'],i:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>'};
+const EXAM_PASS=.8;
+// exam units are added here, not saved in fr-map, so maps people already have get them too
+const mapUnits=()=>{if(!pmap)return [];const out=[];pmap.units.forEach((u,i)=>{out.push(u);const nx=pmap.units[i+1];if(u.id&&!u.boost&&(!nx||nx.chapter!==undefined))out.push({id:'exam-'+u.lvl,type:'exam',lvl:u.lvl})});return out};
+const examOpen=L_=>pmap.units.filter(u=>u.id&&!u.boost&&u.lvl===L_).every(u=>mapDone[u.id]);
+function examQs(L_){
+  const g=shuffle(GRAMMAR[L_].flatMap(x=>x.q)).slice(0,8).map(q=>({s:q[0],o:q[1]}));
+  const r=shuffle(UOE.filter(x=>x[0]===L_)).slice(0,4).map(x=>({p:x[2],s:x[1],o:x[3]}));
+  const li=LISTEN.filter(x=>x[0]===L_).map(x=>({say:x[1],s:x[2],o:x[3]}));
+  return [...g,...r,...li]}
+console.assert([0,1,2,3,4,5].every(l=>examQs(l).length>=12&&examQs(l).every(q=>q.o.length>1)),'exam: 12+ questions per level');
+function openExam(u){const L_=u.lvl;
+  if(!examOpen(L_)){toast(L(`خلّص دروس ${LV[L_]} الأول، وبعدين الامتحان هيفتح.`,`Finish the ${LV[L_]} lessons first, then the exam opens.`));return}
+  const qs=examQs(L_),need=Math.ceil(qs.length*EXAM_PASS);
+  let el=$('sheet');if(!el){el=document.createElement('div');el.id='sheet';el.className='sheet-wrap';document.body.appendChild(el)}
+  el.innerHTML=`<div class="sheet exam" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <div class="sh-top"><span class="skchip" style="--c:${SKILLS.exam.c}">${tx(SKILLS.exam.n)} · <span class="en">${LV[L_]}</span></span><button class="sh-x" data-close aria-label="${L('اقفل','Close')}">✕</button></div>
+    <div class="sh-hero">${mascot('think',88)}<h2 id="shT">${L(`امتحان ${LV[L_]}`,`${LV[L_]} exam`)}</h2><p class="bobo-tip">${L(`${qs.length} سؤال. محتاج ${need} صح عشان تعدّي المستوى.`,`${qs.length} questions. Get ${need} right to pass this level.`)}</p></div>
+    <div class="sh-body stack">${qs.map((q,qi)=>`<div class="mq" data-q="${qi}"><p class="label">${L('سؤال','Question')} <span class="en">${qi+1}</span></p>
+      ${q.p?`<p class="passage en" dir="ltr">${esc(q.p)}</p>`:''}${q.say?`<button class="btn ghost" data-say="${esc(q.say)}">▶ ${L('اسمع','Listen')}</button>`:''}
+      <p class="en" dir="ltr">${esc(q.s).replace('___','<span class="gap"></span>')}</p>
+      <div class="row" style="justify-content:flex-start">${shuffle(q.o.map((o,oi)=>[o,oi])).map(([o,oi])=>`<button class="chip en" data-ans="${oi}">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>
+    <button class="btn big wide" data-exam="${L_}">${L('سلّم الامتحان','Finish the exam')}</button></div>`;
+  el.hidden=false;document.body.style.overflow='hidden';el.querySelector('.sh-x').focus();
+}
+function examResult(w,L_){
+  const bx=[...w.querySelectorAll('.mq')],left=bx.filter(b=>!b.dataset.done);
+  if(left.length){toast(L(`فاضل ${left.length} سؤال من غير إجابة.`,`${left.length} questions still have no answer.`));left[0].scrollIntoView({behavior:'smooth',block:'center'});return}
+  const ok=bx.filter(b=>b.dataset.ok==='1').length,need=Math.ceil(bx.length*EXAM_PASS),pass=ok>=need,id='exam-'+L_,was=mapDone[id];
+  if(pass){mapDone[id]=true;store.set('fr-mapdone',mapDone);confetti();if(!was){progress('unit');addXP(50,{silent:true})}}else oops();
+  w.querySelector('.sheet').innerHTML=`<div class="sh-top"><span></span><button class="sh-x" data-close aria-label="${L('اقفل','Close')}">✕</button></div>
+    <div class="exam-res ${pass?'pass':'fail'}">${mascot(pass?'cheer':'oops',120)}
+      <div class="exam-score"><b class="en">${ok}</b><span class="en">/ ${bx.length}</span></div>
+      <h2>${pass?L(`مبروك! عدّيت ${LV[L_]}`,`You passed ${LV[L_]}!`):L('قربت! جرّب تاني','Almost! Try again')}</h2>
+      <p class="muted">${pass?(L_<5?L(`كده تقدر تكمّل على ${LV[L_+1]}.`,`You can go on to ${LV[L_+1]} now.`):L('خلّصت الخريطة كلها.','You finished the whole map.')):L(`كنت محتاج ${need} صح. راجع دروس ${LV[L_]} اللي غلطت فيها وجرّب تاني.`,`You needed ${need} right. Review the ${LV[L_]} lessons you missed and try again.`)}</p>
+      ${pass?`<button class="btn big wide" data-close>${L('كمّل','Continue')}</button>`:`<button class="btn big wide" data-exam-retry="${L_}">${L('جرّب تاني','Try again')}</button><button class="btn ghost wide" data-close>${L('بعدين','Later')}</button>`}</div>`;
+  renderPath();
+}
+const nextUnit=()=>mapUnits().find(u=>u.id&&!mapDone[u.id]);
 function mapHTML(){
-  const units=pmap.units.filter(u=>u.id),done=units.filter(u=>mapDone[u.id]).length,nx=nextUnit();
+  const all=mapUnits(),units=all.filter(u=>u.id),done=units.filter(u=>mapDone[u.id]).length,nx=nextUnit();
   const xs=[0,70,105,70,0,-70,-105,-70];let k=0;
-  const rows=pmap.units.map(u=>{
+  const rows=all.map(u=>{
     if(u.chapter!==undefined)return `<div class="mchap">${u.chapter==='boost'?L('تقوية نقاط ضعفك','Boost your weak spots'):`<b class="en">${LV[u.chapter]}</b> ${tx(STAGES[u.chapter].n)}`}</div>`;
     const s=SKILLS[u.type],isDone=!!mapDone[u.id],isNext=nx&&nx.id===u.id,x=xs[k++%xs.length];
-    return `<div class="mrow"><button class="mnode${isDone?' done':''}${isNext?' next':''}" data-unit="${u.id}" style="--x:${x}px;--c:${s.c}" aria-label="${esc(unitTitle(u))}">
+    return `<div class="mrow"><button class="mnode${isDone?' done':''}${isNext?' next':''}${u.type==='exam'?' exam'+(examOpen(u.lvl)?'':' lock'):''}" data-unit="${u.id}" style="--x:${x}px;--c:${s.c}" aria-label="${esc(unitTitle(u))}">
       <span class="dot"><svg viewBox="0 0 24 24">${isDone?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':s.i}</svg></span>
       <span class="ml">${esc(unitTitle(u))}${u.boost?` <i>${L('تقوية','boost')}</i>`:''}</span>
       ${isNext?`<span class="guide">${charSVG('Emma')}<em>${L('ابدأ من هنا','Start here')}</em></span>`:''}</button></div>`;
@@ -2758,7 +2806,7 @@ function sheetBody(u){
   return '';
 }
 function openSheet(id){
-  const u=pmap.units.find(x=>x.id===id);if(!u)return;const s=SKILLS[u.type];
+  const u=mapUnits().find(x=>x.id===id);if(!u)return;if(u.type==='exam')return openExam(u);const s=SKILLS[u.type];
   let el=$('sheet');if(!el){el=document.createElement('div');el.id='sheet';el.className='sheet-wrap';document.body.appendChild(el)}
   el.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
     <div class="sh-top"><span class="skchip" style="--c:${s.c}">${tx(s.n)} · <span class="en">${LV[u.lvl]}</span></span><button class="sh-x" data-close aria-label="${L('اقفل','Close')}">✕</button></div>
@@ -2774,8 +2822,10 @@ document.addEventListener('click',e=>{
   const w=e.target.closest('.sheet-wrap');if(!w)return;
   if(e.target===w||e.target.closest('[data-close]')){closeSheet();return}
   const a=e.target.closest('[data-ans]');
-  if(a){const box=a.closest('.mq');if(box.dataset.done)return;box.dataset.done=1;const ok=a.dataset.ans==='0';a.classList.add(ok?'right':'wrong');
+  if(a){const box=a.closest('.mq');if(box.dataset.done)return;box.dataset.done=1;const ok=a.dataset.ans==='0';box.dataset.ok=ok?1:0;a.classList.add(ok?'right':'wrong');
     if(!ok){box.querySelector('[data-ans="0"]').classList.add('right');oops()}else addXP(3);return}
+  const ex=e.target.closest('[data-exam]');if(ex){examResult(w,+ex.dataset.exam);return}
+  const rt=e.target.closest('[data-exam-retry]');if(rt){openExam({lvl:+rt.dataset.examRetry});return}
   const gp=e.target.closest('[data-go-practice]');if(gp){goPractice(gp.dataset.goPractice,+gp.dataset.lv);return}
   const f=e.target.closest('[data-finish]');
   if(f){const was=mapDone[f.dataset.finish];mapDone[f.dataset.finish]=true;store.set('fr-mapdone',mapDone);if(!was)progress('unit');closeSheet();confetti();renderPath();if(!was)addXP(20,{msg:L('درس خلص! الخريطة اتقدمت.','Lesson done! Your map moved on.')})}
