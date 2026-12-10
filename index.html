@@ -1240,6 +1240,8 @@ a.item:hover,a.stat:hover,a.read-card:hover,.task:not(.done):hover{transform:tra
   [dir=rtl] .today-grid,[dir=rtl] #v-path:has(>.map){direction:ltr}
   [dir=rtl] .today-grid>*,[dir=rtl] #v-path:has(>.map)>*{direction:rtl}
 }
+/* task circle shows only after the task is done */
+.task:not(.done){grid-template-columns:1fr auto}.task:not(.done) .tick{display:none}
 </style>
 
 <!-- opening animation: Bobo pops in, says hello, the name rises letter by letter; tap to skip -->
