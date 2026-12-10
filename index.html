@@ -1233,6 +1233,13 @@ a.item:hover,a.stat:hover,a.read-card:hover,.task:not(.done):hover{transform:tra
   #v-settings>.stack>*{break-inside:avoid;margin-bottom:16px}
   #v-settings>.stack>h1{column-span:all}
 }
+/* Arabic/Urdu/Persian on desktop: text reads right to left, but the page layout stays like English (sidebar on the left, same columns) */
+@media (min-width:1000px){
+  [dir=rtl] .side{left:0;right:auto;border-inline-end:0;border-right:1px solid var(--band-line)}
+  [dir=rtl] main{margin-right:0;margin-left:272px}
+  [dir=rtl] .today-grid,[dir=rtl] #v-path:has(>.map){direction:ltr}
+  [dir=rtl] .today-grid>*,[dir=rtl] #v-path:has(>.map)>*{direction:rtl}
+}
 </style>
 
 <!-- opening animation: Bobo pops in, says hello, the name rises letter by letter; tap to skip -->
