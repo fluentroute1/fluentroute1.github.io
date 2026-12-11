@@ -2960,7 +2960,7 @@ function renderHome(){
       <div><h2 id="lpC">${L('ابدأ من مستواك الحقيقي','Start at your real level')}</h2><p>${L('سجّل بجوجل عشان تقدمك يتحفظ على الموبايل واللابتوب.','Sign in with Google to keep your progress on phone and laptop.')}</p></div>
       <a class="btn big" href="#test">${L('ابدأ الاختبار','Take the test')}</a></div></section>
 
-    <footer class="lp-foot"><span>© 2026 Fluent Route</span><span><a href="#today">${L('ادخل على التطبيق','Open the app')}</a> · <a href="#more">${L('المكتبة','Library')}</a></span></footer>
+    <footer class="lp-foot"><span>© 2026 Fluent Route</span><span><a href="#today">${L('ادخل على التطبيق','Open the app')}</a> · <a href="#more">${L('المكتبة','Library')}</a> · <a href="/privacy/">${L('سياسة الخصوصية','Privacy')}</a> · <a href="/contact/">${L('تواصل معانا','Contact')}</a></span></footer>
   </div>`;
   const els=h.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
@@ -3580,8 +3580,9 @@ function boboAct(){
   b.classList.remove('in');void b.offsetWidth;b.textContent=line;b.classList.add('in');
 }
 const firstRun=()=>!place&&!store.get('fr-lastTest',null);
+const OPEN_VIEWS=['home'];
 function gate(){
-  const g=$('gate'),signIn=authReady&&!!fb&&!fbUser&&!guest;
+  const g=$('gate'),signIn=authReady&&!!fb&&!fbUser&&!guest&&!OPEN_VIEWS.includes(curView()); // home page stays open so visitors (and Google) see the site first
   // signed in but no level yet: they choose before anything else (the test page itself stays open)
   const choose=!signIn&&authReady&&(!fb||!!fbUser||guest)&&firstRun()&&curView()!=='test';
   if(signIn)g.innerHTML=`<div class="gate-stage" aria-hidden="true"><i class="gs-blob a"></i><i class="gs-blob b"></i>
