@@ -1336,6 +1336,8 @@ document.documentElement.classList.toggle('motion',motionPref());
 const LANGS=[['ar','العربية'],['en','English'],['es','Español'],['fr','Français'],['pt','Português'],['de','Deutsch'],['it','Italiano'],['tr','Türkçe'],['ru','Русский'],['hi','हिन्दी'],['id','Indonesia'],['zh-CN','中文'],['ja','日本語'],['ko','한국어'],['ur','اردو'],['fa','فارسی'],['vi','Tiếng Việt']];
 const RTL=new Set(['ar','ur','fa']);
 const pickLang=()=>{const q=new URLSearchParams(location.search).get('lang'),ok=c=>LANGS.some(l=>l[0]===c);if(ok(q))return q;
+// each ?lang= page is its own canonical, or Google folds every language into "/"
+{const q=new URLSearchParams(location.search).get('lang');if(LANGS.some(l=>l[0]===q))document.querySelector('link[rel=canonical]').href=location.origin+'/?lang='+q}
   const st=store.get('fr-lang',null);if(ok(st))return st;
   return 'en'}; // everyone starts in English; a language they pick is saved and synced (fr-lang)
 const S={lang:pickLang(),accent:store.get('fr-accent','us')};
