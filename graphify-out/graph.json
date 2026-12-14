@@ -1624,7 +1624,7 @@
   },
   {
    "id": "index_google_ads",
-   "label": "Google + ads (Dec 2026): explicit <head>/<body> so Search Console finds the google-site-verification meta (verified, sitemap.xml submitted); AdSense script ca-pub-5864830488091070 in head + ads.txt at root, site under AdSense review; no ad slots placed yet (Cloudflare redirects .html, so file verification fails); languages for Google: hreflang links for 17 langs + x-default in head and sitemap.xml, each ?lang= page sets its own canonical (script after LANGS); urlLang() reads ?lang= or the /xx/ path (Cloudflare serves index.html for /ar/), so asset paths are root-absolute (/logo.svg, /i18n/, /audio/, /books/); setLang clears the language from the URL",
+   "label": "Google + ads (Dec 2026): explicit <head>/<body> so Search Console finds the google-site-verification meta (verified, sitemap.xml submitted); AdSense script ca-pub-5864830488091070 in head + ads.txt at root, site under AdSense review; no ad slots placed yet (Cloudflare redirects .html, so file verification fails); languages for Google: hreflang links for 17 langs + x-default in head and sitemap.xml, each ?lang= page sets its own canonical (script after LANGS); urlLang() reads ?lang= or the /xx/ path (Cloudflare serves index.html for /ar/), so asset paths are root-absolute (/logo.svg, /i18n/, /audio/, /books/); setLang clears the language from the URL; WebSite JSON-LD (name Fluent Route) + application-name meta so Google shows the site name instead of Cloudflare",
    "source_file": "index.html"
   },
   {
