@@ -1631,6 +1631,12 @@
    "id": "legal_pages",
    "label": "Privacy + contact pages (Dec 2026): /privacy/ and /contact/ static, Arabic + English in one page (pages.js picks by ?lang or saved fr-lang), shared pages.css; contact form POSTs to Firestore REST collection messages, rule allows create only (name,email,msg,lang with size limits), no reads; AdSense script on both; home view stays open without the sign-in gate (OPEN_VIEWS in gate()) + 404.html (real 404 status, noindex, AR/EN via pages.js) and _redirects rewriting /ar/, /fr/ ... language paths to / (200) so only unknown links 404",
    "source_file": "pages.js"
+  },
+  {
+   "id": "lang_seo_function",
+   "label": "Per-language SEO in raw HTML (2026-12-21): functions/_middleware.js (Cloudflare Pages Function, HTMLRewriter) sets canonical /?lang=xx, html lang/dir, title, meta description, og:url/title/description for / ?lang=xx and the /xx/ paths (served from / via env.ASSETS); _routes.json limits it to / and /xx, /xx/; replaces the old _redirects language rewrites. sitemap.xml lists / (x-default) + all 17 ?lang= pages each with the full reciprocal hreflang set. Deploy from scratchpad cf dir so cf/functions is picked up.",
+   "file_type": "code",
+   "source_file": "functions/_middleware.js"
   }
  ],
  "links": [
