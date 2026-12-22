@@ -3584,7 +3584,7 @@ function boboAct(){
   m.className='mascot m-'+mood;m.parentNode.classList.remove('hop');void m.offsetWidth;m.parentNode.classList.add('hop');
   b.classList.remove('in');void b.offsetWidth;b.textContent=line;b.classList.add('in');
 }
-const firstRun=()=>!place&&!store.get('fr-lastTest',null);
+const firstRun=()=>!place&&!store.get('fr-lastTest',null)&&!store.get('fr-skip',null); // fr-skip: no level chosen, the app shows its find-your-level cards
 const OPEN_VIEWS=['home'];
 function gate(){
   const g=$('gate'),signIn=authReady&&!!fb&&!fbUser&&!guest&&!OPEN_VIEWS.includes(curView()); // home page stays open so visitors (and Google) see the site first
@@ -3607,6 +3607,7 @@ function gate(){
      <h1>${L('نبدأ منين؟','Where do we start?')}</h1><p>${L('عشان نعملك خطة يومية على قد مستواك بالظبط.','So your daily plan fits your level exactly.')}</p>
      <a class="start-opt main" href="#test"><b>${savedTest()?L('كمّل اختبار المستوى','Continue the level test'):L('اعمل اختبار المستوى','Take the level test')}</b><span>${L('٦ أجزاء في حوالي ٣٠ دقيقة. الأدق، وبيعملك خريطة على نقاط ضعفك.','6 parts, about 30 minutes. The most accurate, with a map on your weak spots.')}</span><em>${L('مُقترح','Recommended')}</em></a>
      <button class="start-opt" data-pick-open><b>${L('أنا عارف مستواي','I know my level')}</b><span>${L('اختار مستواك بنفسك وابدأ علطول.','Pick your level yourself and start now.')}</span></button>
+     <button class="g-guest" data-skip-level>${L('تخطّي الآن','Skip for now')}</button>
      ${langSel('gate-lang')}</div>`
    :`<div class="gate-card solo"><h1>${L('اختار مستواك','Pick your level')}</h1><p>${L('اختار الجملة اللي بتوصفك. ممكن تعمل الاختبار بعدين في أي وقت.','Pick the line that describes you. You can take the test any time later.')}</p>
      <div class="lv-picks">${LV.map((l,i)=>`<button class="lv-pick" data-pick="${i}" aria-pressed="${gatePick===i}"><b class="en">${l}</b><span>${tx(LV_CAN[i])}</span></button>`).join('')}</div>
@@ -3623,6 +3624,7 @@ document.addEventListener('click',e=>{
   else if(e.target.closest('[data-pick-back]')){gatePick=null;gate()}
   else if(e.target.closest('[data-pick]')){gatePick=+e.target.closest('[data-pick]').dataset.pick;gate()}
   else if(e.target.closest('[data-pick-go]')&&gatePick>=0)setLevel(gatePick);
+  else if(e.target.closest('[data-skip-level]')){store.set('fr-skip',1);gate()}
   else if(e.target.closest('[data-guest]')){sessionStorage.setItem('fr-guest','1');location.reload()}
 });
 // choosing a level yourself: the same map and plan a test would give, with every skill at that level
@@ -4293,3 +4295,4 @@ if(S.lang!=='ar'&&S.lang!=='en')loadLang(S.lang).then(()=>I18N.lang&&renderAll()
 window.addEventListener('hashchange',route);
 renderAll();
 </script>
+<!-- Cloudflare Web Analytics (visitor counter, no cookies) --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dba7b5a684b845858a34ccb5e7f8f9a0"}'></script>

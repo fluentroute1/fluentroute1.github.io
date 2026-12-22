@@ -1637,6 +1637,18 @@
    "label": "Per-language SEO in raw HTML (2026-12-21): functions/_middleware.js (Cloudflare Pages Function, HTMLRewriter) sets canonical /?lang=xx, html lang/dir, title, meta description, og:url/title/description for / ?lang=xx and the /xx/ paths (served from / via env.ASSETS); _routes.json limits it to / and /xx, /xx/; replaces the old _redirects language rewrites. sitemap.xml lists / (x-default) + all 17 ?lang= pages each with the full reciprocal hreflang set. Deploy from scratchpad cf dir so cf/functions is picked up.",
    "file_type": "code",
    "source_file": "functions/_middleware.js"
+  },
+  {
+   "id": "web_analytics",
+   "label": "Visitor counter (2026-12-22): Cloudflare Web Analytics beacon before </body> in index.html, privacy/ and contact/; site fluent-route.pages.dev lives in the WORK Cloudflare account (phainora1), while hosting stays on the personal account; mentioned on the privacy page",
+   "file_type": "document",
+   "source_file": "index.html"
+  },
+  {
+   "id": "skip_level",
+   "label": "Skip on the start screen (2026-12-22): gate() choose card has a Skip for now button [data-skip-level]; sets fr-skip (this device only, not in SYNC_KEYS; session only for guests), firstRun() is false after it; no place/map is made, so Today and Path keep showing the find-your-level cards",
+   "file_type": "code",
+   "source_file": "index.html"
   }
  ],
  "links": [
