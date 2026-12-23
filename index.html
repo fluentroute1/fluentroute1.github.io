@@ -29,7 +29,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fluent Route","alternateName":["FluentRoute","Fluent Route English"],"url":"https://fluent-route.com/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fluent Route","alternateName":["FluentRoute","Fluent Route English","فلونت روت","فلوينت روت"],"url":"https://fluent-route.com/"}</script>
 <meta name="application-name" content="Fluent Route">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fluent Route","url":"https://fluent-route.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":["ar","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free English learning path from A1 to fluency: adaptive placement test, speaking practice with the microphone, dictation, pronunciation ear training, flashcards and a library of podcasts, series and books."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1482,7 +1482,7 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
 <div id="v-home" class="lp">
 <!-- static copy of the landing page for search engines and no-JS visitors; renderHome() replaces it -->
 <div class="wrap lp-static">
-  <h1>Fluent Route: اتكلم إنجليزي من غير ما تترجم</h1>
+  <h1>Fluent Route (فلونت روت): اتكلم إنجليزي من غير ما تترجم</h1>
   <p>مسار مجاني من A1 للطلاقة: اختبار دقيق يحدد مستواك، وبعدين كل يوم كلام بالمايك وإملاء وتدريب ودن مع شخصيات بتتكلم، وكتب وبودكاست وفيديوهات جوه الموقع.</p>
   <p><a href="#test">اعرف مستواك</a> · <a href="#today">ابدأ من الصفر</a></p>
   <section id="lp-feats"><h2>كل اللي محتاجه عشان تتكلم</h2>
@@ -2071,7 +2071,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-theme-tgl]'))r
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>document.querySelectorAll('[data-theme-tgl]').forEach(b=>b.outerHTML=themeBtn()));
 const NAV=[['today','النهارده','Today'],['path','المسار','Path'],['speak','تدريب','Practice'],['words','الكلمات','Words'],['more','المكتبة','Library']];
 function renderShell(){
-  document.documentElement.lang=S.lang;document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.title=L('تعلم الإنجليزية مجانًا من الصفر حتى الطلاقة','Learn English from zero to fluent')+' | Fluent Route';if(location.search.includes('lang='))document.querySelector('link[rel=canonical]')?.setAttribute('href','https://fluent-route.com/?lang='+S.lang);
+  document.documentElement.lang=S.lang;document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.title=L('تعلم الإنجليزية مجانًا من الصفر حتى الطلاقة','Learn English from zero to fluent')+' | Fluent Route'+(S.lang==='ar'?' فلونت روت':'');if(location.search.includes('lang='))document.querySelector('link[rel=canonical]')?.setAttribute('href','https://fluent-route.com/?lang='+S.lang);
   const total=STAGES.reduce((a,s)=>a+s.c.length,0),n=STAGES.reduce((a,_,i)=>a+stageDone(i),0),p=Math.round(n/total*100);
   $('head').innerHTML=`<a class="brand" href="#home" style="color:inherit;text-decoration:none">${LOGO}<div><b class="en" dir="ltr">Fluent <span>Route</span></b><span class="app-title"></span><small>${L('من الصفر لحد ما الإنجليزي يطلع لوحده','From zero until English comes out on its own')}</small></div></a>
    <div class="hstats"><span class="hs fire" title="${L('أيام ورا بعض','Day streak')}">🔥 <b class="en">${streakFrom(fullDays,today())}</b></span><span class="hs xp" title="${L('نقط النهارده','XP today')}">⚡ <b class="en" data-xp>${xp.n}</b></span></div>
@@ -3120,7 +3120,7 @@ function renderHome(){
     <section class="lp-hero" aria-labelledby="lpH">
       <div>
         <h1 id="lpH" ${rv(0)}>${L('اتكلم إنجليزي <em>من غير ما تترجم</em>','Speak English <em>without translating</em>')}</h1>
-        <p class="lp-sub" ${rv(1)}>${L('مسار مجاني من A1 للطلاقة: اختبار دقيق يحدد مستواك، وبعدين كل يوم كلام بالمايك وإملاء وتدريب ودن مع شخصيات بتتكلم.','A free route from A1 to fluent: a precise test finds your level, then every day you speak with the mic, take dictation and train your ear with talking characters.')}</p>
+        <p class="lp-sub" ${rv(1)}>${L('فلونت روت مسار مجاني من A1 للطلاقة: اختبار دقيق يحدد مستواك، وبعدين كل يوم كلام بالمايك وإملاء وتدريب ودن مع شخصيات بتتكلم.','A free route from A1 to fluent: a precise test finds your level, then every day you speak with the mic, take dictation and train your ear with talking characters.')}</p>
         <div class="lp-cta-row" ${rv(2)}>${hasProgress()?`<a class="btn big" href="#today">${L('كمّل من مكانك','Continue where you left off')}</a><a class="btn big ghost" href="#test">${L('اعرف مستواك','Find your level')}</a>`:`<a class="btn big" href="#test">${L('اعرف مستواك','Find your level')}</a><a class="btn big ghost" href="#today">${L('ابدأ من الصفر','Start from zero')}</a>`}</div>
         <div class="lp-trust" ${rv(3)}><span><i></i>${L('ببلاش','Free')}</span><span><i></i>${L('١٧ لغة','17 languages')}</span><span><i></i>${L('أمريكي أو بريطاني','American or British')}</span></div>
       </div>
@@ -3166,7 +3166,7 @@ function renderHome(){
       <div><h2 id="lpC">${L('ابدأ من مستواك الحقيقي','Start at your real level')}</h2><p>${L('سجّل بجوجل عشان تقدمك يتحفظ على الموبايل واللابتوب.','Sign in with Google to keep your progress on phone and laptop.')}</p></div>
       <a class="btn big" href="#test">${L('ابدأ الاختبار','Take the test')}</a></div></section>
 
-    <footer class="lp-foot"><span>© 2026 Fluent Route</span><span><a href="#today">${L('ادخل على التطبيق','Open the app')}</a> · <a href="#more">${L('المكتبة','Library')}</a> · <a href="/level-test/${S.lang==='en'?'':S.lang+'/'}">${L('اختبار المستوى','Level test')}</a> · <a href="/privacy/">${L('سياسة الخصوصية','Privacy')}</a> · <a href="/contact/">${L('تواصل معانا','Contact')}</a></span></footer>
+    <footer class="lp-foot"><span>© 2026 Fluent Route${S.lang==='ar'?' · فلونت روت':''}</span><span><a href="#today">${L('ادخل على التطبيق','Open the app')}</a> · <a href="#more">${L('المكتبة','Library')}</a> · <a href="/level-test/${S.lang==='en'?'':S.lang+'/'}">${L('اختبار المستوى','Level test')}</a> · <a href="/privacy/">${L('سياسة الخصوصية','Privacy')}</a> · <a href="/contact/">${L('تواصل معانا','Contact')}</a></span></footer>
   </div>`;
   const els=h.querySelectorAll('.rv');
   if('IntersectionObserver' in window){

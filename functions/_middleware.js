@@ -5,7 +5,7 @@
 const SITE = 'https://fluent-route.com';
 const RTL = new Set(['ar', 'ur', 'fa']);
 const T = {
-  ar: ['تعلم الإنجليزية مجانًا من الصفر حتى الطلاقة', 'تعلّم الإنجليزية مجانًا من المستوى A1 حتى الطلاقة: اختبار تحديد مستوى، تدريب على التحدث بالميكروفون، إملاء، تدريب السمع، خطة يومية وخطة طلاقة 12 أسبوعًا.'],
+  ar: ['تعلم الإنجليزية مجانًا من الصفر حتى الطلاقة', 'فلونت روت (Fluent Route): تعلّم الإنجليزية مجانًا من المستوى A1 حتى الطلاقة: اختبار تحديد مستوى، تدريب على التحدث بالميكروفون، إملاء، تدريب السمع، خطة يومية وخطة طلاقة 12 أسبوعًا.'],
   en: ['Learn English from zero to fluent', 'Learn English free from A1 to fluent speaking: a placement test, speaking practice with your mic, dictation, ear training, a daily plan and a 12-week fluency plan.'],
   es: ['Aprende inglés desde cero hasta avanzado', 'Aprende inglés gratis desde A1 hasta hablar con fluidez: prueba de nivel, práctica oral con el micrófono, dictado, entrenamiento auditivo, plan diario y plan de fluidez de 12 semanas.'],
   fr: ["Apprendre l'anglais de zéro à courant", "Apprenez l'anglais gratuitement du niveau A1 jusqu'à l'aisance à l'oral : test de niveau, pratique orale au micro, dictée, entraînement de l'oreille, plan quotidien et plan de 12 semaines."],
@@ -40,13 +40,14 @@ export async function onRequest({ request, next, env }) {
   if (!T[lang] || (seg && !T[seg]) || !(res.headers.get('content-type') || '').includes('text/html')) return res;
   const [title, desc] = T[lang];
   const self = `${SITE}/?lang=${lang}`;
+  const name = lang === 'ar' ? 'Fluent Route فلونت روت' : 'Fluent Route'; // Arabs search for the name in Arabic letters
   return new HTMLRewriter()
     .on('html', { element: e => { e.setAttribute('lang', lang); e.setAttribute('dir', RTL.has(lang) ? 'rtl' : 'ltr'); } })
-    .on('title', { element: e => e.setInnerContent(`${title} | Fluent Route`) })
+    .on('title', { element: e => e.setInnerContent(`${title} | ${name}`) })
     .on('link[rel="canonical"]', set('href', self))
     .on('meta[name="description"]', set('content', desc))
     .on('meta[property="og:url"]', set('content', self))
-    .on('meta[property="og:title"]', set('content', `${title} | Fluent Route`))
+    .on('meta[property="og:title"]', set('content', `${title} | ${name}`))
     .on('meta[property="og:description"]', set('content', desc))
     .transform(res);
 }

@@ -1691,6 +1691,12 @@
       "label": "Privacy page lists every outside service: Firebase, AdSense, Google Fonts, YouTube, LanguageTool, Google Translate, Wiktionary (English and Arabic)",
       "file_type": "document",
       "source_file": "privacy/index.html"
+    },
+    {
+      "id": "arabic_site_name",
+      "label": "Arabic site name فلونت روت (also فلوينت روت) for Google: WebSite JSON-LD alternateName, Arabic title/description in functions/_middleware.js, Arabic landing text and footer",
+      "file_type": "code",
+      "source_file": "index.html"
     }
   ],
   "links": [
@@ -3599,6 +3605,13 @@
       "relation": "refines",
       "confidence": "EXTRACTED",
       "source_file": "privacy/index.html"
+    },
+    {
+      "source": "arabic_site_name",
+      "target": "user_walk_2026_12_23",
+      "relation": "follows",
+      "confidence": "EXTRACTED",
+      "source_file": "index.html"
     }
   ],
   "hyperedges": [],
