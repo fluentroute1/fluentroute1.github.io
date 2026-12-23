@@ -1535,7 +1535,8 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
 const $=id=>document.getElementById(id);
 document.documentElement.classList.add('js');
 // guest mode keeps everything in sessionStorage: starts empty, nothing from an account shows, all of it is gone when the tab closes
-const GUEST=(()=>{try{return sessionStorage.getItem('fr-guest')==='1'}catch(e){return false}})(),PREFS=['fr-lang','fr-theme','fr-motion','fr-ui'];
+// fr-seen ('guest' or 'in') is how this browser last came in: a returning guest goes straight in as a guest, and neither kind sees the landing page again
+const GUEST=(()=>{try{if(localStorage.getItem('fr-seen')==='guest')sessionStorage.setItem('fr-guest','1');const g=sessionStorage.getItem('fr-guest')==='1';if(g)localStorage.setItem('fr-seen','guest');return g}catch(e){return false}})(),PREFS=['fr-lang','fr-theme','fr-motion','fr-ui'];
 const store={get(k,d){try{const v=(GUEST?sessionStorage:localStorage).getItem(k)??(GUEST&&PREFS.includes(k)?localStorage.getItem(k):null);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{(GUEST?sessionStorage:localStorage).setItem(k,JSON.stringify(v))}catch(e){}}};
 const motionPref=()=>{const m=store.get('fr-motion',null);return m===null?true:m};
 document.documentElement.classList.toggle('motion',motionPref());
@@ -3222,7 +3223,8 @@ async function fbInit(){
   const [app,auth,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
   const a=app.initializeApp(FIREBASE_CONFIG);fb={auth:auth.getAuth(a),A:auth,db:fs.getFirestore(a),F:fs};
   auth.getRedirectResult(fb.auth).catch(e=>toast(L('مقدرتش أسجّل الدخول: ','Could not sign in: ')+(e.code||e.message),6000));
-  auth.onAuthStateChanged(fb.auth,async u=>{if(u&&guest){const keep=guestTest(k=>sessionStorage.getItem(k));sessionStorage.clear();try{for(const k in keep)localStorage.setItem(k,keep[k])}catch(_){}location.reload();return} // guest signed in: drop the guest data except a level test result, load the account (mergeData keeps the newer test)
+  auth.onAuthStateChanged(fb.auth,async u=>{if(u)try{localStorage.setItem('fr-seen','in')}catch(_){} // before the reload below, or it would come back as a guest
+    if(u&&guest){const keep=guestTest(k=>sessionStorage.getItem(k));sessionStorage.clear();try{for(const k in keep)localStorage.setItem(k,keep[k])}catch(_){}location.reload();return} // guest signed in: drop the guest data except a level test result, load the account (mergeData keeps the newer test)
     fbUser=u;authReady=true;try{u?localStorage.setItem('fr-in','1'):localStorage.removeItem('fr-in')}catch(_){}
     if(u&&curView()==='home')location.replace('#today');gate();if(u)await pullCloud();const sl=store.get('fr-lang',null);if(u&&sl&&sl!==S.lang&&!location.search.includes('lang=')&&LANGS.some(l=>l[0]===sl))return setLang(sl);renderShell();DRAW[curView()]()});
   return fb;
@@ -3801,6 +3803,7 @@ const firstRun=()=>!place&&!store.get('fr-lastTest',null)&&!store.get('fr-skip',
 const OPEN_VIEWS=['home'];
 // fr-in remembers the sign-in, so the landing page does not flash while Firebase loads
 const signedIn=()=>{if(guest)return false;if(authReady)return !!fbUser;try{return localStorage.getItem('fr-in')==='1'}catch(e){return false}};
+const cameIn=()=>{if(guest||signedIn())return true;try{return !!localStorage.getItem('fr-seen')}catch(e){return false}};
 function gate(){
   // the level test is open to everyone: a visitor without an account goes in as a guest (checked after writing, so blocked storage cannot loop)
   if(authReady&&!!fb&&!fbUser&&!guest&&curView()==='test'){try{sessionStorage.setItem('fr-guest','1');if(sessionStorage.getItem('fr-guest')==='1'){location.reload();return}}catch(_){}}
@@ -4499,7 +4502,7 @@ function navBlob(){const n=document.querySelector('.side nav'),w=$('nav'),a=w.qu
 addEventListener('resize',navBlob);document.fonts?.ready.then(navBlob);
 function route(){
   const v=curView();
-  if((isApp||signedIn())&&v==='home'){location.replace('#today');return} // the landing page is for visitors: the app and signed-in learners open on Today
+  if((isApp||cameIn())&&v==='home'){location.replace('#today');return} // the landing page is for first-time visitors: the app, guests and anyone who signed in before open on Today
   $('head').classList.remove('open');
   document.body.classList.toggle('on-home',v==='home');
   if(v!=='speak')stopRec();

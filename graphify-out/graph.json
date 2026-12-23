@@ -1706,7 +1706,7 @@
     },
     {
       "id": "signed_in_skips_landing",
-      "label": "signedIn() + localStorage fr-in: signed-in learners never see the landing page, route() sends #home to #today; visitors and guests keep it",
+      "label": "Landing page only for first-time visitors: localStorage fr-seen ('guest' or 'in') is set when someone enters as guest or signs in; cameIn() makes route() send #home to #today; a returning guest re-enters guest mode automatically; signed out users get the sign-in gate (2026-12-24)",
       "file_type": "code",
       "source_file": "index.html"
     },
