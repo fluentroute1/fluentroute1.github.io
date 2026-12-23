@@ -1694,7 +1694,25 @@
     },
     {
       "id": "arabic_site_name",
-      "label": "Site name in local letters for Google (LOCAL_NAME in index.html and functions/_middleware.js): ar فلونت روت, ur, fa, ru, hi, zh-CN, ja, ko. Used in title, description, footer and WebSite JSON-LD alternateName; Latin-script languages keep Fluent Route",
+      "label": "Site name in local letters for Google (LOCAL_NAME in index.html and functions/_middleware.js): ar فلونت روت, ur, fa, ru, hi, zh-CN, ja, ko. Used in title, description, footer and WebSite JSON-LD alternateName; spellings checked Dec 23 (ru Флюэнт Роут); Latin-script languages keep Fluent Route",
+      "file_type": "code",
+      "source_file": "index.html"
+    },
+    {
+      "id": "intro_route_2026_12_23",
+      "label": "Opening intro #intro (Dec 2026): Bobo rides the yellow route A1 to C1 (.in-ride offset-path), his bubble changes from hello in the visitor language (#inOwn) to Hello!, Fluent Route rises, circle clip-path opens the site; once per visit, tap skips. Old one: git tag before-new-intro",
+      "file_type": "code",
+      "source_file": "index.html"
+    },
+    {
+      "id": "signed_in_skips_landing",
+      "label": "signedIn() + localStorage fr-in: signed-in learners never see the landing page, route() sends #home to #today; visitors and guests keep it",
+      "file_type": "code",
+      "source_file": "index.html"
+    },
+    {
+      "id": "landing_text_per_language",
+      "label": "LANDING + landing() in functions/_middleware.js: Google gets the landing text translated per language (i18n json) inside .lp-static; must match renderHome(). Arabic targets تعلم الإنجليزي من الصفر إلى الطلاقة",
       "file_type": "code",
       "source_file": "index.html"
     }
@@ -3608,6 +3626,27 @@
     },
     {
       "source": "arabic_site_name",
+      "target": "user_walk_2026_12_23",
+      "relation": "follows",
+      "confidence": "EXTRACTED",
+      "source_file": "index.html"
+    },
+    {
+      "source": "intro_route_2026_12_23",
+      "target": "user_walk_2026_12_23",
+      "relation": "follows",
+      "confidence": "EXTRACTED",
+      "source_file": "index.html"
+    },
+    {
+      "source": "signed_in_skips_landing",
+      "target": "user_walk_2026_12_23",
+      "relation": "follows",
+      "confidence": "EXTRACTED",
+      "source_file": "index.html"
+    },
+    {
+      "source": "landing_text_per_language",
       "target": "user_walk_2026_12_23",
       "relation": "follows",
       "confidence": "EXTRACTED",
