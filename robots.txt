@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fluent-route.pages.dev/sitemap.xml
+Sitemap: https://fluent-route.com/sitemap.xml

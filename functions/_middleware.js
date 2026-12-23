@@ -1,7 +1,8 @@
 // Writes the per-language canonical, <html lang/dir>, title and description into the raw HTML,
 // so Google sees /?lang=xx as its own page before any JavaScript runs.
+// Also sends every other address of the site (old pages.dev, www) to fluent-route.com.
 // Only runs on the routes in _routes.json (/ and the /xx language paths).
-const SITE = 'https://fluent-route.pages.dev';
+const SITE = 'https://fluent-route.com';
 const RTL = new Set(['ar', 'ur', 'fa']);
 const T = {
   ar: ['اتعلم إنجليزي من الصفر للطلاقة', 'تعلّم الإنجليزية مجانًا من المستوى A1 حتى الطلاقة: اختبار تحديد مستوى، تدريب على التحدث بالميكروفون، إملاء، تدريب السمع، خطة يومية وخطة طلاقة 12 أسبوعًا.'],
@@ -28,11 +29,15 @@ const set = (attr, val) => ({ element: e => e.setAttribute(attr, val) });
 export async function onRequest({ request, next, env }) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return next();
   const url = new URL(request.url);
+  // The Android app (WebView, "; wv)") may only stay on pages.dev, and Google re-checks the old Search Console property there
+  const stay = /; wv\)|Google-Site-Verification/i.test(request.headers.get('user-agent') || '');
+  if (url.host !== 'fluent-route.com' && !/^(localhost|127\.)/.test(url.host) && !stay)
+    return Response.redirect(SITE + url.pathname + url.search, 301);
   const seg = url.pathname.split('/')[1];
   const lang = url.pathname === '/' ? url.searchParams.get('lang') : seg;
   // /ar/, /fr/ ... serve the same app as /
-  const res = url.pathname === '/' ? await next() : await env.ASSETS.fetch(new URL('/', url));
-  if (!T[lang] || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+  const res = url.pathname === '/' || !T[seg] ? await next() : await env.ASSETS.fetch(new URL('/', url));
+  if (!T[lang] || (seg && !T[seg]) || !(res.headers.get('content-type') || '').includes('text/html')) return res;
   const [title, desc] = T[lang];
   const self = `${SITE}/?lang=${lang}`;
   return new HTMLRewriter()
