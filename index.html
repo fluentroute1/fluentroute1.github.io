@@ -1534,10 +1534,11 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
    ========================================================= */
 const $=id=>document.getElementById(id);
 document.documentElement.classList.add('js');
-// guest mode keeps everything in sessionStorage: starts empty, nothing from an account shows, all of it is gone when the tab closes
+// guest progress is kept on this device under 'g:' keys, apart from an account's data; settings (PREFS) are the device's own
 // fr-seen ('guest' or 'in') is how this browser last came in: a returning guest goes straight in as a guest, and neither kind sees the landing page again
 const GUEST=(()=>{try{if(localStorage.getItem('fr-seen')==='guest')sessionStorage.setItem('fr-guest','1');const g=sessionStorage.getItem('fr-guest')==='1';if(g)localStorage.setItem('fr-seen','guest');return g}catch(e){return false}})(),PREFS=['fr-lang','fr-theme','fr-motion','fr-ui'];
-const store={get(k,d){try{const v=(GUEST?sessionStorage:localStorage).getItem(k)??(GUEST&&PREFS.includes(k)?localStorage.getItem(k):null);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{(GUEST?sessionStorage:localStorage).setItem(k,JSON.stringify(v))}catch(e){}}};
+const keyOf=k=>GUEST&&!PREFS.includes(k)?'g:'+k:k;
+const store={get(k,d){try{const v=localStorage.getItem(keyOf(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(keyOf(k),JSON.stringify(v))}catch(e){}}};
 const motionPref=()=>{const m=store.get('fr-motion',null);return m===null?true:m};
 document.documentElement.classList.toggle('motion',motionPref());
 // languages: Arabic and English are written in the code; the rest are machine-translated files in i18n/ (keyed by the English text)
@@ -3212,11 +3213,15 @@ const guest=GUEST;
 
 const authHTML=()=>fbUser?`<span class="who">${fbUser.photoURL?`<img src="${esc(fbUser.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc((fbUser.displayName||'').split(' ')[0])}</span><button data-auth="out">${L('خروج','Sign out')}</button></span>`
   :`<button class="gbtn" data-auth="in" aria-label="${L('تسجيل الدخول بجوجل','Sign in with Google')}">${G_ICON}<span class="l-long">${L('تسجيل الدخول / حساب جديد','Sign in / Sign up')}</span><span class="l-short">${L('دخول','Sign in')}</span></button>`;
-// what a guest takes into the account: a finished level test and the map made from it, never a level they only picked
-const guestTest=get=>{const out={};if(!get('fr-lastTest')||get('fr-lastTest')==='null')return out;
-  const pl=JSON.parse(get('fr-place')||'null');
-  for(const k of pl&&!pl.self?['fr-lastTest','fr-place','fr-map']:['fr-lastTest'])if(get(k))out[k]=get(k);return out};
-console.assert((()=>{const g=o=>Object.keys(guestTest(k=>o[k]??null)).length;return g({'fr-place':'{"level":2,"self":true}'})===0&&g({'fr-lastTest':'{"level":2}','fr-place':'{"level":2}','fr-map':'[]'})===3&&g({'fr-lastTest':'{"level":2}','fr-place':'{"level":4,"self":true}'})===1})(),'guest keeps only a real test');
+// what a guest takes into the account: all their progress. A level they only picked loses its date, so it never beats the account's own level in mergeData
+const guestData=get=>{const out={};for(const k of [...SYNC_KEYS,'fr-skip']){const v=get(k);if(v!==undefined&&v!==null)out[k]=k==='fr-place'&&v.self?{...v,date:''}:v}return out};
+function adoptGuest(){
+  const mine=guestData(k=>store.get(k,null)),dev={};
+  SYNC_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v)dev[k]=JSON.parse(v)});
+  const m=mergeData(mine,dev);if(mine['fr-skip'])m['fr-skip']=mine['fr-skip'];
+  for(const k in m)localStorage.setItem(k,JSON.stringify(m[k]));
+  Object.keys(localStorage).filter(k=>k.startsWith('g:')).forEach(k=>localStorage.removeItem(k)); // only after everything is copied
+}
 async function fbInit(){
   if(!FIREBASE_CONFIG.apiKey)return null;if(fb)return fb;
   const base='https://www.gstatic.com/firebasejs/10.12.2/';
@@ -3224,7 +3229,7 @@ async function fbInit(){
   const a=app.initializeApp(FIREBASE_CONFIG);fb={auth:auth.getAuth(a),A:auth,db:fs.getFirestore(a),F:fs};
   auth.getRedirectResult(fb.auth).catch(e=>toast(L('مقدرتش أسجّل الدخول: ','Could not sign in: ')+(e.code||e.message),6000));
   auth.onAuthStateChanged(fb.auth,async u=>{if(u)try{localStorage.setItem('fr-seen','in')}catch(_){} // before the reload below, or it would come back as a guest
-    if(u&&guest){const keep=guestTest(k=>sessionStorage.getItem(k));sessionStorage.clear();try{for(const k in keep)localStorage.setItem(k,keep[k])}catch(_){}location.reload();return} // guest signed in: drop the guest data except a level test result, load the account (mergeData keeps the newer test)
+    if(u&&guest){try{adoptGuest()}catch(e){console.warn('guest progress not copied',e)}sessionStorage.removeItem('fr-guest');location.reload();return} // guest signed in: their progress joins the account (pullCloud merges it with the cloud)
     fbUser=u;authReady=true;try{u?localStorage.setItem('fr-in','1'):localStorage.removeItem('fr-in')}catch(_){}
     if(u&&curView()==='home')location.replace('#today');gate();if(u)await pullCloud();const sl=store.get('fr-lang',null);if(u&&sl&&sl!==S.lang&&!location.search.includes('lang=')&&LANGS.some(l=>l[0]===sl))return setLang(sl);renderShell();DRAW[curView()]()});
   return fb;
@@ -3270,6 +3275,8 @@ function mergeData(loc,cld){
 }
 console.assert((()=>{const m=mergeData({'fr-lang':'en','fr-day':{d:'2026-11-05',done:{a:true}}},{'fr-place':{level:3,date:'2026-11-01'},'fr-srs':{x:{box:2,due:5}},'fr-day':{d:'2026-11-05',done:{b:true}},'fr-days':['2026-11-01']});
   return m['fr-place'].level===3&&m['fr-srs'].x.box===2&&m['fr-lang']==='en'&&m['fr-day'].done.a&&m['fr-day'].done.b&&m['fr-days'].length===1})(),'merge keeps both devices');
+console.assert((()=>{const g=guestData(k=>({'fr-place':{level:2,date:'2026-12-24',self:true},'fr-map':['g'],'fr-days':['2026-12-24']})[k]),m=mergeData(g,{'fr-place':{level:4,date:'2026-11-01'},'fr-map':['a'],'fr-days':['2026-11-01']}),n=mergeData(g,{});
+  return m['fr-place'].level===4&&m['fr-map'][0]==='a'&&m['fr-days'].length===2&&n['fr-place'].level===2&&n['fr-map'][0]==='g'})(),'a guest keeps progress but a picked level never beats the account level');
 // Cloud values are saved as JSON text: Firestore refuses arrays inside arrays (saved words, the unfinished test),
 // which made every save fail silently, and it reorders object keys, which made the same data look "changed".
 const toCloud=d=>Object.fromEntries(Object.entries(d).map(([k,v])=>[k,JSON.stringify(v)]));

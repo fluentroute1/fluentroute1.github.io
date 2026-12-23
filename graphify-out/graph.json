@@ -1614,7 +1614,7 @@
     },
     {
       "id": "index_guest_mode",
-      "label": "Guest mode: GUEST = sessionStorage fr-guest; store reads/writes sessionStorage while guest (prefs fr-lang/theme/motion/ui fall back to localStorage), so a guest starts empty, never sees account data and nothing is kept after the tab closes; [data-guest] sets the flag and reloads; signing in as guest clears sessionStorage and reloads",
+      "label": "Guest mode: progress saved on the device in localStorage under 'g:' keys (keyOf), apart from account data; settings PREFS unprefixed; on sign-in adoptGuest() merges all guest progress into the account via mergeData, a self-picked level (date '') never beats the account's own level (2026-12-24)",
       "source_file": "index.html"
     },
     {
