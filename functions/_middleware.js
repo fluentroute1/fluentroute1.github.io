@@ -5,7 +5,7 @@
 const SITE = 'https://fluent-route.com';
 const RTL = new Set(['ar', 'ur', 'fa']);
 const T = {
-  ar: ['اتعلم إنجليزي من الصفر للطلاقة', 'تعلّم الإنجليزية مجانًا من المستوى A1 حتى الطلاقة: اختبار تحديد مستوى، تدريب على التحدث بالميكروفون، إملاء، تدريب السمع، خطة يومية وخطة طلاقة 12 أسبوعًا.'],
+  ar: ['تعلم الإنجليزية مجانًا من الصفر حتى الطلاقة', 'تعلّم الإنجليزية مجانًا من المستوى A1 حتى الطلاقة: اختبار تحديد مستوى، تدريب على التحدث بالميكروفون، إملاء، تدريب السمع، خطة يومية وخطة طلاقة 12 أسبوعًا.'],
   en: ['Learn English from zero to fluent', 'Learn English free from A1 to fluent speaking: a placement test, speaking practice with your mic, dictation, ear training, a daily plan and a 12-week fluency plan.'],
   es: ['Aprende inglés desde cero hasta avanzado', 'Aprende inglés gratis desde A1 hasta hablar con fluidez: prueba de nivel, práctica oral con el micrófono, dictado, entrenamiento auditivo, plan diario y plan de fluidez de 12 semanas.'],
   fr: ["Apprendre l'anglais de zéro à courant", "Apprenez l'anglais gratuitement du niveau A1 jusqu'à l'aisance à l'oral : test de niveau, pratique orale au micro, dictée, entraînement de l'oreille, plan quotidien et plan de 12 semaines."],
@@ -18,9 +18,9 @@ const T = {
   id: ['Belajar Bahasa Inggris dari nol sampai fasih', 'Belajar bahasa Inggris gratis dari A1 sampai lancar berbicara: tes penempatan, latihan bicara dengan mikrofon, dikte, latihan mendengar, rencana harian, dan rencana 12 minggu.'],
   'zh-CN': ['从零到流利的英语学习', '免费学英语，从 A1 到流利口语：分级测试、麦克风口语练习、听写、听力训练、每日计划和 12 周流利计划。'],
   ja: ['ゼロから流暢まで英語を学ぶ', 'A1 から流暢に話せるまで無料で英語を学習：レベルテスト、マイクを使ったスピーキング練習、ディクテーション、リスニング練習、毎日のプラン、12 週間プラン。'],
-  ko: ['영어 기초부터 유창하게까지 배우기', 'A1부터 유창한 말하기까지 무료로 영어 배우기: 레벨 테스트, 마이크 말하기 연습, 받아쓰기, 듣기 훈련, 하루 계획과 12주 유창성 계획.'],
+  ko: ['영어로 배우기: 기초부터 유창까지', 'A1부터 유창한 말하기까지 무료로 영어 배우기: 레벨 테스트, 마이크 말하기 연습, 받아쓰기, 듣기 훈련, 하루 계획과 12주 유창성 계획.'],
   ur: ['زیرو سے فلوئنٹ تک انگلش سیکھیں', 'A1 سے روانی سے بولنے تک مفت انگریزی سیکھیں: لیول ٹیسٹ، مائیک کے ساتھ بولنے کی مشق، ڈکٹیشن، سننے کی تربیت، روزانہ کا منصوبہ اور 12 ہفتوں کا منصوبہ۔'],
-  fa: ['زبان انگلیسی رو از صفر تا مکالمه روان یاد بگیر', 'انگلیسی را رایگان از سطح A1 تا صحبت روان یاد بگیرید: آزمون تعیین سطح، تمرین صحبت با میکروفون، دیکته، تمرین شنیداری، برنامه روزانه و برنامه ۱۲ هفته‌ای.'],
+  fa: ['آموزش رایگان زبان انگلیسی از صفر تا مکالمه روان', 'انگلیسی را رایگان از سطح A1 تا صحبت روان یاد بگیرید: آزمون تعیین سطح، تمرین صحبت با میکروفون، دیکته، تمرین شنیداری، برنامه روزانه و برنامه ۱۲ هفته‌ای.'],
   vi: ['Học tiếng Anh từ con số 0 đến thành thạo', 'Học tiếng Anh miễn phí từ A1 đến nói lưu loát: bài kiểm tra trình độ, luyện nói bằng micro, chính tả, luyện nghe, kế hoạch hằng ngày và kế hoạch 12 tuần.'],
 };
 
@@ -42,11 +42,11 @@ export async function onRequest({ request, next, env }) {
   const self = `${SITE}/?lang=${lang}`;
   return new HTMLRewriter()
     .on('html', { element: e => { e.setAttribute('lang', lang); e.setAttribute('dir', RTL.has(lang) ? 'rtl' : 'ltr'); } })
-    .on('title', { element: e => e.setInnerContent(`Fluent Route | ${title}`) })
+    .on('title', { element: e => e.setInnerContent(`${title} | Fluent Route`) })
     .on('link[rel="canonical"]', set('href', self))
     .on('meta[name="description"]', set('content', desc))
     .on('meta[property="og:url"]', set('content', self))
-    .on('meta[property="og:title"]', set('content', `Fluent Route | ${title}`))
+    .on('meta[property="og:title"]', set('content', `${title} | Fluent Route`))
     .on('meta[property="og:description"]', set('content', desc))
     .transform(res);
 }

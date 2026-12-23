@@ -1655,6 +1655,12 @@
    "label": "Custom domain fluent-route.com (2026-12-23): main hosting is Cloudflare Pages project fluent-route on the WORK account (fluent-route-1em pages address, apex + www); the old fluent-route pages address on the personal account runs the same files and functions/_middleware.js answers 301 to fluent-route.com, except the Android app WebView and Google-Site-Verification; deploy to BOTH projects; visitor counter injected by Cloudflare automatically; two google-site-verification tags, one per address",
    "file_type": "code",
    "source_file": "functions/_middleware.js"
+  },
+  {
+   "id": "level_test_page",
+   "label": "Public level test page /level-test/ (2026-12-23) in 17 languages: built by tools/level-test/build.js from lang0.js lang1.js lang2.js and bobo.svg, styled by level-test.css, motion in level-test.js (Bobo walks the A1 to C2 route, rides the line beside the six parts, three practice questions). Its button opens the existing in-app test at #test; gate() turns a visitor without an account into a guest there; guestTest() carries a finished test into the account on sign-in; tSave button on the result screen. Home titles now start with the learn-English words",
+   "file_type": "code",
+   "source_file": "tools/level-test/build.js"
   }
  ],
  "links": [

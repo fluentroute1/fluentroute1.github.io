@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fluent Route | Learn English from zero to fluent</title>
+<title>Learn English from zero to fluent | Fluent Route</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Learn English free from A1 to fluent speaking: a placement test, speaking practice with your mic, dictation, ear training, a daily plan and a 12-week fluency plan.">
 <link rel="canonical" href="https://fluent-route.com/">
@@ -22,7 +22,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fluent Route">
-<meta property="og:title" content="Fluent Route | Learn English from zero to fluent">
+<meta property="og:title" content="Learn English from zero to fluent | Fluent Route">
 <meta property="og:description" content="A real placement test, speaking practice with your mic, dictation and pronunciation, and a route from A1 to C2. Free.">
 <meta property="og:url" content="https://fluent-route.com/">
 <meta property="og:image" content="https://fluent-route.com/og.png?v=2">
@@ -1875,7 +1875,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-theme-tgl]'))r
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>document.querySelectorAll('[data-theme-tgl]').forEach(b=>b.outerHTML=themeBtn()));
 const NAV=[['today','النهارده','Today'],['path','المسار','Path'],['speak','تدريب','Practice'],['words','الكلمات','Words'],['more','المكتبة','Library']];
 function renderShell(){
-  document.documentElement.lang=S.lang;document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.title='Fluent Route | '+L('اتعلم إنجليزي من الصفر للطلاقة','Learn English from zero to fluent');if(location.search.includes('lang='))document.querySelector('link[rel=canonical]')?.setAttribute('href','https://fluent-route.com/?lang='+S.lang);
+  document.documentElement.lang=S.lang;document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.title=L('تعلم الإنجليزية مجانًا من الصفر حتى الطلاقة','Learn English from zero to fluent')+' | Fluent Route';if(location.search.includes('lang='))document.querySelector('link[rel=canonical]')?.setAttribute('href','https://fluent-route.com/?lang='+S.lang);
   const total=STAGES.reduce((a,s)=>a+s.c.length,0),n=STAGES.reduce((a,_,i)=>a+stageDone(i),0),p=Math.round(n/total*100);
   $('head').innerHTML=`<a class="brand" href="#home" style="color:inherit;text-decoration:none">${LOGO}<div><b class="en" dir="ltr">Fluent <span>Route</span></b><span class="app-title"></span><small>${L('من الصفر لحد ما الإنجليزي يطلع لوحده','From zero until English comes out on its own')}</small></div></a>
    <div class="hstats"><span class="hs fire" title="${L('أيام ورا بعض','Day streak')}">🔥 <b class="en">${streakFrom(fullDays,today())}</b></span><span class="hs xp" title="${L('نقط النهارده','XP today')}">⚡ <b class="en" data-xp>${xp.n}</b></span></div>
@@ -2595,7 +2595,8 @@ function renderTest(){
       ${bar(L('القراية بصوت عالي','Read aloud'),r.parts.speak)}
       <div class="scale en">${LV.slice(0,6).map(l=>`<span>${l}</span>`).join('')}</div></div>
      ${tst.wrong.length?`<details class="panel review" style="margin-top:14px"><summary>${L(`راجع أخطائك (${tst.wrong.length})`,`Review your mistakes (${tst.wrong.length})`)}</summary><ul dir="ltr">${tst.wrong.map(w=>`<li><span class="tag">${LV[w.lvl]}</span> ${esc(w.q.replace('___','_____'))}<br><span style="color:var(--bad)">${L('إجابتك','You')}: ${esc(w.you||'—')}</span> · <span style="color:var(--ok)">${L('الصح','Correct')}: ${esc(w.ans)}</span>${w.say?` · <button class="btn ghost" style="padding:2px 10px" data-say="${esc(w.say)}">▶</button>`:''}</li>`).join('')}</ul></details>`:''}
-     <div class="row" style="margin-top:14px"><button class="btn big" id="tMap">${L('شوف خريطتك','See your map')}</button><button class="btn ghost" id="tAgain">${L('اعيد الاختبار','Retake')}</button><button class="btn ghost" id="tApply">${L(`ابدأ من مرحلة ${LV[lvl]}`,`Start at ${LV[lvl]}`)}</button></div>`;
+     ${guest?`<div class="row" style="margin-top:14px"><button class="btn big" id="tSave">${L('احفظ نتيجتي بحساب جوجل','Save my result with Google')}</button></div>`:''}
+     <div class="row" style="margin-top:14px"><button class="btn big ${guest?'ghost':''}" id="tMap">${L('شوف خريطتك','See your map')}</button><button class="btn ghost" id="tAgain">${L('اعيد الاختبار','Retake')}</button><button class="btn ghost" id="tApply">${L(`ابدأ من مرحلة ${LV[lvl]}`,`Start at ${LV[lvl]}`)}</button></div>`;
   }
 }
 function finishTest(){
@@ -2640,7 +2641,7 @@ $('v-test').addEventListener('click',e=>{
   else if(b.id==='sNext'){const s=[SENTS[2][0],SENTS[4][1]][tst.sIdx],hit=matchWords(toWords(s),toWords(tst.sHeard));tst.sAtt.push({pct:hit.filter(Boolean).length/hit.length});tst.sHeard='';tst.sIdx++;if(tst.sIdx>=2)finishTest()}
   else if(b.id==='sSkip'){finishTest()}
   else if(b.id==='tAgain'){clearSavedTest();tst=newTest()}
-  else if(b.id==='tApply'||b.id==='tMap'){place={level:tst.res.o.level,date:today()};store.set('fr-place',place);pmap=buildMap(tst.res);store.set('fr-map',pmap);fLv=null;location.hash=b.id==='tMap'?'path':'today';renderAll();return}
+  else if(b.id==='tApply'||b.id==='tMap'||b.id==='tSave'){place={level:tst.res.o.level,date:today()};store.set('fr-place',place);pmap=buildMap(tst.res);store.set('fr-map',pmap);fLv=null;location.hash=b.id==='tApply'?'today':'path';renderAll();if(b.id==='tSave')signIn();return}
   else return;
   saveTest();
   renderTest();
@@ -2965,7 +2966,7 @@ function renderHome(){
       <div><h2 id="lpC">${L('ابدأ من مستواك الحقيقي','Start at your real level')}</h2><p>${L('سجّل بجوجل عشان تقدمك يتحفظ على الموبايل واللابتوب.','Sign in with Google to keep your progress on phone and laptop.')}</p></div>
       <a class="btn big" href="#test">${L('ابدأ الاختبار','Take the test')}</a></div></section>
 
-    <footer class="lp-foot"><span>© 2026 Fluent Route</span><span><a href="#today">${L('ادخل على التطبيق','Open the app')}</a> · <a href="#more">${L('المكتبة','Library')}</a> · <a href="/privacy/">${L('سياسة الخصوصية','Privacy')}</a> · <a href="/contact/">${L('تواصل معانا','Contact')}</a></span></footer>
+    <footer class="lp-foot"><span>© 2026 Fluent Route</span><span><a href="#today">${L('ادخل على التطبيق','Open the app')}</a> · <a href="#more">${L('المكتبة','Library')}</a> · <a href="/level-test/${S.lang==='en'?'':S.lang+'/'}">${L('اختبار المستوى','Level test')}</a> · <a href="/privacy/">${L('سياسة الخصوصية','Privacy')}</a> · <a href="/contact/">${L('تواصل معانا','Contact')}</a></span></footer>
   </div>`;
   const els=h.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
@@ -2999,13 +3000,18 @@ const guest=GUEST;
 
 const authHTML=()=>fbUser?`<span class="who">${fbUser.photoURL?`<img src="${esc(fbUser.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc((fbUser.displayName||'').split(' ')[0])}</span><button data-auth="out">${L('خروج','Sign out')}</button></span>`
   :`<button class="gbtn" data-auth="in" aria-label="${L('تسجيل الدخول بجوجل','Sign in with Google')}">${G_ICON}<span class="l-long">${L('تسجيل الدخول / حساب جديد','Sign in / Sign up')}</span><span class="l-short">${L('دخول','Sign in')}</span></button>`;
+// what a guest takes into the account: a finished level test and the map made from it, never a level they only picked
+const guestTest=get=>{const out={};if(!get('fr-lastTest')||get('fr-lastTest')==='null')return out;
+  const pl=JSON.parse(get('fr-place')||'null');
+  for(const k of pl&&!pl.self?['fr-lastTest','fr-place','fr-map']:['fr-lastTest'])if(get(k))out[k]=get(k);return out};
+console.assert((()=>{const g=o=>Object.keys(guestTest(k=>o[k]??null)).length;return g({'fr-place':'{"level":2,"self":true}'})===0&&g({'fr-lastTest':'{"level":2}','fr-place':'{"level":2}','fr-map':'[]'})===3&&g({'fr-lastTest':'{"level":2}','fr-place':'{"level":4,"self":true}'})===1})(),'guest keeps only a real test');
 async function fbInit(){
   if(!FIREBASE_CONFIG.apiKey)return null;if(fb)return fb;
   const base='https://www.gstatic.com/firebasejs/10.12.2/';
   const [app,auth,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
   const a=app.initializeApp(FIREBASE_CONFIG);fb={auth:auth.getAuth(a),A:auth,db:fs.getFirestore(a),F:fs};
   auth.getRedirectResult(fb.auth).catch(e=>toast(L('مقدرتش أسجّل الدخول: ','Could not sign in: ')+(e.code||e.message),6000));
-  auth.onAuthStateChanged(fb.auth,async u=>{if(u&&guest){sessionStorage.clear();location.reload();return} // guest signed in: drop the guest data, load the account
+  auth.onAuthStateChanged(fb.auth,async u=>{if(u&&guest){const keep=guestTest(k=>sessionStorage.getItem(k));sessionStorage.clear();try{for(const k in keep)localStorage.setItem(k,keep[k])}catch(_){}location.reload();return} // guest signed in: drop the guest data except a level test result, load the account (mergeData keeps the newer test)
     fbUser=u;authReady=true;gate();if(u)await pullCloud();const sl=store.get('fr-lang',null);if(u&&sl&&sl!==S.lang&&!location.search.includes('lang=')&&LANGS.some(l=>l[0]===sl))return setLang(sl);renderShell();DRAW[curView()]()});
   return fb;
 }
@@ -3587,6 +3593,8 @@ function boboAct(){
 const firstRun=()=>!place&&!store.get('fr-lastTest',null)&&!store.get('fr-skip',null); // fr-skip: no level chosen, the app shows its find-your-level cards
 const OPEN_VIEWS=['home'];
 function gate(){
+  // the level test is open to everyone: a visitor without an account goes in as a guest (checked after writing, so blocked storage cannot loop)
+  if(authReady&&!!fb&&!fbUser&&!guest&&curView()==='test'){try{sessionStorage.setItem('fr-guest','1');if(sessionStorage.getItem('fr-guest')==='1'){location.reload();return}}catch(_){}}
   const g=$('gate'),signIn=authReady&&!!fb&&!fbUser&&!guest&&!OPEN_VIEWS.includes(curView()); // home page stays open so visitors (and Google) see the site first
   // signed in but no level yet: they choose before anything else (the test page itself stays open)
   const choose=!signIn&&authReady&&(!fb||!!fbUser||guest)&&firstRun()&&curView()!=='test';
@@ -4295,4 +4303,3 @@ if(S.lang!=='ar'&&S.lang!=='en')loadLang(S.lang).then(()=>I18N.lang&&renderAll()
 window.addEventListener('hashchange',route);
 renderAll();
 </script>
-<!-- Cloudflare Web Analytics (visitor counter, no cookies) -->

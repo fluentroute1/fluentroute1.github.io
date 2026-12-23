@@ -26,3 +26,5 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #2B3FB8}button:disabl
 .msg{font-weight:600;margin:4px 0 0}.ok{color:#5BE3A1}.err{color:#FF8A8A}
 footer{max-width:860px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
 footer a{color:var(--muted)}
+*{-webkit-tap-highlight-color:transparent}
+button,.go,summary{user-select:none;-webkit-user-select:none}
