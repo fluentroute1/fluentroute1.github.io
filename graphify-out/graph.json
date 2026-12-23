@@ -1673,6 +1673,12 @@
       "label": "Phone pass (2026-12-23) in index.html: last CSS block for max-width 759px. Slim title bands, bottom dock flush with the screen edge, finished tasks folded, whole task card tappable, map winds again (drawMapPath uses layout offsets, .mnode uses translate), main overflow-x clip stops the dock shaking",
       "file_type": "code",
       "source_file": "index.html"
+    },
+    {
+      "id": "simplify_one_job_per_screen",
+      "label": "Simplify pass (2026-12-23) in index.html: one job per screen. Today = greeting, road, tasks with only the next one open (taskLink); IELTS and 12-week plans moved to Practice (plansHTML); map shows only the current level (mapAll button); seven stages folded; levelPick menu replaces level buttons in Practice and Library; PC sidebar lists screens first",
+      "file_type": "code",
+      "source_file": "index.html"
     }
   ],
   "links": [
@@ -3557,6 +3563,13 @@
     {
       "source": "phone_pass_2026_12_23",
       "target": "inside_app_redesign_v8",
+      "relation": "refines",
+      "confidence": "EXTRACTED",
+      "source_file": "index.html"
+    },
+    {
+      "source": "simplify_one_job_per_screen",
+      "target": "phone_pass_2026_12_23",
       "relation": "refines",
       "confidence": "EXTRACTED",
       "source_file": "index.html"

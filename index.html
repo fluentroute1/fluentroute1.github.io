@@ -1429,6 +1429,36 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
   .ie-hero{flex-direction:row;align-items:center;padding:18px;border-radius:22px}.ie-hero>.mascot{flex:none;width:72px;height:auto}.ie-hero p{font-size:15px}
   .mnode{translate:calc(var(--x)*.76) 0}
 }
+/* ===== one job per screen (Dec 2026) ===== */
+.task:not(.next):not(.done) :is(.t-sub,.t-prog,.t-num){display:none}
+.plan-card .task:not(.next){align-items:center}
+.t-title a{color:inherit;text-decoration:none}
+.lvsel{display:inline-flex;align-items:center;gap:8px;flex:none;padding:0 14px;min-height:42px;border-radius:14px;background:var(--surface);color:var(--muted);font:600 14px var(--f-body)}
+.lvsel select{border:0;background:transparent;color:var(--ink);font:700 15px var(--f-display);padding:8px 2px;cursor:pointer}
+.lvsel option{background:var(--surface);color:var(--ink)}
+.toolrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.toolrow .seg.light{border:0;border-radius:14px;padding:4px}.toolrow .seg.light>span{display:none}.toolrow .note{flex-basis:100%;margin:0}
+.extra{display:grid;gap:10px;margin-top:26px}.extra h2{margin:0;font-size:19px}
+.map-more{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 8px}
+.stages-box{margin-top:26px}.stages-box>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:20px;background:var(--surface);font:800 18px var(--f-display)}
+.stages-box>summary::-webkit-details-marker{display:none}.stages-box>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;rotate:45deg;translate:0 -2px;transition:rotate .25s}.stages-box[open]>summary::after{rotate:225deg;translate:0 3px}
+.stages-box>.stages{margin-top:10px}
+.today-grid:not(:has(>.stack:nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
+.authbox .motion-tgl{display:none!important}
+@media (min-width:1000px){
+  /* sidebar: the five screens first, account and settings at the bottom */
+  .side header,.side header .wrap{display:contents}
+  .side .brand{order:1;flex:none;margin:26px 20px 18px}.side .hstats{display:flex;order:2;margin:0 20px 8px}.side .pb{display:none}
+  .side nav{order:3}.side .hm-set{order:4;margin:auto 14px 0}.side .switches{order:5;margin:10px 20px}.side .authbox{order:6;margin:0 20px 22px}
+}
+@media (max-width:759px){
+  .lp-menu,.lp-links,.lp-act .theme-tgl,.lp-chips{display:none!important}
+  .lp-sec{padding-block:34px}.lp-sec .lead{font-size:16px;margin-bottom:18px}
+  .lp-feats{grid-template-columns:1fr;gap:10px}.feat{grid-template-columns:72px 1fr;column-gap:14px;row-gap:2px;padding:14px;align-items:center}
+  .feat .spot{grid-row:1/span 2;height:72px;border-radius:14px}.feat .spot svg{height:54px;max-width:60px}.feat h3{align-self:end;font-size:17px}.feat p{align-self:start;font-size:14.5px}.feat .demo,.feat .spot svg text{display:none}
+  .hero-day .walk{margin-top:14px}
+  .lp-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;padding:16px;align-items:center}.lp-steps li>b{grid-row:1/span 2}
+}
 </style>
 </head>
 <body>
@@ -2059,6 +2089,8 @@ $('head').addEventListener('click',e=>{
   const l=e.target.closest('[data-lang]');if(!l)return;
   S.lang=l.dataset.lang;store.set('fr-lang',S.lang);renderAll();
 });
+// one small level menu instead of a row of buttons
+const levelPick=(id,opts,on)=>`<label class="lvsel">${L('المستوى','Level')}<select id="${id}">${opts.map(([k,t])=>`<option value="${k}"${k===on?' selected':''}>${t}</option>`).join('')}</select></label>`;
 // accent is chosen where you learn (Practice, test, tips), not in the header
 const accentPick=()=>`<div class="seg light" role="group" aria-label="${L('اللهجة','Accent')}"><span>${L('اللهجة:','Accent:')}</span><button data-pick-accent="us" aria-pressed="${S.accent==='us'}">${L('أمريكي','American')}</button><button data-pick-accent="uk" aria-pressed="${S.accent==='uk'}">${L('بريطاني','British')}</button></div>${voiceNote()}`;
 document.addEventListener('click',e=>{
@@ -2082,9 +2114,9 @@ function tasksFor(lv){const nu=typeof pmap!=='undefined'&&pmap&&nextUnit();retur
   ...(nu?[{k:'map',t:L('درس من خريطتك','A lesson from your map'),m:10,s:L('الجاي: ','Next: ')+`<a href="#path">${esc(unitTitle(nu))}</a>`}]:[]),
   {k:'anki',t:L('كلمات','Words'),m:10,s:L('راجع البطاقات وضيف ١٠ جداد. ','Review your cards and add 10 new ones. ')+`<a href="#words">${L('افتح الكلمات','Open Words')}</a>`},
   {k:'listen',t:L('استماع','Listening'),m:15,s:L('النهارده: ','Today: ')+resLink(pick('pod',lv))},
-  {k:'shadow',t:'Shadowing',m:5,s:L('قلّد ٥ جمل بصوتك. ','Repeat 5 sentences out loud. ')+`<a href="#speak">${L('افتح التدريب','Open Practice')}</a>`}, // taste-skill-ignore: the word Shadowing, not a CSS shadow
+  {k:'shadow',t:'Shadowing',m:5,s:L('قلّد ٥ جمل بصوتك. ','Repeat 5 sentences out loud. ')+`<a href="#speak" data-sp="repeat">${L('افتح التدريب','Open Practice')}</a>`}, // taste-skill-ignore: the word Shadowing, not a CSS shadow
   {k:'watch',t:lv<2?L('فيديو','Video'):L('مسلسل أو فيلم','Series or film'),m:10,s:lv<2?resLink(pick('yt',lv)):L('مشهد بترجمة إنجليزي: ','A scene with English subtitles: ')+`<a href="#watch/random">${L('اختارلي حاجة على مستوايا','pick one at my level')}</a> · <a href="#watch/link">${L('أو حط لينك','or paste a link')}</a>`},
-  {k:'speak',t:L('كلام وودن','Speaking & ear'),m:10,s:L('اتكلم دقيقة، واعمل إملاء ٥ جمل وجولة "ودنك". ','Talk for a minute, then 5 dictations and one Ear round. ')+`<a href="#speak">${L('افتح التدريب','Open Practice')}</a>`},
+  {k:'speak',t:L('كلام وودن','Speaking & ear'),m:10,s:L('اتكلم دقيقة، واعمل إملاء ٥ جمل وجولة "ودنك". ','Talk for a minute, then 5 dictations and one Ear round. ')+`<a href="#speak" data-sp="${day.c.talk?'dict':'free'}">${L('افتح التدريب','Open Practice')}</a>`},
   {k:'read',t:L('قراية','Reading'),m:10,s:(()=>{const b=bookFor(lastBook()||recBook()[0]);return L('٥ دقايق قراية من ','5 minutes of reading in ')+`<a href="#read/${b[0]}" class="en" dir="ltr">${esc(b[1])}</a>`+L(' هنا في الموقع',' here on the site')})()},
 ]}
 // the daily plan: day n stays (with its progress) until every task is done; a missed day is carried, never dropped
@@ -2111,32 +2143,25 @@ function progress(key,n=1){
 console.assert(!TASK_RULE.read({pages:40,chapters:2})&&TASK_RULE.read({readsec:300})&&TASK_RULE.speak({talk:1,dict:3})&&!TASK_RULE.speak({talk:1,dict:2})&&TASK_RULE.anki({cards:10}),'task rules');
 let fullDays=store.get('fr-days',[]);
 const tick='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+// the task title opens the first thing its text links to
+const taskLink=t=>t.s.includes('<a ')?t.s.match(/<a [^>]*>/)[0].replace(/ class="en" dir="ltr"/,'')+t.t+'</a>':t.t;
+// the two longer plans live in Practice; Today shows one only after it was started
+const plansHTML=started=>(started&&!fl?'':`<a class="ie-entry fl" href="#fluent"><b>12W</b><span><strong>${fl?L(`خطة الطلاقة: اليوم ${flDay()+1} من ${FL_DAYS}`,`Fluency plan: day ${flDay()+1} of ${FL_DAYS}`):L('اتكلم إنجليزي بطلاقة في ١٢ أسبوع','Speak fluently in 12 weeks')}</strong><small>${fl?tx(flWeek(flDay())):L('٢٠ دقيقة كلام في اليوم','20 minutes of speaking a day')}</small></span></a>`)+(started&&!(ie&&ie.diag)?'':`<a class="ie-entry" href="#ielts"><b>IELTS</b><span><strong>${ie&&ie.diag?L(`خطة IELTS: اليوم ${ieDay()+1}`,`IELTS plan: day ${ieDay()+1}`):L('جهّز نفسك لامتحان IELTS','Get ready for IELTS')}</strong><small>${ie&&ie.diag?L(`مستواك ${fmtB(ieOverall(Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]))))} · هدفك ${fmtB(ie.target)}`,`Level ${fmtB(ieOverall(Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]))))} · target ${fmtB(ie.target)}`):L('اختبار، خطة يومية، واختبار نهائي','A test, a daily plan and a final test')}</small></span></a>`);
 function renderToday(){
-  const lv=currentStage(),s=STAGES[lv],done=stageDone(lv),nextJ=s.c.findIndex((_,j)=>!checks[lv+'-'+j]);
+  const lv=currentStage();
   rollDay();const T=tasksFor(lv),n=T.filter(t=>day.done[t.k]).length,ks=T.map(t=>t.k);
   if((day.ks||[]).join()!==ks.join()){day.ks=ks;store.set('fr-day',day)}
   const late=day.from&&day.from!==today(),wd=late?new Date(day.from+'T12:00').toLocaleDateString(S.lang==='ar'?'ar-EG':S.lang==='en'?'en-GB':S.lang,{weekday:'long'}):'';
   const v=$('v-today');
   const nextK=(T.find(t=>!day.done[t.k])||{}).k;
   v.innerHTML=`<div class="today-grid"><div class="stack">
-   ${greetHTML(streakFrom(fullDays,today()))}
+   ${greetHTML()}
    ${place||store.get('fr-lastTest',null)?'':`<div class="cta"><div><strong>${savedTest()?L('كمّل اختبارك من مكانك','Continue your test'):L('اعرف مستواك الحقيقي الأول','Find your real level first')}</strong><p>${L('اختبار تحديد مستوى من ٦ أجزاء في حوالي ٣٠ دقيقة، وبعده هتبدأ من المرحلة الصح.','A 6-part placement test, about 30 minutes. Then you start at the right stage.')}</p></div><a class="btn" href="#test">${L('ابدأ الاختبار','Start the test')}</a></div>`}
    ${late&&n<T.length?`<div class="carry">${mascot('think',54)}<p><b>${L(`لسه مخلصتش مهام يوم ${wd}`,`${wd}'s tasks are not finished yet`)}</b><span>${L('خلصهم الأول، وبعدها يفتحلك اليوم اللي بعده. اللي عملته قبل كده محفوظ.','Finish them first and the next day opens. What you already did is kept.')}</span></p></div>`:''}
    <div class="plan-card"><div class="sec-head"><h2>${L(`خطتك · يوم ${day.n||1}`,`Your plan · day ${day.n||1}`)}</h2><small>${n===T.length?L('خلصت النهارده','All done today'):L(`${n} من ${T.length} · بتتعلّم لوحدها لما تخلصها`,`${n} of ${T.length} · they tick themselves when you finish`)}</small></div>
    <div class="plan-bar"><i style="width:${n/T.length*100}%"></i></div>
-   <ul class="tasks" id="tasks">${T.map(t=>`<li class="task ${day.done[t.k]?'done':t.k===nextK?'next':''}"><span class="tick" role="img" aria-label="${day.done[t.k]?L('خلصت','Done'):L('لسه','Not yet')}">${tick}</span><span><span class="t-title" data-now="${L('ابدأ هنا','Start here')}">${t.t}</span><span class="t-sub">${t.s}</span>${day.done[t.k]?'':(()=>{const [ck,g]=TASK_GOAL[t.k],v=Math.min(day.c[ck]||0,g),sec=ck==='listen'||ck==='watch'||ck==='readsec';return `<span class="t-prog"><i style="width:${v/g*100}%"></i></span><span class="t-num en">${sec?Math.floor(v/60)+'/'+g/60+' min':v+'/'+g}</span>`})()}</span><span class="mins en">${t.m}m</span></li>`).join('')}</ul></div>
-   </div><div class="stack">
-   <div class="panel now">
-     <div class="lvl"><span class="badge en">${LV[lv]}</span><div><h2 class="st">${L('مرحلتك','Your stage')}</h2><p class="muted"><strong>${tx(s.n)}</strong></p></div></div>
-     <p>${tx(s.g)}</p>
-     <div class="line"><i style="width:${done/s.c.length*100}%"></i></div>
-     <p class="muted" style="font-size:14px">${L(`${done} من ${s.c.length} اتعملت · المدة المتوقعة ${tx(s.d)}`,`${done} of ${s.c.length} done · expected ${tx(s.d)}`)}${place?` · <a href="#test">${L('اعيد الاختبار','Retake the test')}</a>`:''}</p>
-     ${nextJ>=0?`<div class="next"><b>${L('الجاية:','Next:')}</b><span>${tx(s.c[nextJ])}</span></div>`:''}
-     <a class="btn big continue" href="#path">${L('كمّل المسار','Continue your route')}</a>
-   </div>
-   <a class="ie-entry fl" href="#fluent"><b>12W</b><span><strong>${fl?L(`خطة الطلاقة: اليوم ${flDay()+1} من ${FL_DAYS}`,`Fluency plan: day ${flDay()+1} of ${FL_DAYS}`):L('اتكلم إنجليزي بطلاقة في ١٢ أسبوع','Speak fluently in 12 weeks')}</strong><small>${fl?tx(flWeek(flDay())):L('٢٠ دقيقة كلام في اليوم','20 minutes of speaking a day')}</small></span></a>
-   <a class="ie-entry" href="#ielts"><b>IELTS</b><span><strong>${ie&&ie.diag?L(`خطة IELTS: اليوم ${ieDay()+1}`,`IELTS plan: day ${ieDay()+1}`):L('جهّز نفسك لامتحان IELTS','Get ready for IELTS')}</strong><small>${ie&&ie.diag?L(`مستواك ${fmtB(ieOverall(Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]))))} · هدفك ${fmtB(ie.target)}`,`Level ${fmtB(ieOverall(Object.fromEntries(IE_SK.map(s=>[s,ieNow(s)]))))} · target ${fmtB(ie.target)}`):L('اختبار، خطة يومية، واختبار نهائي','A test, a daily plan and a final test')}</small></span></a>
-   </div></div>`;
+   <ul class="tasks" id="tasks">${T.map(t=>`<li class="task ${day.done[t.k]?'done':t.k===nextK?'next':''}"><span class="tick" role="img" aria-label="${day.done[t.k]?L('خلصت','Done'):L('لسه','Not yet')}">${tick}</span><span><span class="t-title" data-now="${L('ابدأ هنا','Start here')}">${day.done[t.k]?t.t:taskLink(t)}</span><span class="t-sub">${t.s}</span>${day.done[t.k]?'':(()=>{const [ck,g]=TASK_GOAL[t.k],v=Math.min(day.c[ck]||0,g),sec=ck==='listen'||ck==='watch'||ck==='readsec';return `<span class="t-prog"><i style="width:${v/g*100}%"></i></span><span class="t-num en">${sec?Math.floor(v/60)+'/'+g/60+' '+L('د','min'):v+'/'+g}</span>`})()}</span><span class="mins">${t.m} ${L('د','min')}</span></li>`).join('')}</ul></div>
+   </div>${fl||ie&&ie.diag?`<div class="stack">${plansHTML(true)}</div>`:''}</div>`;
   v.querySelectorAll('.today-grid>.stack').forEach(stagger);
 }
 
@@ -2145,7 +2170,7 @@ function renderToday(){
    ========================================================= */
 function renderPath(){
   const open=[...document.querySelectorAll('#stages details')].map(d=>d.open),cur=currentStage();
-  $('v-path').innerHTML=(pmap?mapHTML():`<div class="sec-head"><h1 class="st">${L('خريطتك','Your map')}</h1></div><div class="cta" style="margin-bottom:18px"><div><strong>${L('اعمل الاختبار عشان نعملك خريطتك','Take the test to get your map')}</strong><p>${L('خريطة دروس على قد مستواك ونقاط ضعفك: قواعد وكلمات واستماع وكلام ونطق وقراية وكتابة.','A lesson map for your level and weak spots: grammar, words, listening, speaking, pronunciation, reading and writing.')}</p></div><a class="btn" href="#test">${L('ابدأ الاختبار','Take the test')}</a></div>`)+`<div class="sec-head" style="margin-top:34px"><h2>${L('المراحل السبعة','The seven stages')}</h2><small>${place?L(`حددت مستواك ${LV[place.level]} بالاختبار`,`Placed at ${LV[place.level]} by the test`):`<a href="#test">${L('اعرف مستواك بالاختبار','Find your level with the test')}</a>`}</small></div>
+  $('v-path').innerHTML=(pmap?mapHTML():`<div class="sec-head"><h1 class="st">${L('خريطتك','Your map')}</h1></div><div class="cta" style="margin-bottom:18px"><div><strong>${L('اعمل الاختبار عشان نعملك خريطتك','Take the test to get your map')}</strong><p>${L('خريطة دروس على قد مستواك ونقاط ضعفك: قواعد وكلمات واستماع وكلام ونطق وقراية وكتابة.','A lesson map for your level and weak spots: grammar, words, listening, speaking, pronunciation, reading and writing.')}</p></div><a class="btn" href="#test">${L('ابدأ الاختبار','Take the test')}</a></div>`)+`<details class="stages-box" ${$('v-path').querySelector('.stages-box')?.open?'open':''}><summary>${L('المراحل السبعة','The seven stages')}</summary>
    <div class="stages" id="stages">${STAGES.map((s,i)=>{
     const n=stageDone(i),full=n===s.c.length,picks=Object.keys(TYPES).map(t=>forLevel(t,i)[0]).filter(Boolean);
     return `<details class="stage ${full?'done':''} ${i===cur?'current':''}" ${(open.length?open[i]:i===cur)?'open':''}>
@@ -2157,7 +2182,7 @@ function renderPath(){
         <div><p class="label">${L('ابدأ بدول','Start with these')}</p><div class="picks">${picks.map(r=>itemHTML(r)).join('')}</div></div>
         <a class="more" href="#more" data-lv="${i}">${L(`كل مصادر ${LV[i]} ←`,`All ${LV[i]} resources →`)}</a>
       </div></details>`}).join('')}</div>
-   <p class="honest" style="margin-top:16px">${L('بصراحة: النطق ١٠٠٪ زي اللي اتولد في أمريكا أو إنجلترا صعب جدًا على أي حد كبير. الهدف الحقيقي إنك تتكلم بسرعة وطبيعي من غير ما تترجم في دماغك، وده محتاج ساعة لساعتين كل يوم لمدة سنة ونص لسنتين.','Honestly: a perfect native accent is very hard for any adult. The real goal is to speak fast and naturally without translating in your head. That takes one to two hours a day for about 18 to 24 months.')}</p>`;
+   <p class="honest" style="margin-top:16px">${L('بصراحة: النطق ١٠٠٪ زي اللي اتولد في أمريكا أو إنجلترا صعب جدًا على أي حد كبير. الهدف الحقيقي إنك تتكلم بسرعة وطبيعي من غير ما تترجم في دماغك، وده محتاج ساعة لساعتين كل يوم لمدة سنة ونص لسنتين.','Honestly: a perfect native accent is very hard for any adult. The real goal is to speak fast and naturally without translating in your head. That takes one to two hours a day for about 18 to 24 months.')}</p></details>`;
   if(pmap)requestAnimationFrame(drawMapPath);
 }
 $('v-path').addEventListener('change',e=>{
@@ -2165,7 +2190,7 @@ $('v-path').addEventListener('change',e=>{
   checks[k]=e.target.checked;store.set('fr-checks',checks);
   renderPath();renderShell();renderToday();$('c'+k)?.focus();
 });
-$('v-path').addEventListener('click',e=>{const n=e.target.closest('.mnode');if(n){openSheet(n.dataset.unit);return}const a=e.target.closest('[data-lv]');if(a){fLv=+a.dataset.lv;moreTab='lib';renderMore()}});
+$('v-path').addEventListener('click',e=>{if(e.target.closest('[data-mapall]')){mapAll=!mapAll;renderPath();scrollTo({top:0});return}const n=e.target.closest('.mnode');if(n){openSheet(n.dataset.unit);return}const a=e.target.closest('[data-lv]');if(a){fLv=+a.dataset.lv;moreTab='lib';renderMore()}});
 
 /* =========================================================
    words (Leitner flashcards)
@@ -2181,7 +2206,7 @@ function dueCards(c){const now=Date.now(),pool=allCards().filter(x=>c==='all'||x
 function renderWords(){
   const pool=allCards().filter(c=>cat==='all'||c[0]===cat),due=dueCards(cat),learned=pool.filter(c=>(srs[c[1]]?.box||0)>=3).length;
   if(!cur||!due.includes(cur))cur=due[Math.floor(Math.random()*due.length)]||null;
-  $('v-words').innerHTML=`<div class="sec-head"><h1 class="st">${L('كلمات بيقولها الـ native كل يوم','Words natives use every day')}</h1><small>${L(`${due.length} للمراجعة · ${learned}/${pool.length} اتحفظت`,`${due.length} to review · ${learned}/${pool.length} learned`)}</small></div>
+  $('v-words').innerHTML=`<div class="sec-head"><h1 class="st">${L('الكلمات','Words')}</h1><small>${L(`${due.length} للمراجعة · ${learned}/${pool.length} اتحفظت`,`${due.length} to review · ${learned}/${pool.length} learned`)}</small></div>
    <div class="chips">${Object.entries(CATS).filter(([k])=>k!=='my'||myWords.length).map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${tx(v)}</button>`).join('')}</div>
    ${cur?`<div class="flip" id="flip"><div class="flip-in">
       <div class="face"><span class="kind">${tx(CATS[cur[0]])}${cur[5]!=null?` · <span class="en">${LV[cur[5]]}</span>`:''}</span><p class="word en" dir="ltr"><span>${esc(cur[1])}</span></p><p class="ex" dir="ltr">${esc(cur[3])}</p><p class="muted">${L('قول الجملة بصوت عالي وخمّن المعنى','Say the sentence out loud and guess the meaning')}</p></div>
@@ -2204,9 +2229,9 @@ let sp={mode:'repeat',lv:null,idx:0,rec:null,heard:'',result:null,err:'',prompt:
 function speakLevel(){return sp.lv??Math.min(currentStage(),5)}
 function renderSpeak(){
   const lv=speakLevel(),v=$('v-speak');
-  const head=`<div class="sec-head"><h1 class="st">${L('تدريب','Practice')}</h1>${accentPick()}</div>
+  const head=`<div class="sec-head"><h1 class="st">${L('تدريب','Practice')}</h1></div>
    <div class="tabs">${[['repeat','قلّد','Repeat'],['free','اتكلم','Talk'],['write','اكتب','Write'],['dict','إملاء','Dictation'],['ear','ودنك','Ear']].map(([k,a,e])=>`<button data-mode="${k}" aria-pressed="${sp.mode===k}">${L(a,e)}</button>`).join('')}</div>
-   ${sp.mode==='ear'?'':`<div class="chips">${LV.slice(0,6).map((l,i)=>`<button class="chip en" data-slv="${i}" aria-pressed="${i===lv}">${l}</button>`).join('')}</div>`}`;
+   <div class="toolrow">${sp.mode==='ear'?'':levelPick('spLv',LV.slice(0,6).map((l,i)=>[i,l]),lv)}${accentPick()}</div>`;
   const noSR=!SR?`<p class="note">${L('المتصفح ده مش بيدعم التعرّف على الصوت. استخدم Chrome أو Edge على الكمبيوتر أو الموبايل.','This browser does not support speech recognition. Use Chrome or Edge on desktop or Android.')}</p>`:'';
   const err=sp.err?`<p class="note">${esc(sp.err)}</p>`:'';
   if(sp.mode==='repeat'){
@@ -2225,7 +2250,7 @@ function renderSpeak(){
       ${noSR}${err}
       <div class="row"><button class="btn ghost" id="again2">${L('تاني','Try again')}</button><button class="btn" id="nextSent">${L('الجملة الجاية','Next sentence')}</button></div>
      </div>
-     <p class="muted" style="font-size:13px;margin-top:10px">${L('النسبة دي بتقيس هل المايك فهم كل كلمة قلتها، مش بتقيس اللهجة بالظبط.','The score shows whether each word was understood. It does not grade your accent exactly.')}</p>`;
+     <p class="muted" style="font-size:13px;margin-top:10px" ${pct===null?'hidden':''}>${L('النسبة دي بتقيس هل المايك فهم كل كلمة قلتها، مش بتقيس اللهجة بالظبط.','The score shows whether each word was understood. It does not grade your accent exactly.')}</p>`;
   }else if(sp.mode==='free'){
     const prompt=PROMPTS[lv][sp.prompt%PROMPTS[lv].length];
     const w=toWords(sp.heard),mins=Math.max(sp.secs,1)/60,uniq=new Set(w).size;
@@ -2291,10 +2316,10 @@ const EAR=[['pin','bin'],['pea','bee'],['park','bark'],['very','berry'],['fan','
 const EAR_ROUND=10;
 function newEar(){const p=shuffle(EAR)[0];return {pair:p,word:p[Math.random()<.5?0:1],picked:null,n:sp.ear?.n>=EAR_ROUND?0:(sp.ear?.n||0),right:sp.ear?.n>=EAR_ROUND?0:(sp.ear?.right||0)}}
 function stopRec(){if(sp.rec){try{sp.rec.stop()}catch(e){}}}
+$('v-speak').addEventListener('change',e=>{if(e.target.id!=='spLv')return;stopRec();sp={...sp,lv:+e.target.value,idx:0,prompt:0,heard:'',result:null,err:'',secs:0,dIdx:0,dTyped:'',dCheck:false};renderSpeak();$('spLv').focus()});
 $('v-speak').addEventListener('click',e=>{
-  const m=e.target.closest('[data-mode]'),lv=e.target.closest('[data-slv]');
+  const m=e.target.closest('[data-mode]');
   if(m){stopRec();sp={...sp,mode:m.dataset.mode,heard:'',result:null,err:'',secs:0,dTyped:'',dCheck:false};renderSpeak();return}
-  if(lv){stopRec();sp={...sp,lv:+lv.dataset.slv,idx:0,prompt:0,heard:'',result:null,err:'',secs:0,dIdx:0,dTyped:'',dCheck:false};renderSpeak();return}
   const id=e.target.closest('button')?.id;
   // dictation
   const dTarget=()=>{const p=dictPool(speakLevel());return p[sp.dIdx%p.length]};
@@ -2341,8 +2366,8 @@ function renderMore(){
   if(moreTab==='lib'){
     const inSite=READS.map(b=>['book',b[1],b[3],b[4],'اقراه هنا في الموقع · '+b[5],'Read it here on the site · '+b[6],'#read/'+b[0]]);
     const list=inSite.concat(RES.filter(r=>!link(r).startsWith('#read'))).filter(r=>(fType==='all'||r[0]===fType)&&(fLv<0||(r[2]<=fLv&&fLv<=r[3])));
-    v.innerHTML=tabs+`<div class="sec-head"><h1 class="st">${L('المكتبة','Library')}</h1><small>${L(`${list.length} مصدر`,`${list.length} resources`)}</small></div>
-     <div class="chips">${[[-1,L('كل المستويات','All levels')],...LV.map((l,i)=>[i,l])].map(([k,t])=>`<button class="chip" data-l="${k}" aria-pressed="${k===fLv}">${t}</button>`).join('')}</div>
+    v.innerHTML=`<div class="sec-head"><h1 class="st">${L('المكتبة','Library')}</h1><small>${L(`${list.length} مصدر`,`${list.length} resources`)}</small></div>${tabs}
+     <div class="toolrow">${levelPick('libLv',[[-1,L('كل المستويات','All levels')],...LV.map((l,i)=>[i,l])],fLv)}</div>
      <div class="chips">${[['all',L('الكل','All')],...Object.entries(TYPES).map(([k,p])=>[k,tx(p)])].map(([k,t])=>`<button class="chip" data-t="${k}" aria-pressed="${k===fType}">${t}</button>`).join('')}</div>
      ${fType==='book'?`<a class="cta" href="#read" style="text-decoration:none;color:inherit"><div><strong>${L('اقرا ١٢ كتاب كامل جوه الموقع','Read 12 whole books inside the site')}</strong><p>${L('دوس على أي كلمة تسمعها وتعرف معناها وتحفظها في بطاقاتك.','Tap any word to hear it, see its meaning and save it to your cards.')}</p></div><span class="btn">${L('افتح الكتب','Open the books')}</span></a>`:''}
      <div class="list" id="libList">${list.map(r=>itemHTML(r,true)).join('')||`<p class="muted">${L('مفيش حاجة بالاختيار ده.','Nothing matches.')}</p>`}</div>`;
@@ -2354,9 +2379,9 @@ function renderMore(){
       [L('سجّل صوتك','Record yourself'),L('دقيقة كل أسبوع، واسمع القديم. هتلاقي أخطاءك بنفسك.','One minute a week. Compare with old recordings and spot your own mistakes.')],
       [L('فكّر بالإنجليزي','Think in English'),L('اوصف اللي بتعمله في دماغك: "I\'m making coffee".','Narrate in your head: "I\'m making coffee". This removes translation.')],
       [L('اختار لهجة واحدة','Pick one accent'),L('أمريكي أو بريطاني، والتزم بيها في الاستماع والتقليد.','American or British, and stay with it while listening and shadowing.')]];
-    v.innerHTML=tabs+`<div class="sec-head"><h1 class="st">${L('الطرق اللي بتفرق فعلًا','What actually works')}</h1></div>
+    v.innerHTML=`<div class="sec-head"><h1 class="st">${L('الطرق اللي بتفرق فعلًا','What actually works')}</h1></div>${tabs}
      <div class="methods">${M.map(([a,b])=>`<div class="panel"><strong>${a}</strong><p>${b}</p></div>`).join('')}</div>
-     <div class="sec-head"><h2>${L('أصوات بتتعب العرب','Sounds Arabic speakers find hard')}</h2><small>${L('دوس واسمع، وبعدين قولها','Tap, listen, then say it')}</small></div>
+     <div class="sec-head"><h2>${L('أصوات سهل تتلخبط','Sounds that are easy to mix up')}</h2><small>${L('دوس واسمع، وبعدين قولها','Tap, listen, then say it')}</small></div>
      <div class="pairs">${PAIRS.map(w=>`<span class="pair"><button class="en" data-say="${w}">${w}</button><button data-say="${w}" data-slow="1">${L('بطيء','slow')}</button></span>`).join('')}</div>
      <div class="sec-head"><h2>${L('أمريكي ولا بريطاني؟','American or British?')}</h2><small>${L('دوس على الكلمة تسمعها باللهجة بتاعتها','Tap a word to hear it in its accent')}</small></div>
      <div class="tablewrap"><table><thead><tr><th>🇺🇸 US</th><th>🇬🇧 UK</th><th>${L('المعنى','Meaning')}</th></tr></thead><tbody>${USUK.map(([u,k,a])=>`<tr><td><button data-say="${u}" data-accent="us">${u}</button></td><td><button data-say="${k}" data-accent="uk">${k}</button></td><td>${a}</td></tr>`).join('')}</tbody></table></div>
@@ -2364,10 +2389,11 @@ function renderMore(){
   }
 }
 $('v-more').addEventListener('click',e=>{
-  const t=e.target.closest('[data-t]'),l=e.target.closest('[data-l]'),mt=e.target.closest('[data-mt]');
-  if(mt)moreTab=mt.dataset.mt;else if(t)fType=t.dataset.t;else if(l){fLv=+l.dataset.l;store.set('fr-lv',fLv)}else return;
+  const t=e.target.closest('[data-t]'),mt=e.target.closest('[data-mt]');
+  if(mt)moreTab=mt.dataset.mt;else if(t)fType=t.dataset.t;else return;
   renderMore();
 });
+$('v-more').addEventListener('change',e=>{if(e.target.id!=='libLv')return;fLv=+e.target.value;store.set('fr-lv',fLv);renderMore();$('libLv').focus()});
 
 /* =========================================================
    talking characters
@@ -2973,10 +2999,13 @@ function examResult(w,L_){
   renderPath();
 }
 const nextUnit=()=>mapUnits().find(u=>u.id&&!mapDone[u.id]);
+let mapAll=false;
 function mapHTML(){
   const all=mapUnits(),units=all.filter(u=>u.id),done=units.filter(u=>mapDone[u.id]).length,nx=nextUnit();
   const xs=[0,70,105,70,0,-70,-105,-70];let k=0;
-  const rows=all.map(u=>{
+  // chapters start at a unit with .chapter; show the one that holds the next lesson
+  const from=all.reduce((a,u,i)=>u.chapter!==undefined&&i<=all.indexOf(nx)?i:a,0),to=all.findIndex((u,i)=>i>from&&u.chapter!==undefined),part=mapAll||!nx?all:all.slice(from,to<0?undefined:to);
+  const rows=part.map(u=>{
     if(u.chapter!==undefined)return `<div class="mchap">${u.chapter==='boost'?L('تقوية نقاط ضعفك','Boost your weak spots'):`<b class="en">${LV[u.chapter]}</b> ${tx(STAGES[u.chapter].n)}`}</div>`;
     const s=SKILLS[u.type],isDone=!!mapDone[u.id],isNext=nx&&nx.id===u.id,x=xs[k++%xs.length];
     return `<div class="mrow"><button class="mnode${isDone?' done':''}${isNext?' next':''}${u.type==='exam'?' exam'+(examOpen(u.lvl)?'':' lock'):''}" data-unit="${u.id}" style="--x:${x}px;--c:${s.c}" aria-label="${esc(unitTitle(u))}">
@@ -2985,11 +3014,9 @@ function mapHTML(){
       ${isNext?`<span class="guide ${x>0?'l':'r'}">${charSVG('Emma')}<em>${L('ابدأ من هنا','Start here')}</em></span>`:''}</button></div>`;
   }).join('');
   return `<div class="sec-head"><h1 class="st">${L('خريطتك','Your map')}</h1><small class="en">${done} / ${units.length}</small></div>
-   <div class="panel maphead"><span class="badge en">${LV[pmap.level]}</span><div><p>${L('الخريطة دي اتعملت من نتيجة اختبارك، وبتمشي معاك من مستواك لحد C2.','Built from your test result, from your level up to C2.')}</p>
-   ${pmap.weak.length?`<p class="muted">${L('هنركّز الأول على: ','We focus first on: ')}${pmap.weak.map(w=>`<span class="skchip" style="--c:${SKILLS[w].c}">${tx(SKILLS[w].n)}</span>`).join(' ')}</p>`:`<p class="muted">${L('مستواك متوازن في كل المهارات.','Your skills are balanced.')}</p>`}</div></div>
-   <div class="line" style="margin:12px 0 4px"><i style="width:${done/units.length*100}%"></i></div>
-   ${place&&place.level>0?`<div class="passed">${LV.slice(0,place.level).map(l=>`<span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b class="en">${l}</b></span>`).join('')}<small>${place.self?L('عدّيتهم لأنك اخترت مستواك','Passed: you chose your level'):L('عدّيتهم بالاختبار','Passed by your test')}</small></div>`:''}
-   <div class="map" id="map"><svg class="mpath" aria-hidden="true"><path id="mpathLine"/></svg>${rows}</div>`;
+   ${pmap.weak.length?`<div class="panel maphead"><p>${L('هنركّز الأول على: ','We focus first on: ')}${pmap.weak.map(w=>`<span class="skchip" style="--c:${SKILLS[w].c}">${tx(SKILLS[w].n)}</span>`).join(' ')}</p></div>`:''}
+   <div class="map" id="map"><svg class="mpath" aria-hidden="true"><path id="mpathLine"/></svg>${rows}</div>
+   <div class="map-more">${nx?`<button class="btn ghost" data-mapall>${mapAll?L('اعرض مستوايا بس','Show my level only'):L('اعرض المسار كله','Show the whole route')}</button>`:''}<a class="btn ghost" href="#test">${L('اعيد الاختبار','Retake the test')}</a></div>`;
 }
 function drawMapPath(){
   const box=$('map');if(!box)return;const r0=box.getBoundingClientRect();
@@ -3002,7 +3029,8 @@ function drawMapPath(){
 }
 addEventListener('resize',()=>{if(curView()==='path')drawMapPath()});
 // a daily task opens wherever you tap it
-$('v-today').addEventListener('click',e=>{const t=e.target.closest('.task');if(t&&!e.target.closest('a'))t.querySelector('.t-sub a')?.click()});
+$('v-today').addEventListener('click',e=>{const t=e.target.closest('.task');if(t&&!e.target.closest('a'))t.querySelector('a')?.click();
+  const m=e.target.closest('[data-sp]');if(m){sp.mode=m.dataset.sp;sp.heard='';sp.result=null}});
 
 /* lesson sheet */
 function goPractice(mode,lv){sp={...sp,mode,lv,heard:'',result:null,err:'',dIdx:0,dTyped:'',dCheck:false,ear:null};closeSheet();location.hash='speak'}
@@ -3087,7 +3115,7 @@ function renderHome(){
         <h1 id="lpH" ${rv(0)}>${L('اتكلم إنجليزي <em>من غير ما تترجم</em>','Speak English <em>without translating</em>')}</h1>
         <p class="lp-sub" ${rv(1)}>${L('مسار مجاني من A1 للطلاقة: اختبار دقيق يحدد مستواك، وبعدين كل يوم كلام بالمايك وإملاء وتدريب ودن مع شخصيات بتتكلم.','A free route from A1 to fluent: a precise test finds your level, then every day you speak with the mic, take dictation and train your ear with talking characters.')}</p>
         <div class="lp-cta-row" ${rv(2)}>${hasProgress()?`<a class="btn big" href="#today">${L('كمّل من مكانك','Continue where you left off')}</a><a class="btn big ghost" href="#test">${L('اعرف مستواك','Find your level')}</a>`:`<a class="btn big" href="#test">${L('اعرف مستواك','Find your level')}</a><a class="btn big ghost" href="#today">${L('ابدأ من الصفر','Start from zero')}</a>`}</div>
-        <div class="lp-trust" ${rv(3)}><span><i></i>${L('ببلاش','Free')}</span><span><i></i>${L('عربي وإنجليزي','Arabic & English')}</span><span><i></i>${L('أمريكي أو بريطاني','American or British')}</span></div>
+        <div class="lp-trust" ${rv(3)}><span><i></i>${L('ببلاش','Free')}</span><span><i></i>${L('١٧ لغة','17 languages')}</span><span><i></i>${L('أمريكي أو بريطاني','American or British')}</span></div>
       </div>
       <div class="lp-stage" ${rv(2)}>
         <div class="lp-chips" aria-hidden="true"><b style="top:-14px;inset-inline-start:12%">A1</b><b style="top:-14px;inset-inline-end:14%">B2</b><b style="bottom:22%;inset-inline-end:-12px">C1</b><b style="bottom:34%;inset-inline-start:-12px">B1</b></div>
@@ -3106,7 +3134,7 @@ function renderHome(){
         <div class="feat" ${rv(0)}><span class="spot">${SPOT.test}</span><h3>${L('اختبار مستوى دقيق','A precise level test')}</h3><p>${L('٦ أجزاء بتتكيّف على إجاباتك، وتطلعلك مستواك في كل مهارة.','Six adaptive parts with a score for every skill.')}</p><div class="demo">B1 → <b>B2</b></div></div>
         <div class="feat" ${rv(1)}><span class="spot">${SPOT.mic}</span><h3>${L('اتكلم بالمايك','Speak with the mic')}</h3><p>${L('قول الجملة وشوف كل كلمة اتفهمت ولا لأ.','Say it and see which words came through.')}</p><div class="demo"><span class="hit">Nice to</span> <span class="miss">meat</span> <span class="hit">you</span></div></div>
         <div class="feat" ${rv(2)}><span class="spot">${SPOT.dict}</span><h3>${L('إملاء','Dictation')}</h3><p>${L('اسمع واكتب. بيدرّب ودنك تمسك كل كلمة.','Hear it, type it, catch every word.')}</p><div class="demo">I've been learning…</div></div>
-        <div class="feat" ${rv(3)}><span class="spot">${SPOT.ear}</span><h3>${L('درّب ودنك','Train your ear')}</h3><p>${L('ship ولا sheep؟ الأصوات اللي بتلخبط العرب.','ship or sheep? The sounds Arabic speakers mix up.')}</p><div class="demo">ship · sheep · very · berry</div></div>
+        <div class="feat" ${rv(3)}><span class="spot">${SPOT.ear}</span><h3>${L('درّب ودنك','Train your ear')}</h3><p>${L('ship ولا sheep؟ الأصوات اللي سهل تتلخبط.','ship or sheep? Sounds that are easy to mix up.')}</p><div class="demo">ship · sheep · very · berry</div></div>
       </div>
     </section>
 
@@ -3122,7 +3150,7 @@ function renderHome(){
       <p class="lead" ${rv(1)}>${L('٣ خطوات، وبعدها ساعة كل يوم.','Three steps, then about an hour a day.')}</p>
       <ol class="lp-steps">
         <li ${rv(0)}><b class="en">1</b><strong>${L('اعمل الاختبار','Take the test')}</strong><span>${L('حوالي ٣٠ دقيقة، وتعرف مستواك الحقيقي.','About 30 minutes to find your real level.')}</span></li>
-        <li ${rv(1)}><b class="en">2</b><strong>${L('اتبع روتين اليوم','Follow the daily routine')}</strong><span>${L('٦ مهام صغيرة: كلمات، استماع، كلام، إملاء، مسلسل، قراية.','Six small tasks: words, listening, speaking, dictation, a series, reading.')}</span></li>
+        <li ${rv(1)}><b class="en">2</b><strong>${L('اتبع روتين اليوم','Follow the daily routine')}</strong><span>${L('مهام صغيرة: كلمات واستماع وكلام وفيديو وقراية.','Small tasks: words, listening, speaking, video and reading.')}</span></li>
         <li ${rv(2)}><b class="en">3</b><strong>${L('اطلع المحطة الجاية','Move up a stop')}</strong><span>${L('لما تخلص حاجات المرحلة بتنتقل للي بعدها.','Finish a stage checklist and you move on.')}</span></li>
       </ol>
     </section>
@@ -3581,7 +3609,7 @@ setInterval(boboLife,200);
 document.addEventListener('click',e=>{const m=e.target.closest('.mascot');if(!m||!document.documentElement.classList.contains('motion'))return;m.classList.remove('i-tap');void m.offsetWidth;m.classList.add('i-tap');clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('i-tap'),950)});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-again]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();renderWatch()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='myLinkForm')return;e.preventDefault();myLink=$('myLinkIn').value.trim();store.set('fr-mylink',myLink);if(location.hash==='#watch/link')renderWatch();else location.hash='#watch/link'});
-const PARENT={read:h=>h.includes('/')?'#read':'#more',watch:()=>'#more',test:()=>'#today',settings:()=>'#today',ielts:h=>h.includes('/')?'#ielts':'#today',fluent:h=>h.includes('/')?'#fluent':'#today'};
+const PARENT={read:h=>h.includes('/')?'#read':'#more',watch:()=>'#more',test:()=>'#today',settings:()=>'#today',ielts:h=>h.includes('/')?'#ielts':'#speak',fluent:h=>h.includes('/')?'#fluent':'#speak'};
 function drawBackbar(v){const b=$('backbar');b.hidden=!PARENT[v];if(!b.hidden)$('backBtn').textContent=L('→ رجوع','← Back')}
 $('backBtn').addEventListener('click',()=>{const v=curView();if(navCount>0){navCount-=2;history.back()}else location.hash=PARENT[v](location.hash)});
 /* =========================================================
@@ -3671,27 +3699,21 @@ function addXP(n,{silent=false,mood='cheer',msg=''}={}){
   if(before<XP_GOAL&&xp.n>=XP_GOAL){coach(L(`خلصت هدف النهارده: ${XP_GOAL} نقطة! 🎉`,`Daily goal done: ${XP_GOAL} XP! 🎉`),'cheer',3800);confetti()}
   else if(!silent)coach(`<b class="en">+${n} XP</b> ${msg||tx(pickOne(CHEER))}`,mood);
   document.querySelectorAll('[data-xp]').forEach(c=>c.textContent=xp.n);document.querySelectorAll('[data-xpt]').forEach(c=>c.textContent=xp.t+' XP');
-  const ring=document.querySelector('.goal-ring');if(ring){ring.style.setProperty('--p',Math.min(1,xp.n/XP_GOAL)*100);ring.setAttribute('aria-valuenow',Math.min(xp.n,XP_GOAL))}
   const bar=document.querySelector('.xpbar');if(bar){bar.firstElementChild.style.width=Math.min(1,xp.n/XP_GOAL)*100+'%';bar.setAttribute('aria-valuenow',Math.min(xp.n,XP_GOAL))}
 }
 const oops=()=>coach(tx(pickOne(OOPS)),'oops');
 // greeting card on Today: Bobo, the daily goal ring and the streak
-function greetHTML(streak){
-  const p=Math.min(1,xp.n/XP_GOAL),hr=new Date().getHours(),all=(day.ks||[1,2,3,4,5,6]).length,done=Object.keys(day.done).length;
+function greetHTML(){
+  const p=xp.n/XP_GOAL,hr=new Date().getHours(),all=(day.ks||[1,2,3,4,5,6]).length,done=Object.keys(day.done).length;
   const hi=hr<12?L('صباح الخير!','Good morning!'):hr<18?L('أهلًا!','Hey there!'):L('مساء الخير!','Good evening!');
   const say=p>=1?L('خلصت هدف النهارده. أي حاجة زيادة بونص!','Daily goal done. Anything more is a bonus!'):xp.n?L(`فاضلك ${XP_GOAL-xp.n} نقطة على هدف النهارده.`,`${XP_GOAL-xp.n} XP to today's goal.`):L('يلا نبدأ؟ كل تمرين بيديك نقط.','Ready? Every exercise earns XP.');
   return `<section class="hero-day">
     <div class="hd-top"><div class="hd-t"><strong>${hi}</strong><p>${say}</p></div>
-      <div class="goal-ring" style="--p:${p*100}" role="progressbar" aria-label="${L('هدف النهارده','Daily goal')}" aria-valuemin="0" aria-valuemax="${XP_GOAL}" aria-valuenow="${Math.min(xp.n,XP_GOAL)}"><div><b class="en" data-xp>${xp.n}</b><span class="en" dir="ltr">/ ${XP_GOAL} XP</span></div></div></div>
+    </div>
     <div class="walk" style="--at:${Math.min(done,all-1)/(all-1)*100}%" aria-hidden="true"><u></u>${Array.from({length:all},(_,i)=>`<i class="${i<done?'on':i===done?'now':''}" style="--i:${i};--x:${i/(all-1)*100}%">${i<done?tick:i+1}</i>`).join('')}${mascot(p>=1||done>=all?'cheer':xp.n?'happy':'wave',innerWidth<760?70:92)}</div>
-      <div class="hd-stats">
-        <div><b class="en">🔥 ${streak}</b><span>${L('يوم ورا بعض','streak')}</span></div>
-        <div><b class="en">${done}/${all}</b><span>${L('مهام','tasks')}</span></div>
-        <div><b class="en" dir="ltr" data-xpt>${xp.t} XP</b><span>${L('المجموع','total')}</span></div>
-      </div>
     </section>`;
 }
-console.assert(mascot('cheer').includes('m-cheer')&&greetHTML(0).includes('goal-ring'),'mascot');
+console.assert(mascot('cheer').includes('m-cheer')&&greetHTML().includes('walk'),'mascot');
 /* =========================================================
    app mode, settings, sign-in screen, intro
    ========================================================= */
@@ -3720,8 +3742,7 @@ function renderSettings(){
    <div class="set-group"><h2>${L('الشكل','Look')}</h2>
     <div class="set-row"><span>${L('الوضع','Theme')}</span><div class="set-opts">${opt('theme','light',L('فاتح','Light'),th==='light')}${opt('theme','dark',L('غامق','Dark'),th==='dark')}${opt('theme','auto',L('زي الموبايل','Like my phone'),th==='auto')}</div></div>
     <div class="set-row"><span>${L('الخط','Font')}</span><div class="set-opts">${Object.entries(FONTS).map(([k,f])=>`<button data-set="font" data-v="${k}" aria-pressed="${ui.font===k}" style="font-family:${f[1].replace(/"/g,"'")},sans-serif">${f[0]}</button>`).join('')}</div></div>
-    <div class="set-row"><span>${L('حجم الكلام','Text size')}</span><div class="set-opts">${SIZES.map(([v,a,e])=>opt('size',v,L(a,e),+ui.size===v)).join('')}</div>
-      <p class="set-preview">${L('ده شكل الكلام في التطبيق. ','This is how text looks in the app. ')}<span class="en" dir="ltr">The quick brown fox jumps over the lazy dog.</span></p></div>
+    <div class="set-row"><span>${L('حجم الكلام','Text size')}</span><div class="set-opts">${SIZES.map(([v,a,e])=>opt('size',v,L(a,e),+ui.size===v)).join('')}</div></div>
     <div class="set-row"><span>${L('الحركة','Motion')}<small>${L('الأنيميشن والانتقالات','Animations and transitions')}</small></span><div class="set-opts">${opt('motion','1',L('شغالة','On'),motionPref())}${opt('motion','0',L('مقفولة','Off'),!motionPref())}</div></div>
    </div>
    <div class="set-group"><h2>${L('التعلم','Learning')}</h2>
@@ -4463,9 +4484,9 @@ function route(){
   markNav();gate();if(shown!==null)window.scrollTo(0,0);shown=v;
 }
 // each screen draws itself only while it is the one in view
-const DRAW={home:renderHome,today:renderToday,path:renderPath,speak:renderSpeak,words:renderWords,more:renderMore,test:renderTest,read:renderRead,watch:renderWatch,settings:renderSettings,ielts:renderIelts,fluent:renderFluent};
+const DRAW={home:renderHome,today:renderToday,path:renderPath,speak:()=>renderSpeak(),words:renderWords,more:renderMore,test:renderTest,read:renderRead,watch:renderWatch,settings:renderSettings,ielts:renderIelts,fluent:renderFluent};
 const onlyIf=(k,f)=>(...a)=>{if(curView()===k)return f(...a)};
-renderHome=onlyIf('home',renderHome);renderToday=onlyIf('today',renderToday);renderPath=onlyIf('path',renderPath);renderWords=onlyIf('words',renderWords);renderSpeak=onlyIf('speak',renderSpeak);renderMore=onlyIf('more',renderMore);renderTest=onlyIf('test',renderTest);renderRead=onlyIf('read',renderRead);renderWatch=onlyIf('watch',renderWatch);renderSettings=onlyIf('settings',renderSettings);renderIelts=onlyIf('ielts',renderIelts);renderFluent=onlyIf('fluent',renderFluent);
+renderHome=onlyIf('home',renderHome);renderToday=onlyIf('today',renderToday);renderPath=onlyIf('path',renderPath);renderWords=onlyIf('words',renderWords);renderSpeak=onlyIf('speak',(f=>()=>{f();$('v-speak').insertAdjacentHTML('beforeend',`<div class="extra"><h2>${L('خطط أطول','Longer plans')}</h2>${plansHTML()}</div>`)})(renderSpeak));renderMore=onlyIf('more',renderMore);renderTest=onlyIf('test',renderTest);renderRead=onlyIf('read',renderRead);renderWatch=onlyIf('watch',renderWatch);renderSettings=onlyIf('settings',renderSettings);renderIelts=onlyIf('ielts',renderIelts);renderFluent=onlyIf('fluent',renderFluent);
 function renderAll(){renderShell();route()}
 if(S.lang!=='ar'&&S.lang!=='en')loadLang(S.lang).then(()=>I18N.lang&&renderAll());
 window.addEventListener('hashchange',route);
