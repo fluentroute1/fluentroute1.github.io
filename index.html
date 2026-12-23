@@ -906,9 +906,10 @@ body{margin:0}
 }
 /* ===== v4: intro, sign-in screen, settings, app mode ===== */
 #intro{display:none}
-html.intro-on #intro{display:grid;position:fixed;inset:0;z-index:100;place-items:center;overflow:hidden;color:#fff;background:#0F1430;cursor:pointer;clip-path:circle(150vmax at 50% 50%)}
+html.intro-on #intro{display:grid;position:fixed;inset:0;z-index:100;place-items:center;overflow:hidden;color:#fff;background:#0F1430;cursor:pointer}
 html.intro-on body{overflow:hidden}
-#intro.out{clip-path:circle(0 at 50% 44%);pointer-events:none;transition:clip-path .55s cubic-bezier(.6,0,.8,.4)}
+#intro.out{pointer-events:none;animation:in-close .55s cubic-bezier(.5,0,.75,.6) both}
+@keyframes in-close{from{clip-path:circle(62vmax at 50% 44%)}to{clip-path:circle(0 at 50% 44%)}}
 .in-stage{width:min(92vw,860px,110vh);display:grid;justify-items:center;gap:clamp(10px,3vh,26px)}
 .in-map{width:100%;height:auto;overflow:visible}
 .in-road{fill:none;stroke:#232B5C;stroke-width:30;stroke-linecap:round}
