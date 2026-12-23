@@ -1694,7 +1694,7 @@
     },
     {
       "id": "arabic_site_name",
-      "label": "Arabic site name فلونت روت (also فلوينت روت) for Google: WebSite JSON-LD alternateName, Arabic title/description in functions/_middleware.js, Arabic landing text and footer",
+      "label": "Site name in local letters for Google (LOCAL_NAME in index.html and functions/_middleware.js): ar فلونت روت, ur, fa, ru, hi, zh-CN, ja, ko. Used in title, description, footer and WebSite JSON-LD alternateName; Latin-script languages keep Fluent Route",
       "file_type": "code",
       "source_file": "index.html"
     }

@@ -29,7 +29,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fluent Route","alternateName":["FluentRoute","Fluent Route English","فلونت روت","فلوينت روت"],"url":"https://fluent-route.com/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fluent Route","alternateName":["FluentRoute","Fluent Route English","فلونت روت","فلوينت روت","فلوئنٹ روٹ","فلوئنت روت","Флюент Роут","फ्लूएंट रूट","流利之路","フルーエントルート","플루언트 루트"],"url":"https://fluent-route.com/"}</script>
 <meta name="application-name" content="Fluent Route">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fluent Route","url":"https://fluent-route.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":["ar","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free English learning path from A1 to fluency: adaptive placement test, speaking practice with the microphone, dictation, pronunciation ear training, flashcards and a library of podcasts, series and books."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1541,6 +1541,8 @@ const pickLang=()=>{const q=urlLang(),ok=c=>LANGS.some(l=>l[0]===c);if(ok(q))ret
 // each language link is its own canonical, or Google folds every language into "/"
 {const q=urlLang();if(LANGS.some(l=>l[0]===q))document.querySelector('link[rel=canonical]').href=location.origin+'/?lang='+q}
 const S={lang:pickLang(),accent:store.get('fr-accent','us')};
+// the site name in the letters people search with; same list in functions/_middleware.js
+const LOCAL_NAME={ar:'فلونت روت',ur:'فلوئنٹ روٹ',fa:'فلوئنت روت',ru:'Флюент Роут',hi:'फ्लूएंट रूट','zh-CN':'流利之路',ja:'フルーエントルート',ko:'플루언트 루트'};
 let I18N={lang:null,d:{},p:[]};
 function trn(en){const d=I18N.d;if(d[en]!==undefined)return d[en];
   for(const [re,t] of I18N.p){const m=re.exec(en);if(m)return t.replace(/\{(\d+)\}/g,(_,i)=>m[+i+1])}return en}
@@ -2071,7 +2073,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-theme-tgl]'))r
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>document.querySelectorAll('[data-theme-tgl]').forEach(b=>b.outerHTML=themeBtn()));
 const NAV=[['today','النهارده','Today'],['path','المسار','Path'],['speak','تدريب','Practice'],['words','الكلمات','Words'],['more','المكتبة','Library']];
 function renderShell(){
-  document.documentElement.lang=S.lang;document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.title=L('تعلم الإنجليزية مجانًا من الصفر حتى الطلاقة','Learn English from zero to fluent')+' | Fluent Route'+(S.lang==='ar'?' فلونت روت':'');if(location.search.includes('lang='))document.querySelector('link[rel=canonical]')?.setAttribute('href','https://fluent-route.com/?lang='+S.lang);
+  document.documentElement.lang=S.lang;document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.title=L('تعلم الإنجليزية مجانًا من الصفر حتى الطلاقة','Learn English from zero to fluent')+' | Fluent Route'+(LOCAL_NAME[S.lang]?' '+LOCAL_NAME[S.lang]:'');if(location.search.includes('lang='))document.querySelector('link[rel=canonical]')?.setAttribute('href','https://fluent-route.com/?lang='+S.lang);
   const total=STAGES.reduce((a,s)=>a+s.c.length,0),n=STAGES.reduce((a,_,i)=>a+stageDone(i),0),p=Math.round(n/total*100);
   $('head').innerHTML=`<a class="brand" href="#home" style="color:inherit;text-decoration:none">${LOGO}<div><b class="en" dir="ltr">Fluent <span>Route</span></b><span class="app-title"></span><small>${L('من الصفر لحد ما الإنجليزي يطلع لوحده','From zero until English comes out on its own')}</small></div></a>
    <div class="hstats"><span class="hs fire" title="${L('أيام ورا بعض','Day streak')}">🔥 <b class="en">${streakFrom(fullDays,today())}</b></span><span class="hs xp" title="${L('نقط النهارده','XP today')}">⚡ <b class="en" data-xp>${xp.n}</b></span></div>
@@ -3166,7 +3168,7 @@ function renderHome(){
       <div><h2 id="lpC">${L('ابدأ من مستواك الحقيقي','Start at your real level')}</h2><p>${L('سجّل بجوجل عشان تقدمك يتحفظ على الموبايل واللابتوب.','Sign in with Google to keep your progress on phone and laptop.')}</p></div>
       <a class="btn big" href="#test">${L('ابدأ الاختبار','Take the test')}</a></div></section>
 
-    <footer class="lp-foot"><span>© 2026 Fluent Route${S.lang==='ar'?' · فلونت روت':''}</span><span><a href="#today">${L('ادخل على التطبيق','Open the app')}</a> · <a href="#more">${L('المكتبة','Library')}</a> · <a href="/level-test/${S.lang==='en'?'':S.lang+'/'}">${L('اختبار المستوى','Level test')}</a> · <a href="/privacy/">${L('سياسة الخصوصية','Privacy')}</a> · <a href="/contact/">${L('تواصل معانا','Contact')}</a></span></footer>
+    <footer class="lp-foot"><span>© 2026 Fluent Route${LOCAL_NAME[S.lang]?' · '+LOCAL_NAME[S.lang]:''}</span><span><a href="#today">${L('ادخل على التطبيق','Open the app')}</a> · <a href="#more">${L('المكتبة','Library')}</a> · <a href="/level-test/${S.lang==='en'?'':S.lang+'/'}">${L('اختبار المستوى','Level test')}</a> · <a href="/privacy/">${L('سياسة الخصوصية','Privacy')}</a> · <a href="/contact/">${L('تواصل معانا','Contact')}</a></span></footer>
   </div>`;
   const els=h.querySelectorAll('.rv');
   if('IntersectionObserver' in window){

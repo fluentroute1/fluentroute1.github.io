@@ -5,7 +5,7 @@
 const SITE = 'https://fluent-route.com';
 const RTL = new Set(['ar', 'ur', 'fa']);
 const T = {
-  ar: ['تعلم الإنجليزية مجانًا من الصفر حتى الطلاقة', 'فلونت روت (Fluent Route): تعلّم الإنجليزية مجانًا من المستوى A1 حتى الطلاقة: اختبار تحديد مستوى، تدريب على التحدث بالميكروفون، إملاء، تدريب السمع، خطة يومية وخطة طلاقة 12 أسبوعًا.'],
+  ar: ['تعلم الإنجليزية مجانًا من الصفر حتى الطلاقة', 'تعلّم الإنجليزية مجانًا من المستوى A1 حتى الطلاقة: اختبار تحديد مستوى، تدريب على التحدث بالميكروفون، إملاء، تدريب السمع، خطة يومية وخطة طلاقة 12 أسبوعًا.'],
   en: ['Learn English from zero to fluent', 'Learn English free from A1 to fluent speaking: a placement test, speaking practice with your mic, dictation, ear training, a daily plan and a 12-week fluency plan.'],
   es: ['Aprende inglés desde cero hasta avanzado', 'Aprende inglés gratis desde A1 hasta hablar con fluidez: prueba de nivel, práctica oral con el micrófono, dictado, entrenamiento auditivo, plan diario y plan de fluidez de 12 semanas.'],
   fr: ["Apprendre l'anglais de zéro à courant", "Apprenez l'anglais gratuitement du niveau A1 jusqu'à l'aisance à l'oral : test de niveau, pratique orale au micro, dictée, entraînement de l'oreille, plan quotidien et plan de 12 semaines."],
@@ -24,6 +24,9 @@ const T = {
   vi: ['Học tiếng Anh từ con số 0 đến thành thạo', 'Học tiếng Anh miễn phí từ A1 đến nói lưu loát: bài kiểm tra trình độ, luyện nói bằng micro, chính tả, luyện nghe, kế hoạch hằng ngày và kế hoạch 12 tuần.'],
 };
 
+// the site name in the letters people search with; same list as LOCAL_NAME in index.html
+const LOCAL_NAME = {ar:'فلونت روت', ur:'فلوئنٹ روٹ', fa:'فلوئنت روت', ru:'Флюент Роут', hi:'फ्लूएंट रूट', 'zh-CN':'流利之路', ja:'フルーエントルート', ko:'플루언트 루트'};
+
 const set = (attr, val) => ({ element: e => e.setAttribute(attr, val) });
 
 export async function onRequest({ request, next, env }) {
@@ -38,9 +41,11 @@ export async function onRequest({ request, next, env }) {
   // /ar/, /fr/ ... serve the same app as /
   const res = url.pathname === '/' || !T[seg] ? await next() : await env.ASSETS.fetch(new URL('/', url));
   if (!T[lang] || (seg && !T[seg]) || !(res.headers.get('content-type') || '').includes('text/html')) return res;
-  const [title, desc] = T[lang];
+  const local = LOCAL_NAME[lang];
+  const title = T[lang][0];
+  const desc = (local ? `${local} (Fluent Route): ` : '') + T[lang][1];
   const self = `${SITE}/?lang=${lang}`;
-  const name = lang === 'ar' ? 'Fluent Route فلونت روت' : 'Fluent Route'; // Arabs search for the name in Arabic letters
+  const name = 'Fluent Route' + (local ? ' ' + local : '');
   return new HTMLRewriter()
     .on('html', { element: e => { e.setAttribute('lang', lang); e.setAttribute('dir', RTL.has(lang) ? 'rtl' : 'ltr'); } })
     .on('title', { element: e => e.setInnerContent(`${title} | ${name}`) })
