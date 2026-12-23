@@ -1667,6 +1667,12 @@
       "label": "Inside app redesign v8 (2026-12-23) in index.html: navy shell and dock with a sliding yellow tab (navBlob), a coloured band with Bobo (bobo.svg) on a moving road on every screen, Today road with one stop per task (greetHTML .walk), flat cards, flip card, mic rings, scroll-in lists, motion on by default. Translations: 116 missing texts and 55 wrong ones fixed in the 15 i18n files. Settings no longer say no ads",
       "file_type": "code",
       "source_file": "index.html"
+    },
+    {
+      "id": "phone_pass_2026_12_23",
+      "label": "Phone pass (2026-12-23) in index.html: last CSS block for max-width 759px. Slim title bands, bottom dock flush with the screen edge, finished tasks folded, whole task card tappable, map winds again (drawMapPath uses layout offsets, .mnode uses translate), main overflow-x clip stops the dock shaking",
+      "file_type": "code",
+      "source_file": "index.html"
     }
   ],
   "links": [
@@ -3545,6 +3551,13 @@
       "source": "inside_app_redesign_v8",
       "target": "level_test_page",
       "relation": "shares_look_with",
+      "confidence": "EXTRACTED",
+      "source_file": "index.html"
+    },
+    {
+      "source": "phone_pass_2026_12_23",
+      "target": "inside_app_redesign_v8",
+      "relation": "refines",
       "confidence": "EXTRACTED",
       "source_file": "index.html"
     }

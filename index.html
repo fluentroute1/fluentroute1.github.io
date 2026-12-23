@@ -474,7 +474,7 @@ html:not(.motion) .mpath path{stroke-dashoffset:0}
 .mchap{position:relative;z-index:1;text-align:center;margin:22px auto 12px;font-weight:800;font-size:18px;background:var(--bg);width:max-content;max-width:100%;padding:4px 12px;border-radius:12px}
 .mchap b{background:var(--marker);color:var(--marker-ink);border-radius:10px;padding:2px 10px;margin-inline-end:6px}
 .mrow{position:relative;z-index:1;display:flex;justify-content:center;min-height:112px}
-.mnode{position:relative;transform:translateX(var(--x));background:none;border:0;display:grid;justify-items:center;align-content:start;gap:6px;cursor:pointer;color:var(--ink);animation:pop .5s var(--ease) both}
+.mnode{position:relative;translate:var(--x) 0;background:none;border:0;display:grid;justify-items:center;align-content:start;gap:6px;cursor:pointer;color:var(--ink);animation:pop .5s var(--ease) both}
 .mnode .dot{width:68px;height:68px;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000);transition:transform .15s,box-shadow .15s}
 .mnode:hover .dot{transform:translateY(-3px)}
 .mnode:active .dot{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 55%,#000)}
@@ -495,6 +495,7 @@ html:not(.motion) .mpath path{stroke-dashoffset:0}
 .sheet.exam .mq{border-top:2px dashed var(--line);padding-top:12px}.sheet.exam .mq:first-child{border-top:0}
 @keyframes pulseN{0%{box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000),0 0 0 0 color-mix(in srgb,var(--c) 55%,transparent)}100%{box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000),0 0 0 20px transparent}}
 .guide{position:absolute;inset-inline-start:calc(100% + 4px);top:-14px;display:grid;justify-items:center;width:86px;pointer-events:none}
+.guide.l{inset-inline:auto;left:auto;right:calc(100% + 4px)}.guide.r{inset-inline:auto;right:auto;left:calc(100% + 4px)}
 .guide svg{width:72px;height:auto}
 .guide em{font-style:normal;font-size:12px;font-weight:700;background:var(--accent);color:var(--surface);padding:2px 8px;border-radius:99px;white-space:nowrap}
 .sheet-wrap{position:fixed;inset:0;z-index:40;background:rgba(5,8,20,.55);display:grid;place-items:end center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
@@ -614,7 +615,7 @@ html:not(.motion) :not(.chara):not(.chara *),html:not(.motion) *::before,html:no
   .lp-links.open{display:grid;position:absolute;top:100%;inset-inline:16px;gap:2px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(18,25,53,.45);z-index:20}
   .lp-links.open a{padding:12px 14px}
 }
-@media (max-width:420px){.lp-menu{width:34px;height:34px;border-radius:10px}.lp-bar .wrap{gap:6px}.lp-act{gap:6px}.lp-bar .gbtn .l-short{display:none}.lp-bar .gbtn{padding:8px}.lp-act .theme-tgl{width:34px;height:34px}.lp-brand{font-size:18px;gap:6px}.lp-brand svg{width:30px;height:30px}.lp-act .lang-btn>span{display:none}}
+@media (max-width:420px){.lp-menu{width:34px;height:34px;border-radius:10px}.lp-bar .wrap{gap:6px}.lp-act{gap:6px}.lp-bar .gbtn .l-short{display:none}.lp-bar .gbtn{padding:8px}.lp-act .theme-tgl{width:34px;height:34px}.lp-brand{font-size:18px;gap:6px}.lp-brand svg{width:30px;height:30px}.lp-act .lang-btn>span:not(.flag){display:none}}
 .lp-static{padding-block:32px;display:grid;gap:12px;line-height:1.7}.lp-static ol{padding-inline-start:22px;display:grid;gap:6px}
 /* Bobo */
 .mascot{display:inline-block;width:var(--s);flex:none;line-height:0}
@@ -1351,11 +1352,11 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
 @keyframes walkin{from{inset-inline-start:0}20%,60%{translate:0 -14px}40%,80%{translate:0 0}}@keyframes walku{from{width:0}}
 .motion .walk>i{animation:stopin .5s calc(.1s*var(--i)) cubic-bezier(.3,1.6,.5,1) backwards}@keyframes stopin{from{transform:scale(0)}}
 .motion .walk>i.now{animation:nowpulse 1.8s ease-in-out infinite}@keyframes nowpulse{50%{transform:scale(1.16)}}
-.hero-day .hd-stats{grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 40px;text-align:start}.hero-day .hd-stats b{font-size:26px}.hero-day .hd-stats span{font-size:14px;opacity:1;color:#D3D8F2}
+.hero-day .hd-stats{grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 40px;text-align:start}.hero-day .hd-stats b{font-size:26px;text-align:left}[dir=rtl] .hero-day .hd-stats b{text-align:right}.hero-day .hd-stats span{font-size:14px;opacity:1;color:#D3D8F2}
 .plan-bar{display:none}
 .plan-card{background:none;padding:6px 0;gap:14px}.plan-card .tasks{background:none!important;overflow:visible;gap:12px!important}
 .plan-card .task,.plan-card .task.done{border:0!important;border-radius:24px!important;background:var(--surface)!important;padding:20px 22px;gap:16px;align-items:start}
-.plan-card .task .t-title{font-size:20px}.plan-card .task .mins{background:color-mix(in srgb,var(--tc) 16%,transparent);color:var(--ink);border-radius:11px;padding:4px 11px;font-weight:700}
+.plan-card .task{cursor:pointer}.plan-card .task .t-title{font-size:20px}.plan-card .task .mins{background:color-mix(in srgb,var(--tc) 16%,transparent);color:var(--ink);border-radius:11px;padding:4px 11px;font-weight:700}
 .plan-card .task.next{--tc:var(--c-blue);background:#2F4FE0!important;color:#fff}.plan-card .task.next *{color:#fff}.plan-card .task.next .mins{background:#1D35A8}.plan-card .task.next .t-title::after{background:#FFD84A;color:#141A3A}
 .plan-card .task.next .t-prog{background:#1D35A8!important}.plan-card .task.next .t-prog i{background:#FFD84A!important}
 .motion .plan-card .task.next{animation:none}.motion .plan-card .task.next .t-title::after{animation:nowpulse 1.8s ease-in-out infinite;display:inline-block}
@@ -1398,6 +1399,35 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
   .hero-day .hd-stats{grid-template-columns:repeat(3,1fr);gap:8px}.hero-day .hd-stats b{font-size:21px}.hero-day .hd-stats span{font-size:12.5px}
   .plan-card .task{padding:16px 17px}.plan-card .task .t-title{font-size:18px}
   .flip-in{min-height:290px}
+}
+/* ===== phones: the lesson comes first. Slim title band, dock flush with the edge, tasks you tap anywhere ===== */
+@media (max-width:759px){
+  /* a card sliding in from the side must not widen the page: it shook the dock */
+  main{overflow-x:clip}
+  main .wrap{padding-top:12px}
+  main .sec-head:has(>h1.st),main .stack>h1.st{padding:15px 18px 25px;padding-inline-end:92px;min-height:90px;border-radius:22px;margin-bottom:12px;gap:4px 12px}
+  main .stack>h1.st{margin-bottom:0}
+  main .sec-head>h1.st,main .stack>h1.st{font-size:23px}
+  main .sec-head:has(>h1.st)::after,main .stack>h1.st::after{width:62px;height:67px;bottom:9px}
+  main .sec-head:has(>h1.st)::before,main .stack>h1.st::before{bottom:-12px}
+  #v-speak .sec-head>h1.st{flex:0 1 auto}#v-speak .sec-head>.seg.light>span{display:none}
+  .backbar{margin-bottom:8px}.backbtn{padding:7px 13px;font-size:14px;box-shadow:none}
+  .tabs{gap:6px;margin-bottom:10px}.tabs button{padding-block:10px;border-radius:13px}
+  .chips{gap:6px;margin-bottom:10px}.chip{padding:7px 14px;font-size:14px}
+
+  .side nav{left:0!important;right:0!important;bottom:0!important;width:auto!important;margin:0!important;border-radius:22px 22px 0 0!important;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 -6px 20px rgba(10,14,36,.16)}
+
+  .hero-day{padding:18px}.hero-day .hd-top>.goal-ring{width:76px;height:76px}.goal-ring>div{width:60px;height:60px}.goal-ring b{font-size:20px}.hd-t strong{font-size:27px}.hd-t p{font-size:15px;margin-top:4px}
+  .walk{height:100px;margin:2px 18px 10px}
+  .plan-card{gap:10px}.plan-card .tasks{gap:8px!important}
+  .plan-card .task,.plan-card .task.done{padding:14px 15px;gap:12px;border-radius:20px!important}
+  .plan-card .task.done{align-items:center;padding-block:10px}.plan-card .task.done .t-sub{display:none}.plan-card .task.done .tick{width:30px;height:30px}
+  .plan-card .task .t-title{font-size:17px}.plan-card .t-prog{display:inline-block;vertical-align:middle;width:58%;margin:8px 0 0}.plan-card .t-num{display:inline-block;vertical-align:middle;margin:8px 8px 0;font-size:13px}
+
+  .speak-card{padding:20px 16px;gap:13px}.speak-card>p:first-child{font-size:14.5px}.target{font-size:23px}.mic{width:96px;height:96px}
+  .flip-in{min-height:248px}.word{font-size:40px}
+  .ie-hero{flex-direction:row;align-items:center;padding:18px;border-radius:22px}.ie-hero>.mascot{flex:none;width:72px;height:auto}.ie-hero p{font-size:15px}
+  .mnode{translate:calc(var(--x)*.76) 0}
 }
 </style>
 </head>
@@ -2952,7 +2982,7 @@ function mapHTML(){
     return `<div class="mrow"><button class="mnode${isDone?' done':''}${isNext?' next':''}${u.type==='exam'?' exam'+(examOpen(u.lvl)?'':' lock'):''}" data-unit="${u.id}" style="--x:${x}px;--c:${s.c}" aria-label="${esc(unitTitle(u))}">
       <span class="dot"><svg viewBox="0 0 24 24">${isDone?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':s.i}</svg></span>
       <span class="ml">${esc(unitTitle(u))}${u.boost?` <i>${L('تقوية','boost')}</i>`:''}</span>
-      ${isNext?`<span class="guide">${charSVG('Emma')}<em>${L('ابدأ من هنا','Start here')}</em></span>`:''}</button></div>`;
+      ${isNext?`<span class="guide ${x>0?'l':'r'}">${charSVG('Emma')}<em>${L('ابدأ من هنا','Start here')}</em></span>`:''}</button></div>`;
   }).join('');
   return `<div class="sec-head"><h1 class="st">${L('خريطتك','Your map')}</h1><small class="en">${done} / ${units.length}</small></div>
    <div class="panel maphead"><span class="badge en">${LV[pmap.level]}</span><div><p>${L('الخريطة دي اتعملت من نتيجة اختبارك، وبتمشي معاك من مستواك لحد C2.','Built from your test result, from your level up to C2.')}</p>
@@ -2963,13 +2993,16 @@ function mapHTML(){
 }
 function drawMapPath(){
   const box=$('map');if(!box)return;const r0=box.getBoundingClientRect();
-  const pts=[...box.querySelectorAll('.mnode .dot')].map(d=>{const r=d.getBoundingClientRect();return [r.left-r0.left+r.width/2,r.top-r0.top+r.height/2]});
+  // layout offsets, not rects: rows off screen are shifted by their scroll-in animation
+  const pts=[...box.querySelectorAll('.mnode .dot')].map(d=>{const n=d.parentElement,w=n.parentElement;return [w.offsetLeft+n.offsetLeft+d.offsetLeft+d.offsetWidth/2+(parseFloat(getComputedStyle(n).translate)||0),w.offsetTop+n.offsetTop+d.offsetTop+d.offsetHeight/2]});
   const svg=box.querySelector('.mpath');svg.setAttribute('viewBox',`0 0 ${r0.width} ${r0.height}`);svg.style.height=r0.height+'px';
   let d=pts.length?`M${pts[0][0]} ${pts[0][1]}`:'';
   for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],my=(y0+y1)/2;d+=` C${x0} ${my} ${x1} ${my} ${x1} ${y1}`}
   const p=$('mpathLine');p.setAttribute('d',d);const len=p.getTotalLength?p.getTotalLength():2000;p.style.setProperty('--len',len);
 }
 addEventListener('resize',()=>{if(curView()==='path')drawMapPath()});
+// a daily task opens wherever you tap it
+$('v-today').addEventListener('click',e=>{const t=e.target.closest('.task');if(t&&!e.target.closest('a'))t.querySelector('.t-sub a')?.click()});
 
 /* lesson sheet */
 function goPractice(mode,lv){sp={...sp,mode,lv,heard:'',result:null,err:'',dIdx:0,dTyped:'',dCheck:false,ear:null};closeSheet();location.hash='speak'}
