@@ -83,7 +83,7 @@ p{margin:0}
 @keyframes pop{0%{transform:scale(.6);opacity:.001}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 45%,transparent)}100%{box-shadow:0 0 0 22px transparent}} /* taste-skill-ignore: pulse only while the mic records */
 @keyframes shimmer{to{background-position:-200% 0}}
-.view{animation:rise .38s var(--ease) both}
+.view{animation:rise .38s var(--ease) backwards}
 .stagger>*{animation:rise .45s var(--ease) both;animation-delay:calc(var(--i,0)*45ms)}
 
 /* header band */
@@ -277,9 +277,9 @@ td button{border:0;background:transparent;padding:0;color:var(--accent);font-fam
 
 /* flashcard flip */
 .flip{perspective:1200px}
-.flip-in{position:relative;min-height:270px;transition:transform .55s var(--ease);transform-style:preserve-3d}
+.flip-in{position:relative;display:grid;min-height:270px;transition:transform .55s var(--ease);transform-style:preserve-3d}
 .flip.on .flip-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
+.face{grid-area:1/1;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
 .face.back{transform:rotateY(180deg)}
 .face.back{visibility:hidden;transition:visibility 0s .27s}.flip.on .face.back{visibility:visible}.flip.on .face:not(.back){visibility:hidden;transition:visibility 0s .27s}
 .word{font:800 clamp(30px,8vw,42px)/1.15 var(--f-display)}
@@ -571,7 +571,7 @@ html:not(.motion) :not(.chara):not(.chara *),html:not(.motion) *::before,html:no
 .rd-text p:hover .rd-play,.rd-text p.on .rd-play,.rd-play:focus-visible{opacity:1}
 .rd-foot{display:flex;justify-content:space-between;gap:10px;margin:22px 0 40px;flex-wrap:wrap}
 .wpop{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -16px rgba(18,25,53,.45);z-index:60;display:grid;gap:8px;animation:rise .25s var(--ease)}
-.wpop[hidden]{display:none}
+.wpop{max-height:60vh;overflow:auto}.wpop[hidden]{display:none}
 .wp-top{display:flex;align-items:center;gap:10px}
 .wp-top strong{font-size:22px;flex:1}
 .wpop .x{border:0;background:transparent;font-size:18px;color:var(--muted);padding:6px}
@@ -1430,6 +1430,7 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
   .mnode{translate:calc(var(--x)*.76) 0}
 }
 /* ===== one job per screen (Dec 2026) ===== */
+.guide em{width:max-content;max-width:104px;overflow-wrap:break-word}
 .task:not(.next):not(.done) :is(.t-sub,.t-prog,.t-num){display:none}
 .plan-card .task:not(.next){align-items:center}
 .t-title a{color:inherit;text-decoration:none}
@@ -1550,6 +1551,9 @@ async function loadLang(l){if(l==='ar'||l==='en'||I18N.lang===l)return;
   try{const d=await (await fetch('/i18n/'+l+'.json')).json();
     const p=Object.keys(d).filter(k=>/\{\d+\}/.test(k)).sort((a,b)=>b.length-a.length).map(k=>[slotRe(k),d[k]]);
     I18N={lang:l,d,p}}catch(e){}}
+// the learner's own language: the one they picked, or the browser's while the site is in English (null = English only)
+const natLang=()=>{if(S.lang!=='en')return S.lang;const b=(navigator.language||'').toLowerCase(),l=b.startsWith('zh')?'zh-CN':b.split('-')[0];return l!=='en'&&LANGS.some(x=>x[0]===l)?l:null};
+const mean=(en,ar)=>S.lang==='ar'?ar:S.lang==='en'?'':I18N.d['w|'+en]||'';
 function setLang(v){S.lang=v;store.set('fr-lang',v);if(location.search||location.pathname!=='/')history.replaceState(null,'','/'+location.hash);loadLang(v).then(renderAll)}
 // tiny drawn flags (no image files); square 30x30, shown in a circle
 const fSt=(cs,v)=>cs.map((c,i)=>{const s=30/cs.length,o=i*s;return v?`<rect x="${o}" width="${s+.2}" height="30" fill="${c}"/>`:`<rect y="${o}" width="30" height="${s+.2}" fill="${c}"/>`}).join('');
@@ -2210,11 +2214,14 @@ function renderWords(){
    <div class="chips">${Object.entries(CATS).filter(([k])=>k!=='my'||myWords.length).map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${tx(v)}</button>`).join('')}</div>
    ${cur?`<div class="flip" id="flip"><div class="flip-in">
       <div class="face"><span class="kind">${tx(CATS[cur[0]])}${cur[5]!=null?` · <span class="en">${LV[cur[5]]}</span>`:''}</span><p class="word en" dir="ltr"><span>${esc(cur[1])}</span></p><p class="ex" dir="ltr">${esc(cur[3])}</p><p class="muted">${L('قول الجملة بصوت عالي وخمّن المعنى','Say the sentence out loud and guess the meaning')}</p></div>
-      <div class="face back"><span class="kind">${tx(CATS[cur[0]])}${cur[5]!=null?` · <span class="en">${LV[cur[5]]}</span>`:''}</span><p class="word en" dir="ltr"><span>${esc(cur[1])}</span></p><p class="ar"${S.lang==='en'?' dir="ltr"':''}>${esc(S.lang==='ar'?cur[2]||cur[4]:(I18N.lang===S.lang&&I18N.d['w|'+cur[1]])||cur[4]||cur[2])}</p>${S.lang==='en'?`<p class="muted" dir="rtl">${esc(cur[2])}</p>`:''}<p class="ex" dir="ltr">${esc(cur[3])}</p></div>
+      <div class="face back"><span class="kind">${tx(CATS[cur[0]])}${cur[5]!=null?` · <span class="en">${LV[cur[5]]}</span>`:''}</span><p class="word en" dir="ltr"><span>${esc(cur[1])}</span></p><p class="ar"${S.lang==='en'?' dir="ltr"':''}>${esc(S.lang==='ar'?cur[2]||cur[4]:(I18N.lang===S.lang&&I18N.d['w|'+cur[1]])||(S.lang!=='en'&&cur[6])||cur[4]||(S.lang==='en'&&natLang()!=='ar'?'':cur[2]))}</p>${natLang()==='ar'&&S.lang==='en'?`<p class="muted" dir="rtl">${esc(cur[2])}</p>`:''}<p class="ex" dir="ltr">${esc(cur[3])}</p></div>
      </div></div>
      <div class="row" style="margin-top:14px" id="cardBtns"><button class="btn ghost" data-say="${esc(cur[3])}">${L('اسمع','Listen')}</button><button class="btn" id="flipBtn">${L('اعرض المعنى','Show meaning')}</button></div>`
    :`<div class="empty-card"><p class="ar">${L('خلصت مراجعة النهارده','Done for today')}</p><p class="muted">${L('ارجع بكرة، البطاقات هترجعلك في ميعادها.','Come back tomorrow. Cards return when they are due.')}</p></div>`}`;
+  fillDef();
 }
+// most deck words carry only an Arabic meaning; an English reader gets the English definition instead
+function fillDef(){const c=cur,el=document.querySelector('#v-words .face.back .ar');if(!c||!el||el.textContent)return;el.textContent='…';define(c[1]).then(d=>{if(cur===c)el.textContent=d?d.m[0].def:L('مفيش تعريف للكلمة دي.','No definition found.')})}
 $('v-words').addEventListener('click',e=>{
   const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;cur=null;renderWords();return}
   if(e.target.id==='flipBtn'){$('flip').classList.add('on');$('cardBtns').innerHTML=`<button class="btn ghost" data-say="${esc(cur[3])}">${L('اسمع','Listen')}</button><button class="btn ghost" id="again">${L('لسه','Not yet')}</button><button class="btn good" id="know">${L('عارفها','I know it')}</button>`;return}
@@ -2384,7 +2391,7 @@ function renderMore(){
      <div class="sec-head"><h2>${L('أصوات سهل تتلخبط','Sounds that are easy to mix up')}</h2><small>${L('دوس واسمع، وبعدين قولها','Tap, listen, then say it')}</small></div>
      <div class="pairs">${PAIRS.map(w=>`<span class="pair"><button class="en" data-say="${w}">${w}</button><button data-say="${w}" data-slow="1">${L('بطيء','slow')}</button></span>`).join('')}</div>
      <div class="sec-head"><h2>${L('أمريكي ولا بريطاني؟','American or British?')}</h2><small>${L('دوس على الكلمة تسمعها باللهجة بتاعتها','Tap a word to hear it in its accent')}</small></div>
-     <div class="tablewrap"><table><thead><tr><th>🇺🇸 US</th><th>🇬🇧 UK</th><th>${L('المعنى','Meaning')}</th></tr></thead><tbody>${USUK.map(([u,k,a])=>`<tr><td><button data-say="${u}" data-accent="us">${u}</button></td><td><button data-say="${k}" data-accent="uk">${k}</button></td><td>${a}</td></tr>`).join('')}</tbody></table></div>
+     <div class="tablewrap"><table><thead><tr><th>🇺🇸 US</th><th>🇬🇧 UK</th>${S.lang==='en'?'':`<th>${L('المعنى','Meaning')}</th>`}</tr></thead><tbody>${USUK.map(([u,k,a])=>`<tr><td><button data-say="${u}" data-accent="us">${u}</button></td><td><button data-say="${k}" data-accent="uk">${k}</button></td>${S.lang==='en'?'':`<td>${esc(mean('us '+u,a))}</td>`}</tr>`).join('')}</tbody></table></div>
      <div style="margin-top:12px">${accentPick()}</div>`;
   }
 }
@@ -2782,7 +2789,7 @@ function renderTest(){
       ${bar(L('اسمع واكتب','Listen & type'),r.parts.dict)}
       ${bar(L('القراية بصوت عالي','Read aloud'),r.parts.speak)}
       <div class="scale en">${LV.slice(0,6).map(l=>`<span>${l}</span>`).join('')}</div></div>
-     ${tst.wrong.length?`<details class="panel review" style="margin-top:14px"><summary>${L(`راجع أخطائك (${tst.wrong.length})`,`Review your mistakes (${tst.wrong.length})`)}</summary><ul dir="ltr">${tst.wrong.map(w=>`<li><span class="tag">${LV[w.lvl]}</span> ${esc(w.q.replace('___','_____'))}<br><span style="color:var(--bad)">${L('إجابتك','You')}: ${esc(w.you||'—')}</span> · <span style="color:var(--ok)">${L('الصح','Correct')}: ${esc(w.ans)}</span>${w.say?` · <button class="btn ghost" style="padding:2px 10px" data-say="${esc(w.say)}">▶</button>`:''}</li>`).join('')}</ul></details>`:''}
+     ${tst.wrong.length?`<details class="panel review" style="margin-top:14px"><summary>${L(`راجع أخطائك (${tst.wrong.length})`,`Review your mistakes (${tst.wrong.length})`)}</summary><ul dir="ltr">${tst.wrong.map(w=>`<li><span class="tag">${LV[w.lvl]}</span> ${esc(w.q.replace('___','_____'))}<br><bdi style="color:var(--bad)">${L('إجابتك','You')}: ${esc(w.you||'—')}</bdi> · <bdi style="color:var(--ok)">${L('الصح','Correct')}: ${esc(w.ans)}</bdi>${w.say?` · <button class="btn ghost" style="padding:2px 10px" data-say="${esc(w.say)}">▶</button>`:''}</li>`).join('')}</ul></details>`:''}
      ${guest?`<div class="row" style="margin-top:14px"><button class="btn big" id="tSave">${L('احفظ نتيجتي بحساب جوجل','Save my result with Google')}</button></div>`:''}
      <div class="row" style="margin-top:14px"><button class="btn big ${guest?'ghost':''}" id="tMap">${L('شوف خريطتك','See your map')}</button><button class="btn ghost" id="tAgain">${L('اعيد الاختبار','Retake')}</button><button class="btn ghost" id="tApply">${L(`ابدأ من مرحلة ${LV[lvl]}`,`Start at ${LV[lvl]}`)}</button></div>`;
   }
@@ -2803,8 +2810,8 @@ $('v-test').addEventListener('click',e=>{
   else if(b.id==='tStart'){clearSavedTest();tst.resume=null;tst.step='vocab'}
   else if(b.dataset.yn!==undefined){tst.vans.push({band:tst.vocab[tst.vi].band,yes:b.dataset.yn==='1'});tst.vi++;if(tst.vi>=tst.vocab.length)nextAfter('vocab')}
   else if(b.id==='cDone'){
-    const gaps=ctestGaps(CTESTS[tst.cLvl]),ins=[...document.querySelectorAll('.ctest input')];
-    let ok=0;gaps.forEach((g,i)=>{const t=(ins[i]?.value||'').trim().toLowerCase();if(t===g.toLowerCase())ok++;else tst.wrong.push({lvl:tst.cLvl,q:CTESTS[tst.cLvl].replace(/\{[^}]+\}/g,'…'),you:ins[i]?.value||'',ans:g})});
+    const gaps=ctestGaps(CTESTS[tst.cLvl]),pre=[...CTESTS[tst.cLvl].matchAll(/([A-Za-z']*)\{/g)].map(m=>m[1]),ins=[...document.querySelectorAll('.ctest input')];
+    let ok=0;gaps.forEach((g,i)=>{const t=(ins[i]?.value||'').trim().toLowerCase();if(t===g.toLowerCase())ok++;else tst.wrong.push({lvl:tst.cLvl,q:pre[i]+'___',you:t&&pre[i]+t,ans:pre[i]+g})});
     const pct=ok/gaps.length;tst.cAtt.push({lvl:tst.cLvl,pct});
     const nx=nextStep(tst.cLvl,pct);
     if(tst.cAtt.length>=3||nx===null||tst.cAtt.some(a=>a.lvl===nx))nextAfter('ctest');else tst.cLvl=nx;
@@ -2832,14 +2839,14 @@ $('v-test').addEventListener('click',e=>{
   else if(b.id==='tApply'||b.id==='tMap'||b.id==='tSave'){place={level:tst.res.o.level,date:today()};store.set('fr-place',place);pmap=buildMap(tst.res);store.set('fr-map',pmap);fLv=null;location.hash=b.id==='tApply'?'today':'path';renderAll();if(b.id==='tSave')signIn();return}
   else return;
   saveTest();
-  renderTest();
+  renderTest();if(b.id!=='tMic')scrollTo(0,0);
 });
 const testEl=()=>$('v-test');
 document.addEventListener('keydown',e=>{if(location.hash!=='#test'||!tst||tst.step!=='vocab')return;const k=e.key.toLowerCase();if(k==='y'||k==='n'){const btn=document.querySelector(`[data-yn="${k==='y'?1:0}"]`);btn&&btn.click()}});
 
 /* small helpers: toast, confetti */
 function toast(msg,ms=3800){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),ms)}
-function confetti(){
+function confetti(){document.querySelector('.confetti')?.remove();
   if(!document.documentElement.classList.contains('motion'))return;
   const c=document.createElement('canvas');c.className='confetti';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);
   const x=c.getContext('2d'),cols=['#FFD84A','#2F4FE0','#17885A','#C9373B','#8FA3FF'];
@@ -2897,12 +2904,12 @@ const GRAMMAR=[
 ];
 // vocabulary groups per level: [english, arabic]
 const VOCAB_SETS=[
- {t:['يومك','Your day'],w:[['wake up','أصحى'],['have breakfast','أفطر'],['go to work','أروح الشغل'],['get home','أوصل البيت'],['cook','أطبخ'],['go to bed','أنام'],['busy','مشغول'],['tired','تعبان']]},
- {t:['السفر','Travel'],w:[['book a ticket','أحجز تذكرة'],['luggage','شنط السفر'],['delay','تأخير'],['check in','أسجّل وصولي (في الفندق أو المطار)'],['abroad','بره البلد'],['sightseeing','التفرّج على الأماكن السياحية'],['currency','العملة'],['passport','الباسبور']]},
- {t:['الشغل','Work'],w:[['deadline','آخر ميعاد للتسليم'],['apply for','أقدّم على'],['interview','مقابلة'],['salary','مرتب'],['colleague','زميل'],['promotion','ترقية'],['meeting','اجتماع'],['client','عميل']]},
- {t:['الآراء والنقاش','Opinions and debate'],w:[['in my view','من وجهة نظري'],['I tend to think','غالبًا بشوف إن'],['on the whole','في المجمل'],['convince','أقنع'],['point of view','وجهة نظر'],['drawback','عيب'],['benefit','فايدة'],['debatable','قابل للنقاش / مش محسوم']]},
- {t:['البيزنس والتكنولوجيا','Business and tech'],w:[['launch','أطلق (منتج أو خدمة)'],['revenue','الإيرادات'],['stakeholder','طرف ليه مصلحة في الموضوع'],['streamline','أبسّط وأسرّع'],['leverage','أستفيد من / أستغل'],['feasible','ممكن تنفيذه'],['roll out','أطرح (منتج أو ميزة) على مراحل'],['bottleneck','عنق الزجاجة (الحاجة اللي معطّلة الشغل)']]},
- {t:['التعبير الدقيق','Precise expression'],w:[['nuance','فرق دقيق'],['ubiquitous','موجود في كل حتة'],['meticulous','دقيق جدًا'],['candid','صريح'],['ambivalent','مشاعره متضاربة (مش عارف يحدد)'],['pragmatic','عملي'],['eloquent','فصيح'],['understatement','كلام أقل من الحقيقة (تقليل من حجم الحاجة)']]},
+ {t:['يومك','Your day'],w:[['wake up','أصحى',"stop sleeping"],['have breakfast','أفطر',"eat in the morning"],['go to work','أروح الشغل',"travel to your job"],['get home','أوصل البيت',"arrive at your house"],['cook','أطبخ',"make food"],['go to bed','أنام',"lie down to sleep"],['busy','مشغول',"with a lot to do"],['tired','تعبان',"needing rest"]]},
+ {t:['السفر','Travel'],w:[['book a ticket','أحجز تذكرة',"reserve and pay for a seat"],['luggage','شنط السفر',"your travel bags"],['delay','تأخير',"when something is late"],['check in','أسجّل وصولي (في الفندق أو المطار)',"register at a hotel or airport"],['abroad','بره البلد',"in another country"],['sightseeing','التفرّج على الأماكن السياحية',"visiting famous places"],['currency','العملة',"a country's money"],['passport','الباسبور',"your travel document"]]},
+ {t:['الشغل','Work'],w:[['deadline','آخر ميعاد للتسليم',"the last day to finish"],['apply for','أقدّم على',"ask for a job or place"],['interview','مقابلة',"a meeting to get a job"],['salary','مرتب',"monthly pay"],['colleague','زميل',"a person you work with"],['promotion','ترقية',"a move to a higher job"],['meeting','اجتماع',"people talking about work"],['client','عميل',"a customer of a service"]]},
+ {t:['الآراء والنقاش','Opinions and debate'],w:[['in my view','من وجهة نظري',"I think"],['I tend to think','غالبًا بشوف إن',"I usually believe"],['on the whole','في المجمل',"in general"],['convince','أقنع',"make someone believe"],['point of view','وجهة نظر',"a way of seeing things"],['drawback','عيب',"a disadvantage"],['benefit','فايدة',"an advantage"],['debatable','قابل للنقاش / مش محسوم',"not certain, open to argument"]]},
+ {t:['البيزنس والتكنولوجيا','Business and tech'],w:[['launch','أطلق (منتج أو خدمة)',"start selling or offering"],['revenue','الإيرادات',"money a company takes in"],['stakeholder','طرف ليه مصلحة في الموضوع',"anyone affected by a project"],['streamline','أبسّط وأسرّع',"make simpler and faster"],['leverage','أستفيد من / أستغل',"use to your advantage"],['feasible','ممكن تنفيذه',"possible to do"],['roll out','أطرح (منتج أو ميزة) على مراحل',"introduce step by step"],['bottleneck','عنق الزجاجة (الحاجة اللي معطّلة الشغل)',"the part that slows everything"]]},
+ {t:['التعبير الدقيق','Precise expression'],w:[['nuance','فرق دقيق',"a small difference in meaning"],['ubiquitous','موجود في كل حتة',"found everywhere"],['meticulous','دقيق جدًا',"very careful about details"],['candid','صريح',"honest and direct"],['ambivalent','مشاعره متضاربة (مش عارف يحدد)',"having mixed feelings"],['pragmatic','عملي',"practical"],['eloquent','فصيح',"speaking beautifully"],['understatement','كلام أقل من الحقيقة (تقليل من حجم الحاجة)',"saying less than the truth"]]},
 ];
 const WRITING=[['اكتب ٥ جمل عن نفسك وعيلتك.','Write 5 sentences about yourself and your family.'],['اكتب ٨ جمل عن آخر أجازة ليك بالماضي.','Write 8 sentences about your last holiday in the past tense.'],['اكتب إيميل ١٢٠ كلمة لصاحب شغل تسأله عن وظيفة.','Write a 120-word email asking an employer about a job.'],['اكتب مقال رأي ٢٠٠ كلمة: الشغل من البيت أحسن ولا لأ؟','Write a 200-word opinion essay: is working from home better?'],['اكتب تقرير ٢٥٠ كلمة عن مشكلة في مجالك واقتراح حل.','Write a 250-word report on a problem in your field and a solution.'],['اكتب مقال جدلي ٣٠٠ كلمة بأسلوب رسمي ومتوازن.','Write a 300-word balanced, formal argumentative essay.']];
 /* =========================================================
@@ -2981,7 +2988,7 @@ function openExam(u){const L_=u.lvl;
     <div class="sh-body stack">${qs.map((q,qi)=>`<div class="mq" data-q="${qi}"><p class="label">${L('سؤال','Question')} <span class="en">${qi+1}</span></p>
       ${q.p?`<p class="passage en" dir="ltr">${esc(q.p)}</p>`:''}${q.say?`<button class="btn ghost" data-say="${esc(q.say)}">▶ ${L('اسمع','Listen')}</button>`:''}
       <p class="en" dir="ltr">${esc(q.s).replace('___','<span class="gap"></span>')}</p>
-      <div class="row" style="justify-content:flex-start">${shuffle(q.o.map((o,oi)=>[o,oi])).map(([o,oi])=>`<button class="chip en" data-ans="${oi}">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>
+      <div class="row" style="justify-content:flex-start">${shuffle(q.o.map((o,oi)=>[o,oi])).map(([o,oi])=>`<button class="chip en" dir="ltr" data-ans="${oi}">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>
     <button class="btn big wide" data-exam="${L_}">${L('سلّم الامتحان','Finish the exam')}</button></div>`;
   el.hidden=false;document.body.style.overflow='hidden';el.querySelector('.sh-x').focus();
 }
@@ -3040,10 +3047,10 @@ function sheetBody(u){
     return `<p>${tx(g.x)}</p>
       <div class="exs">${g.ex.map(e=>`<button class="exb" data-say="${esc(e)}"><span class="en" dir="ltr">${esc(e)}</span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>`).join('')}</div>
       <h3 class="label">${L('اختبر نفسك','Check yourself')}</h3>
-      ${g.q.map((q,qi)=>`<div class="mq" data-q="${qi}"><p class="en" dir="ltr">${esc(q[0]).replace('___','<span class="gap"></span>')}</p><div class="row" style="justify-content:flex-start">${shuffle(q[1].map((o,oi)=>[o,oi])).map(([o,oi])=>`<button class="chip" data-ans="${oi}">${esc(o)}</button>`).join('')}</div></div>`).join('')}`}
+      ${g.q.map((q,qi)=>`<div class="mq" data-q="${qi}"><p class="en" dir="ltr">${esc(q[0]).replace('___','<span class="gap"></span>')}</p><div class="row" style="justify-content:flex-start">${shuffle(q[1].map((o,oi)=>[o,oi])).map(([o,oi])=>`<button class="chip" dir="ltr" data-ans="${oi}">${esc(o)}</button>`).join('')}</div></div>`).join('')}`}
   if(u.type==='vocab'){const v=VOCAB_SETS[L_];
     return `<p>${L('اسمع كل كلمة وقولها بصوتك، وبعدين اعمل جملة منها عن حياتك.','Hear each word, say it, then make a sentence about your own life.')}</p>
-      <div class="vgrid">${v.w.map(([e,a])=>`<button class="vw" data-say="${esc(e)}"><b class="en" dir="ltr">${esc(e)}</b><span>${a}</span></button>`).join('')}</div>`}
+      <div class="vgrid">${v.w.map(([e,a,d])=>`<button class="vw" data-say="${esc(e)}"><b class="en" dir="ltr">${esc(e)}</b><span>${esc(S.lang==='en'?d:mean(e,a))}</span></button>`).join('')}</div>`}
   if(u.type==='listen'){const r=pick(L_<1?'yt':'pod',L_);
     return `<p>${L('اسمع ١٠ دقايق من ده، وبعدين اعمل ٥ جمل إملاء من نفس المستوى.','Listen to this for 10 minutes, then do 5 dictations at the same level.')}</p>
       ${r?itemHTML(r,true):''}<button class="btn wide" data-go-practice="dict" data-lv="${L_}">${L(`إملاء ${LV[L_]}`,`Dictation ${LV[L_]}`)}</button>`}
@@ -3512,7 +3519,8 @@ async function define(w){
 // and the whole sentence on request (a word's meaning depends on its sentence: "bank" of a river is ضفة, not بنك)
 const POS_AR={noun:'اسم',verb:'فعل',adjective:'صفة',adverb:'ظرف',preposition:'حرف جر',pronoun:'ضمير',conjunction:'أداة ربط',interjection:'تعجّب'};
 async function gTranslate(q,dict){
-  try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t'+(dict?'&dt=bd':'')+'&q='+encodeURIComponent(q));if(!r.ok)return null;
+  const tl=natLang();if(!tl)return null;
+  try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl='+tl+'&dt=t'+(dict?'&dt=bd':'')+'&q='+encodeURIComponent(q));if(!r.ok)return null;
     const j=await r.json();return {main:(j[0]||[]).map(x=>x[0]).join(''),alts:(j[1]||[]).map(x=>[x[0],x[1].slice(0,4)])}}catch(_){return null}
 }
 async function showWord(x){
@@ -3528,7 +3536,7 @@ async function showWord(x){
   if(!rdSel||rdSel.w!==x.w)return;
   rdSel.def=d?d.m[0].def:'';rdSel.ar=ar?ar.main:'';
   $('wpBody').innerHTML=d?`${d.m.map(m=>`<p><i>${esc(m.pos)}</i> ${esc(m.def)}</p>`).join('')}${d.base?`<p class="wp-base"><b>${esc(d.base.w)}:</b> ${d.base.m.map(m=>`<i>${esc(m.pos)}</i> ${esc(m.def)}`).join(' · ')}</p>`:''}`:`<p>${L('مفيش تعريف للكلمة دي (ممكن تكون اسم أو كلمة قديمة).','No definition found (it may be a name or an old word).')}</p>`;
-  $('wpAr').innerHTML=ar?`<strong>${esc(ar.main)}</strong>${ar.alts.map(([p,ws])=>`<br><small><b>${POS_AR[p]||esc(p)}:</b> ${esc(ws.join('، '))}</small>`).join('')}
+  $('wpAr').innerHTML=ar?`<strong>${esc(ar.main)}</strong>${ar.alts.map(([p,ws])=>`<br><small><b>${natLang()==='ar'&&POS_AR[p]||esc(p)}:</b> ${esc(ws.join(natLang()==='ar'?'، ':', '))}</small>`).join('')}
     <br><button class="linkish" id="wpSent">${L('ترجم الجملة كلها عشان تعرف المعنى المقصود هنا','Translate the whole sentence for the meaning here')}</button><span id="wpSentAr"></span>`:'';
 }
 $('v-read').addEventListener('click',e=>{
@@ -3541,7 +3549,7 @@ $('v-read').addEventListener('click',e=>{
   if(e.target.closest('#pgNext')){turn(1);return}
   if(e.target.closest('#pgPrev')){turn(-1);return}
   if(e.target.id==='wpX'){$('wpop').hidden=true;rdSel=null;return}
-  if(e.target.id==='wpSave'&&rdSel){const w=rdSel.w.toLowerCase();if(!myWords.some(c=>c[1].toLowerCase()===w)){myWords.push(['my',w,rdSel.ar,rdSel.sent,rdSel.def||'']);store.set('fr-mywords',myWords)}
+  if(e.target.id==='wpSave'&&rdSel){const w=rdSel.w.toLowerCase();if(!myWords.some(c=>c[1].toLowerCase()===w)){myWords.push(natLang()==='ar'?['my',w,rdSel.ar,rdSel.sent,rdSel.def||'']:['my',w,'',rdSel.sent,rdSel.def||'',null,rdSel.ar]);store.set('fr-mywords',myWords)}
     e.target.disabled=true;e.target.textContent=L('اتحفظت في كلماتي','Saved in My words');return}
   if(Date.now()-selSaid<500)return;
   if(e.target.closest('.rd-text .t')){const x=wordAt(e);if(x)showWord(x)}
@@ -3569,7 +3577,7 @@ function sceneHTML(){
    <form class="panel mylink" id="myLinkForm"><label for="myLinkIn"><strong>${L('عندك فيديو معيّن؟','Have a video in mind?')}</strong> ${L('حط لينك يوتيوب ويشتغل هنا.','Paste a YouTube link and it plays here.')}</label>
      <div class="row"><input id="myLinkIn" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." value="${esc(myLink)}"><button class="btn">${L('شغّل','Play')}</button></div>
      ${slug==='link'&&!own?`<p class="note">${L('اللينك ده مش لينك يوتيوب. Netflix والمواقع التانية مش بتسمح تتشغل جوه مواقع تانية.','That is not a YouTube link. Netflix and other sites do not allow playing inside another site.')}</p>`:''}</form>
-   <div class="panel watch-tips"><strong>${L('إزاي تتفرج صح','How to watch well')}</strong><ul><li>${L('شغّل الترجمة الإنجليزية (CC)، مش العربي.','Turn on English subtitles (CC), not Arabic.')}</li><li>${L('وقّف بعد جملة حلوة وقولها بنفس الطريقة.','Pause after a good line and say it the same way.')}</li></ul></div></div>`;
+   <div class="panel watch-tips"><strong>${L('إزاي تتفرج صح','How to watch well')}</strong><ul><li>${L('شغّل الترجمة الإنجليزية (CC)، مش العربي.','Turn on English subtitles (CC), not your own language.')}</li><li>${L('وقّف بعد جملة حلوة وقولها بنفس الطريقة.','Pause after a good line and say it the same way.')}</li></ul></div></div>`;
 }
 function renderWatch(){
   const slug=location.hash.split('/')[1];
@@ -3584,7 +3592,7 @@ function renderWatch(){
    <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${id}&cc_load_policy=1&cc_lang_pref=en&hl=en&rel=0" title="${esc(r[1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
    <div class="panel watch-tips"><strong>${L('إزاي تسمع صح','How to listen well')}</strong>
      <ul><li>${L('الحلقات بتشتغل ورا بعض. من زرار القايمة جوه الفيديو تختار أي حلقة.','Episodes play one after another. Use the list button inside the player to pick one.')}</li>
-     <li>${L('شغّل الترجمة الإنجليزية (CC)، مش العربي.','Turn on English subtitles (CC), not Arabic.')}</li>
+     <li>${L('شغّل الترجمة الإنجليزية (CC)، مش العربي.','Turn on English subtitles (CC), not your own language.')}</li>
      <li>${L('لو فهمت أقل من ٧٠٪، اختار حاجة أسهل من تحت.','Understand less than 70%? Pick something easier below.')}</li>
      <li>${L('وقّف بعد جملة حلوة وقولها بنفس الطريقة (shadowing).','Pause after a good sentence and say it the same way (shadowing).')}</li></ul>
      <a class="muted" style="font-size:13px" href="https://www.youtube.com/playlist?list=${id}" target="_blank" rel="noopener">${L('لو الفيديو مش راضي يشتغل هنا، افتحه على يوتيوب ↗','If it will not play here, open it on YouTube ↗')}</a></div>
@@ -3592,8 +3600,9 @@ function renderWatch(){
    <div class="list">${more.map(x=>itemHTML(x,true)).join('')}</div></div>`;
 }
 // back bar: on screens you go into (a book, a player, the test) a back button stays at the top
-let navCount=0;
-window.addEventListener('hashchange',()=>navCount++);
+let trail=[location.hash],prevHash=null;
+window.addEventListener('hashchange',e=>{const h=location.hash,i=trail.indexOf(h);prevHash=new URL(e.oldURL).hash;
+  if(!PARENT[curView()])trail=[h];else if(i>=0)trail.length=i+1;else trail.push(h)});
 // cards pop in only when a screen opens, not on every re-render
 const popIn=()=>{const c=document.documentElement.classList;c.add('enter');clearTimeout(popIn.t);popIn.t=setTimeout(()=>c.remove('enter'),900)};popIn();window.addEventListener('hashchange',popIn);
 
@@ -3611,7 +3620,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-again]');i
 document.addEventListener('submit',e=>{if(e.target.id!=='myLinkForm')return;e.preventDefault();myLink=$('myLinkIn').value.trim();store.set('fr-mylink',myLink);if(location.hash==='#watch/link')renderWatch();else location.hash='#watch/link'});
 const PARENT={read:h=>h.includes('/')?'#read':'#more',watch:()=>'#more',test:()=>'#today',settings:()=>'#today',ielts:h=>h.includes('/')?'#ielts':'#speak',fluent:h=>h.includes('/')?'#fluent':'#speak'};
 function drawBackbar(v){const b=$('backbar');b.hidden=!PARENT[v];if(!b.hidden)$('backBtn').textContent=L('→ رجوع','← Back')}
-$('backBtn').addEventListener('click',()=>{const v=curView();if(navCount>0){navCount-=2;history.back()}else location.hash=PARENT[v](location.hash)});
+$('backBtn').addEventListener('click',()=>{const to=trail.length>1?trail.at(-2):PARENT[curView()](location.hash);if(to===prevHash)history.back();else location.replace(to||'#')});
 /* =========================================================
    Bobo: the site's own mascot, a speech bubble with the route's yellow scarf (from the logo).
    mascot(mood,size): happy | wave | cheer | oops | think | talk
@@ -4117,6 +4126,9 @@ function ieQ(q,id,heads){
   return `<li class="ie-q" data-q="${id}"><p dir="ltr" class="ltr">${esc(q.q)}${lim}</p>${body}<p class="ie-fb" hidden></p></li>`;
 }
 const ieNorm=s=>s.toLowerCase().replace(/[£$,.]/g,m=>m==='.'?'.':'').replace(/\s+/g,' ').trim();
+// one tap on Submit must not throw away a test that is still half empty
+function ieSure(box){const n=[...box.querySelectorAll('.ie-q')].filter(q=>!q.querySelector('input:checked')&&![...q.querySelectorAll('.ie-gap,select')].some(x=>x.value.trim())).length;
+  return !n||confirm(L(`فيه ${n} سؤال من غير إجابة. تسلّم كده؟`,`${n} questions have no answer. Submit anyway?`))}
 function ieMark(qs,root,pre){
   let c=0;qs.forEach((q,i)=>{const id=pre+i,li=root.querySelector(`[data-q="${id}"]`);let v='',ok=false,right='';
     if(q.type==='gap'){v=ieNorm(li.querySelector('input').value);ok=q.a.some(a=>ieNorm(a)===v||ieNorm(a).replace(/\./g,'')===v.replace(/[.:]/g,''));right=q.a[0]}
@@ -4148,7 +4160,7 @@ function ieListening(box,set,once,done){
   box.querySelectorAll('[data-iplay]').forEach(b=>b.onclick=()=>{
     const p=parts[+b.dataset.iplay];b.disabled=true;b.textContent=L('بيتكلم...','Playing...');
     playLines(p.lines,{rate:.95,onDone:()=>{b.textContent=once?L('خلص','Done'):'▶ '+L('اسمع تاني','Listen again');b.disabled=once},onFail:()=>{if(sub)return;b.disabled=false;b.textContent='▶ '+L('اسمع','Listen');toast(L('الصوت مشتغلش، جرّب تاني.','Audio did not play, try again.'))}})});
-  box.querySelector('[data-idone]').onclick=e=>{
+  box.querySelector('[data-idone]').onclick=e=>{if(!ieSure(box))return;
     sub=true;try{speechSynthesis.cancel()}catch(_){}if(curPlay)curPlay.finish(false);
     let c=0,n=0;parts.forEach((p,pi)=>{c+=ieMark(p.qs,box,'p'+pi+'q');n+=p.qs.length});
     box.querySelectorAll('.ie-script').forEach(d=>d.hidden=false);e.target.remove();done(rawBand(c,n),{c,n});
@@ -4162,7 +4174,7 @@ function ieReading(box,set,limit,done){
    <div class="panel"><ol class="ie-qs">${qs.map((q,i)=>ieQ(q,'r'+i,heads)).join('')}</ol></div>
    <button class="btn big wide" data-idone>${L('سلّم الإجابات','Submit answers')}</button><div class="ie-res"></div>`;
   ieClock(box.querySelector('.ie-clock'),limit);
-  box.querySelector('[data-idone]').onclick=e=>{clearInterval(ieTimer);const c=ieMark(qs,box,'r');e.target.remove();done(rawBand(c,qs.length),{c,n:qs.length})};
+  box.querySelector('[data-idone]').onclick=e=>{if(!ieSure(box))return;clearInterval(ieTimer);const c=ieMark(qs,box,'r');e.target.remove();done(rawBand(c,qs.length),{c,n:qs.length})};
 }
 function ieWriting(box,task,done){
   const [k,i]=task.split('-'),t1=k==='w1',gt=ie.type==='gt',minW=t1?150:250,limit=t1?20:40;
@@ -4193,15 +4205,16 @@ function ieWriting(box,task,done){
 }
 function ieSpeaking(box,task,done){
   const [k,i]=task.split('-'),p2=k==='s2',set=p2?IE_S2[+i]:IE_S1[+i];
-  const qs=p2?[set.c]:set.slice(1),want=p2?190:45,typed=!SR;
-  let qi=0,answers=[],secs=0;
+  const qs=p2?[set.c]:set.slice(1),want=p2?190:45;
+  let typed=!SR,qi=0,answers=[],secs=0;
   const qHTML=()=>p2?`<div class="panel ie-card" dir="ltr"><b>${esc(set.c)}</b><p>You should say:</p><ul>${set.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`
     :`<div class="panel ie-askq"><span class="muted">${L(`سؤال ${qi+1} من ${qs.length}`,`Question ${qi+1} of ${qs.length}`)}</span><p dir="ltr" class="ltr"><b>${esc(qs[qi])}</b></p><button class="btn ghost" data-isay>🔊 ${L('اسمع السؤال','Hear the question')}</button></div>`;
   const draw=()=>{
     box.innerHTML=`<p class="note">${p2?L('معاك دقيقة تحضّر فيها (اكتب ٣-٤ كلمات في دماغك)، وبعدها اتكلم لحد دقيقتين عن كل نقطة في الكارت.','You have one minute to prepare, then talk for up to two minutes about every point on the card.'):L('جاوب على كل سؤال بجملتين أو تلاتة، زي ما بتكلم حد.','Answer each question in two or three sentences, as in a real conversation.')}${typed?' '+L('المايك مش متاح هنا، فاكتب اللي كنت هتقوله.','The mic is not available here, so type what you would say.'):''}</p>
      ${qHTML()}<div class="ie-rec">${p2?`<p class="ie-prep" dir="ltr"></p>`:''}
      ${typed?`<textarea id="ieSay" dir="ltr" rows="${p2?10:4}" placeholder="Type your answer..."></textarea><button class="btn big wide" data-inext>${L('التالي','Next')}</button>`
-      :`<button class="btn big wide" data-irec>🎙 ${L('ابدأ الكلام','Start speaking')}</button><p class="ie-live" dir="ltr"></p>`}</div><div class="ie-res"></div>`;
+      :`<button class="btn big wide" data-irec>🎙 ${L('ابدأ الكلام','Start speaking')}</button><p class="ie-live" dir="ltr"></p><button class="btn ghost wide" data-totype>${L('اكتب بدل ما تتكلم','Type instead')}</button>`}</div><div class="ie-res"></div>`;
+    const ty=box.querySelector('[data-totype]');if(ty)ty.onclick=()=>{if(sp.rec)return;typed=true;draw()};
     const sq=box.querySelector('[data-isay]');if(sq){sq.onclick=()=>say(qs[qi]);say(qs[qi])}
     if(p2){const pr=box.querySelector('.ie-prep');let left=60;pr.textContent='Preparation: 1:00';const t=setInterval(()=>{if(!document.body.contains(pr)||left<=0){clearInterval(t);return}left--;pr.textContent=left?`Preparation: 0:${String(left).padStart(2,'0')}`:L('يلا اتكلم!','Start talking!')},1000)}
     const nx=box.querySelector('[data-inext]');if(nx)nx.onclick=()=>{answers.push(box.querySelector('#ieSay').value);next()};
@@ -4236,7 +4249,7 @@ function ieRunTest(v){
    <p class="muted">${L(`الجزء ${step} من ٤. كل جزء بيتحفظ لوحده، فممكن تكمل بعدين.`,`Part ${step} of 4. Each part is saved, so you can continue later.`)}</p><div id="ieBox" class="stack"></div></div>`;
   const box=$('ieBox'),fin=(band)=>{ie.cur.res[sk]=band;saveIe();addXP(10,{msg:L('جزء خلص!','Part done!')});
     box.insertAdjacentHTML('beforeend',`<button class="btn big wide" data-inxt>${IE_SK.every(s=>ie.cur.res[s]!=null)?L('شوف النتيجة','See the result'):L('الجزء اللي بعده','Next part')}</button>`);
-    box.querySelector('[data-inxt]').onclick=()=>{if(IE_SK.every(s=>ie.cur.res[s]!=null))ieFinish();else renderIelts()}};
+    box.querySelector('[data-inxt]').onclick=()=>{if(IE_SK.every(s=>ie.cur.res[s]!=null))ieFinish();else renderIelts();scrollTo(0,0)}};
   if(sk==='L')ieListening(box,IE_LISTEN[m],true,fin);
   else if(sk==='R')ieReading(box,IE_READ[m],20,fin);
   else if(sk==='W')ieWriting(box,IE_TEST[m].W,fin);
@@ -4399,13 +4412,13 @@ function flIntro(v){
   v.querySelector('[data-flstart]').onclick=()=>{fl={start:today(),done:{},hist:[]};saveFl();renderFluent()};
 }
 function flMark(d,t,extra){fl.done[d+':'+t]=1;if(extra)fl.hist.push({...extra,d:today(),day:d});saveFl();addXP(t==='check'?20:10,{msg:t==='check'?L('اختبار الأسبوع خلص!','Weekly check done!'):L('برافو!','Nice one!')})}
-function flDo(v,d,t){
+function flDo(v,d,t,typing=!SR){
   if(!fl||!flTasks(d).includes(t)){location.hash='fluent';return}
   const wk=flWeek(d),back=`<a class="btn big wide" href="#fluent">${L('رجوع للخطة','Back to the plan')}</a>`;
   if(t==='phrases'){
     const ph=[0,1,2].map(i=>wk[5][(d%6*3+i)%6]);
     v.innerHTML=`<div class="stack"><h1 class="st">${L('عبارات جاهزة','Ready-made phrases')}</h1><p class="muted">${L('اسمع كل عبارة وقولها بصوت عالي ٣ مرات، وبعدين قول جملة كاملة بيها عن نفسك.','Hear each phrase, say it aloud three times, then make your own sentence with it.')}</p>
-     ${ph.map(([e,a],i)=>`<div class="panel fl-ph"><button class="btn ghost" data-flsay="${i}" aria-label="${L('اسمع','Listen')}">🔊</button><div><b dir="ltr" class="ltr">${esc(e)}</b><p class="muted">${a}</p></div></div>`).join('')}
+     ${ph.map(([e,a],i)=>`<div class="panel fl-ph"><button class="btn ghost" data-flsay="${i}" aria-label="${L('اسمع','Listen')}">🔊</button><div><b dir="ltr" class="ltr">${esc(e)}</b>${mean(e,a)?`<p class="muted">${esc(mean(e,a))}</p>`:''}</div></div>`).join('')}
      <button class="btn big wide" data-fldone>${L('قلتهم ✓','I said them ✓')}</button></div>`;
     v.querySelectorAll('[data-flsay]').forEach(b=>b.onclick=()=>say(ph[+b.dataset.flsay][0].replace(/\.\.\./g,'')));
     v.querySelector('[data-fldone]').onclick=e=>{flMark(d,t);e.target.outerHTML=back};return;
@@ -4419,13 +4432,14 @@ function flDo(v,d,t){
        ${SR?`<button class="btn big wide" data-flrec>🎙 ${L('قولها','Say it')}</button>`:`<button class="btn big wide" data-flnext>${L('قلتها، اللي بعدها','Said it, next')}</button>`}<p class="ie-live" dir="ltr"></p><div class="fl-res"></div></div>`;
       const pl=()=>playLines([dl[li]],{rate:.92});v.querySelector('[data-flplay]').onclick=pl;pl();
       const nx=()=>{if(++li<dl.length)draw();else{const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length*100):null;flMark(d,t);
-        v.querySelector('.fl-res').innerHTML=`<p class="lt-ok">${avg==null?L('خلصت الحوار!','Dialogue done!'):L(`نطقت ${avg}% من الكلمات صح.`,`You said ${avg}% of the words clearly.`)}</p>`+back;v.querySelectorAll('[data-flrec],[data-flnext]').forEach(b=>b.remove())}};
+        v.querySelector('.fl-res').innerHTML=`<p class="lt-ok">${avg==null?L('خلصت الحوار!','Dialogue done!'):L(`نطقت ${avg}% من الكلمات صح.`,`You said ${avg}% of the words clearly.`)}</p>`+back;v.querySelectorAll('[data-flrec],[data-flnext],[data-flskip]').forEach(b=>b.remove())}};
       const fn=v.querySelector('[data-flnext]');if(fn)fn.onclick=nx;
       const rb=v.querySelector('[data-flrec]');if(rb)rb.onclick=()=>{if(sp.rec){stopRec();return}const live=v.querySelector('.ie-live');let heard='';rb.textContent='■ '+L('خلصت','Done');
         sp.rec=listen({onText:x=>{heard=x;live.textContent=x},onError:c=>{if(c!=='no-speech'&&c!=='aborted')toast(micMsg(c))},onEnd:()=>{sp.rec=null;
           const hits=matchWords(toWords(s),toWords(heard)),pct=hits.filter(Boolean).length/hits.length;scores.push(pct);
           live.innerHTML=toWords(s).map((w,i)=>`<span class="${hits[i]?'ok':'bad'}">${esc(w)}</span>`).join(' ');
-          rb.textContent=pct>=.6?L('حلو! اللي بعدها','Good! Next'):L('جرّب تاني','Try again');rb.onclick=pct>=.6?nx:()=>draw()}})};
+          rb.textContent=pct>=.6?L('حلو! اللي بعدها','Good! Next'):L('جرّب تاني','Try again');rb.onclick=pct>=.6?nx:()=>draw();
+          if(pct<.6){rb.insertAdjacentHTML('afterend',`<button class="btn ghost wide" data-flskip>${L('عدّيها','Skip it')}</button>`);v.querySelector('[data-flskip]').onclick=nx}}})};
     };draw();return;
   }
   // free talk and the weekly check share one screen
@@ -4434,12 +4448,12 @@ function flDo(v,d,t){
    <div class="panel ie-askq"><p dir="ltr" class="ltr"><b>${esc(q)}</b></p><button class="btn ghost" data-flq>🔊 ${L('اسمع السؤال','Hear the question')}</button></div>
    <p class="note">${L('ماتوقفش عشان تدور على كلمة. لو مش عارفها قولها بطريقة تانية. واستخدم عبارات الأسبوع: ','Do not stop to search for a word: say it another way. Use this week\'s phrases: ')}<span dir="ltr">${wk[5].slice(0,3).map(p=>esc(p[0])).join(' · ')}</span></p>
    <div class="fl-clock" dir="ltr">0:00 / ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</div>
-   ${SR?`<button class="btn big wide" data-flgo>🎙 ${L('ابدأ الكلام','Start talking')}</button><p class="ie-live" dir="ltr"></p>`:`<textarea id="flTxt" dir="ltr" rows="8" placeholder="Type what you would say..."></textarea><button class="btn big wide" data-flgo>${L('خلصت','Done')}</button>`}
+   ${!typing?`<button class="btn big wide" data-flgo>🎙 ${L('ابدأ الكلام','Start talking')}</button><p class="ie-live" dir="ltr"></p><button class="btn ghost wide" data-totype>${L('اكتب بدل ما تتكلم','Type instead')}</button>`:`<textarea id="flTxt" dir="ltr" rows="8" placeholder="Type what you would say..."></textarea><button class="btn big wide" data-flgo>${L('خلصت','Done')}</button>`}
    <div class="fl-res"></div></div>`;
   v.querySelector('[data-flq]').onclick=()=>say(q);
   const clock=v.querySelector('.fl-clock'),go=v.querySelector('[data-flgo]');
   const finish=async(text,used)=>{
-    go.remove();const w=ieWords(text),n=w.length;if(n<5){v.querySelector('.fl-res').innerHTML=`<p class="note">${L('ماسمعتش كلام كفاية. جرّب تاني.','Not enough speech. Try again.')}</p><button class="btn wide" data-flagain>${L('تاني','Again')}</button>`;v.querySelector('[data-flagain]').onclick=()=>flDo(v,d,t);return}
+    go.remove();v.querySelector('[data-totype]')?.remove();const w=ieWords(text),n=w.length;if(n<5){v.querySelector('.fl-res').innerHTML=`<p class="note">${L('ماسمعتش كلام كفاية. جرّب تاني.','Not enough speech. Try again.')}</p><button class="btn wide" data-flagain>${L('تاني','Again')}</button>`;v.querySelector('[data-flagain]').onclick=()=>flDo(v,d,t,typing);return}
     v.querySelector('.fl-res').innerHTML=`<p class="muted">${L('بيصحّح...','Marking...')}</p>`;
     const fix=text.replace(/\bi\b/g,'I'),ms=await ltCheck(fix,true),fill=flFillers(w),wpm=used>=5?n/(used/60):null,r=estSpeaking(text,used,secs*2,ms?ms.length:null);
     flMark(d,t,chk?{wpm:wpm||0,n,fill,err:ms?ms.length:null,band:r.band}:null);
@@ -4447,7 +4461,8 @@ function flDo(v,d,t){
      <p class="muted" style="font-size:13px">${wpm&&wpm<90?L('حاول تتكلم أسرع شوية ومن غير وقفات طويلة. الطبيعي ١٢٠-١٥٠ كلمة في الدقيقة.','Try to speak a bit faster with fewer long pauses. Natural speech is 120-150 words a minute.'):''} ${fill>3?L('قلّل "um" و"you know": بدلهم استخدم عبارة من عبارات الأسبوع.','Cut down "um" and "you know": use one of this week\'s phrases instead.'):''}</p></div>
      <div class="panel"><p class="label">${L('اللي قلته','What you said')}</p>${ltHTML(fix,ms)}</div>${back}`;
   };
-  if(!SR){go.onclick=()=>{const tx2=v.querySelector('#flTxt').value;v.querySelector('#flTxt').readOnly=true;finish(tx2,0)};return}
+  if(!typing)v.querySelector('[data-totype]').onclick=()=>{if(!sp.rec)flDo(v,d,t,true)};
+  if(typing){go.onclick=()=>{const tx2=v.querySelector('#flTxt').value;v.querySelector('#flTxt').readOnly=true;finish(tx2,0)};return}
   go.onclick=()=>{
     if(sp.rec){stopRec();return}
     const live=v.querySelector('.ie-live'),t0=Date.now();let txt='';go.textContent='■ '+L('خلصت','Done');go.classList.add('rec');

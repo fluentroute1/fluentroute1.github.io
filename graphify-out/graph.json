@@ -1679,6 +1679,12 @@
       "label": "Simplify pass (2026-12-23) in index.html: one job per screen. Today = greeting, road, tasks with only the next one open (taskLink); IELTS and 12-week plans moved to Practice (plansHTML); map shows only the current level (mapAll button); seven stages folded; levelPick menu replaces level buttons in Practice and Library; PC sidebar lists screens first",
       "file_type": "code",
       "source_file": "index.html"
+    },
+    {
+      "id": "user_walk_2026_12_23",
+      "label": "User walk (2026-12-23) in index.html: whole site used as a visitor and fixed. Word popup (wpop) stays on screen; meanings in the learner's language (natLang, mean, fillDef, i18n keys w|word and w|us word); Back follows trail; Type instead and Skip it when the mic fails; ieSure asks before submitting blank IELTS answers; each test part starts at the top; level test mistakes show the word; tools/i18n/add.js adds single translations",
+      "file_type": "code",
+      "source_file": "index.html"
     }
   ],
   "links": [
@@ -3570,6 +3576,13 @@
     {
       "source": "simplify_one_job_per_screen",
       "target": "phone_pass_2026_12_23",
+      "relation": "refines",
+      "confidence": "EXTRACTED",
+      "source_file": "index.html"
+    },
+    {
+      "source": "user_walk_2026_12_23",
+      "target": "simplify_one_job_per_screen",
       "relation": "refines",
       "confidence": "EXTRACTED",
       "source_file": "index.html"
