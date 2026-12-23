@@ -165,3 +165,4 @@ footer{display:flex;flex-wrap:wrap;gap:18px;padding-block:28px;font-size:15px;co
   .quiz,.result,.faq{grid-template-columns:1fr;gap:34px}.quiz .head{position:static;display:grid;grid-template-columns:1fr 92px;column-gap:14px;align-items:end}.quiz .head p{grid-column:1/-1}.judge{width:92px;height:100px;margin:0;grid-area:1/2}
   .q{padding:20px 18px}.ask{font-size:19px}.opts button{padding:12px 17px}.sheet{padding:28px 24px}
 }
+.eg{text-align:center;font-weight:700;font-size:18px;margin-bottom:10px}

@@ -4,6 +4,7 @@ const LV=['A1','A2','B1','B2','C1','C2'];
 const NAMES={en:'English',ar:'العربية',es:'Español',fr:'Français',pt:'Português',de:'Deutsch',it:'Italiano',tr:'Türkçe',ru:'Русский',hi:'हिन्दी',id:'Bahasa Indonesia','zh-CN':'简体中文',ja:'日本語',ko:'한국어',ur:'اردو',fa:'فارسی',vi:'Tiếng Việt'};
 // intro of the three practice questions
 const PICK={en:'Tap an answer and Bobo tells you why. These three are for practice and do not appear in the test.',ar:'اختر إجابة وسيخبرك Bobo بالسبب. هذه الأسئلة للتدريب ولا تظهر في الاختبار.',es:'Toca una respuesta y Bobo te explica por qué. Estas tres son para practicar y no aparecen en el test.',fr:'Touchez une réponse et Bobo vous explique pourquoi. Ces trois questions servent d\'entraînement et ne sont pas dans le test.',pt:'Toque em uma resposta e o Bobo explica o motivo. Estas três são para praticar e não aparecem no teste.',de:'Tippe auf eine Antwort und Bobo erklärt sie dir. Diese drei sind zum Üben und kommen im Test nicht vor.',it:'Tocca una risposta e Bobo ti spiega perché. Queste tre servono per esercitarsi e non compaiono nel test.',tr:'Bir yanıta dokunun, Bobo nedenini açıklasın. Bu üç soru alıştırma içindir ve testte çıkmaz.',ru:'Нажмите на ответ, и Bobo объяснит почему. Эти вопросы для тренировки, в тесте их нет.',hi:'जवाब पर टैप करें, Bobo वजह बताएगा। ये तीनों अभ्यास के लिए हैं और टेस्ट में नहीं आते।',id:'Ketuk satu jawaban dan Bobo menjelaskan alasannya. Ketiga soal ini untuk latihan dan tidak muncul di tes.','zh-CN':'点一个答案，Bobo 会告诉你原因。这三题仅供练习，不会出现在测试中。',ja:'答えをタップすると、Bobo が理由を説明します。この3問は練習用で、テストには出ません。',ko:'답을 누르면 Bobo가 이유를 알려 줍니다. 이 세 문제는 연습용이며 테스트에는 나오지 않습니다.',ur:'جواب پر ٹیپ کریں، Bobo وجہ بتائے گا۔ یہ تینوں مشق کے لیے ہیں اور ٹیسٹ میں نہیں آتے۔',fa:'روی یک پاسخ بزنید تا Bobo دلیلش را بگوید. این سه پرسش برای تمرین‌اند و در آزمون نمی‌آیند.',vi:'Chạm vào một đáp án, Bobo sẽ giải thích lý do. Ba câu này để luyện tập và không có trong bài kiểm tra.'};
+const EXAMPLE={"en":"Example result","ar":"مثال على النتيجة","es":"Ejemplo de resultado","fr":"Exemple de résultat","pt":"Exemplo de resultado","de":"Beispielergebnis","it":"Esempio di risultato","tr":"Örnek sonuç","ru":"Пример результата","hi":"नतीजे का उदाहरण","id":"Contoh hasil","zh-CN":"结果示例","ja":"結果の例","ko":"결과 예시","ur":"نتیجے کی مثال","fa":"نمونه نتیجه","vi":"Kết quả mẫu"};
 const P={...require('./lang0.js')};
 for(const [l,t] of Object.entries({...require('./lang1.js'),...require('./lang2.js')}))
   P[l]={...t,dir:['ur','fa'].includes(l)?'rtl':'ltr',path:l+'/',app:'/?lang='+l+'#test',q:P.en.q.map((q,i)=>[...q.slice(0,4),t.why[i]])};
@@ -94,7 +95,7 @@ ${alts('link','>').join('\n')}
   </div>
 </section>
 <section class="result wrap">
-  <div class="sheet" data-r data-ui aria-hidden="true"><strong dir="ltr">B2</strong><ul>${p.parts.map(([a],i)=>`<li><span>${a}</span><i style="--w:${SCORE[i]}%;--i:${i}"></i></li>`).join('')}</ul></div>
+  <div class="sheet" data-r data-ui ><p class="eg">${EXAMPLE[l]}</p><strong dir="ltr">B2</strong><ul>${p.parts.map(([a],i)=>`<li><span>${a}</span><i style="--w:${SCORE[i]}%;--i:${i}"></i></li>`).join('')}</ul></div>
   <div>
     <h2 data-r>${p.res}</h2>
     <ul class="gets">
