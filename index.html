@@ -401,20 +401,48 @@ html.motion.js .rv.in{opacity:1;transform:none}
 .chara.talk .nm{background:var(--accent);color:var(--surface)}
 .chara .mouth>*{display:none}
 .chara svg[data-m="0"] .v0,.chara svg[data-m="M"] .vM,.chara svg[data-m="S"] .vS,.chara svg[data-m="E"] .vE,.chara svg[data-m="A"] .vA,.chara svg[data-m="O"] .vO,.chara svg[data-m="U"] .vU,.chara svg[data-m="F"] .vF{display:inline}
-.chara .torso{animation:breathe 3.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-.chara .head{animation:sway 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 92%}
-.chara:nth-child(even) .head{animation-delay:-2.3s}.chara:nth-child(even) .torso{animation-delay:-1.4s}
-.chara.talk .torso{animation-duration:2.4s}
-.chara .hd{transform:rotate(var(--tilt,0deg)) translateY(var(--nod,0px));transform-box:fill-box;transform-origin:50% 90%;transition:transform .14s ease-out}
-.chara .eye{transform-box:fill-box;transform-origin:center;transition:transform .07s}
-.chara svg.blink .eye{transform:scaleY(.08)}
-.chara .pupil{transform:translate(var(--gx,0px),var(--gy,0px));transition:transform .28s cubic-bezier(.3,.7,.2,1)}
-.chara .arm{transform-box:view-box;transform-origin:120px 158px;transition:transform .38s cubic-bezier(.3,.7,.2,1)}
-.chara svg.gest .arm{transform:rotate(-46deg)}
-.chara .brows{transition:transform .18s ease-out}
-.chara svg.brow .brows{transform:translateY(-3.5px)}
-@keyframes breathe{50%{transform:scaleY(1.025)}}
-@keyframes sway{25%{transform:rotate(-1.8deg)}75%{transform:rotate(1.8deg)}}
+/* only the speaker's mouth is open: listeners smile with it closed */
+.cast:has(.talk) .chara:not(.talk) .v0{display:none}.cast:has(.talk) .chara:not(.talk) .vC{display:inline}
+.chara svg *{transform-box:view-box}
+.chara .all,.chara .shd{transform-origin:154px 404px}.chara .torso{transform-origin:154px 336px}
+.chara .head,.chara .hd{transform-origin:160px 184px}.chara .hairb{transform-origin:160px 60px}.chara .swing{transform-origin:142px 224px}
+.chara .ar{transform-origin:192px 228px}.chara .fore{transform-origin:217px 264px}.chara .al{transform-origin:92px 284px}
+.chara .hd{transform:rotate(calc(var(--tilt,0deg) + var(--lean,0deg))) translateY(var(--nod,0px));transition:transform .16s ease-out}
+.chara .face{transform:translate(calc(var(--gx,0px)*2.4),calc(var(--gy,0px)*2));transition:transform .4s cubic-bezier(.34,1.4,.64,1)}
+.chara .shut,.chara svg.blink .eyes{opacity:0}.chara svg.blink .shut{opacity:1}
+.chara .brows{transition:transform .22s cubic-bezier(.34,1.56,.64,1)}.chara svg.brow .brows{transform:translateY(-6px)}
+.chara .ar,.chara .fore,.chara .al{transition:transform .45s cubic-bezier(.34,1.4,.64,1)}
+.chara svg.g1 .ar{transform:rotate(-58deg)}.chara svg.g1 .fore{transform:rotate(-92deg)}
+.chara svg.g2 .ar{transform:rotate(-24deg)}.chara svg.g2 .fore{transform:rotate(-62deg)}
+.chara svg.g3 .ar{transform:rotate(8deg)}.chara svg.g3 .fore{transform:rotate(104deg)}
+/* idle: the body dips, the head, hair and scarf follow a moment later */
+.motion .chara .torso{animation:pal-dip 2.8s ease-in-out infinite}
+.motion .chara .head{animation:pal-head 5.6s ease-in-out infinite}
+.motion .chara .hairb{animation:pal-hair 2.8s ease-in-out -.5s infinite}
+.motion .chara .swing{animation:pal-swing 2.8s ease-in-out -.7s infinite}
+.motion .chara:nth-child(even) :is(.torso,.hairb){animation-duration:3.3s}.motion .chara:nth-child(even) .head{animation-delay:-2.5s}
+@keyframes pal-dip{50%{transform:translateY(4px) scale(1.012,.982)}}
+@keyframes pal-head{0%,100%{transform:none}25%{transform:rotate(3deg)}70%{transform:rotate(-3deg)}}
+@keyframes pal-hair{50%{transform:rotate(-2.5deg) scale(1.015)}}
+@keyframes pal-swing{50%{transform:rotate(9deg)}}
+.motion .chara.talk .torso{animation:pal-talk .62s ease-in-out infinite}
+@keyframes pal-talk{50%{transform:translateY(3px) scale(1.01,.985)}}
+.motion .cast:has(.talk) .chara:not(.talk) .head{animation:pal-nod 2.8s ease-in-out infinite}
+@keyframes pal-nod{0%,55%,100%{transform:none}65%,85%{transform:translateY(6px) rotate(2deg)}75%{transform:translateY(1px)}}
+/* pop in with the screen, one after the other */
+.chara svg{transform-origin:50% 97%}
+.motion.enter .chara svg{animation:mintro .8s cubic-bezier(.3,1.5,.5,1) both}.chara:nth-child(3) svg{animation-delay:.07s!important}.chara:nth-child(4) svg{animation-delay:.14s!important}.chara:nth-child(5) svg{animation-delay:.21s!important}
+.motion .scene-bg .cl{animation:pal-cloud 9s ease-in-out infinite alternate}
+@keyframes pal-cloud{to{transform:translateX(34px)}}
+/* hello: a wave with smiling eyes, one friend at a time; the one beside the next lesson keeps waving */
+.motion .chara .act .ar{animation:pal-wu 2.6s ease-in-out}.motion .chara .act .fore{animation:pal-wf 2.6s ease-in-out}
+.motion .chara .act .eyes{animation:pal-off 2.6s step-end}.motion .chara .act .shut{animation:pal-on 2.6s step-end}
+.motion .guide.chara .ar{animation:pal-wu 4.6s ease-in-out infinite}.motion .guide.chara .fore{animation:pal-wf 4.6s ease-in-out infinite}
+.motion .guide.chara .eyes{animation:pal-off 4.6s step-end infinite}.motion .guide.chara .shut{animation:pal-on 4.6s step-end infinite}
+@keyframes pal-wu{0%,86%,100%{transform:none}14%,72%{transform:rotate(-68deg)}}
+@keyframes pal-wf{0%,86%,100%{transform:none}14%{transform:rotate(-96deg)}25%,47%{transform:rotate(-70deg)}36%,58%{transform:rotate(-114deg)}72%{transform:rotate(-94deg)}}
+@keyframes pal-off{0%{opacity:1}18%{opacity:0}62%{opacity:1}}
+@keyframes pal-on{0%{opacity:0}18%{opacity:1}62%{opacity:0}}
 /* personal map */
 .maphead{display:flex;gap:14px;align-items:center}
 .maphead p{margin:0}
@@ -449,7 +477,7 @@ html:not(.motion) .mpath path{stroke-dashoffset:0}
 @keyframes pulseN{0%{box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000),0 0 0 0 color-mix(in srgb,var(--c) 55%,transparent)}100%{box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000),0 0 0 20px transparent}}
 .guide{position:absolute;inset-inline-start:calc(100% + 4px);top:-14px;display:grid;justify-items:center;width:86px;pointer-events:none}
 .guide.l{inset-inline:auto;left:auto;right:calc(100% + 4px)}.guide.r{inset-inline:auto;right:auto;left:calc(100% + 4px)}
-.guide svg{width:72px;height:auto}
+.guide svg{width:var(--gw);height:auto}
 .guide em{font-style:normal;font-size:12px;font-weight:700;background:var(--accent);color:var(--surface);padding:2px 8px;border-radius:99px;white-space:nowrap}
 .sheet-wrap{position:fixed;inset:0;z-index:40;background:rgba(5,8,20,.55);display:grid;place-items:end center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
 .sheet{width:min(640px,100%);max-height:88vh;overflow:auto;background:var(--surface);border-radius:24px;padding:18px 18px 22px;display:grid;gap:12px;animation:rise .35s var(--ease)}
@@ -1401,6 +1429,7 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
   .mnode{translate:calc(var(--x)*.76) 0}
 }
 /* ===== one job per screen (Dec 2026) ===== */
+.guide{--gw:min(122px,calc(50vw - 60px));--ga:min(calc(100% + 4px),calc(50% + 50vw - 8px - var(--gw)));width:var(--gw);top:auto;bottom:-22px}.guide.r{left:var(--ga)}.guide.l{right:var(--ga)}.mrow:has(.guide){margin-top:72px}
 .guide em{width:max-content;max-width:104px;overflow-wrap:break-word}
 .task:not(.next):not(.done) :is(.t-sub,.t-prog,.t-num){display:none}
 .plan-card .task:not(.next){align-items:center}
@@ -2380,78 +2409,85 @@ $('v-more').addEventListener('change',e=>{if(e.target.id!=='libLv')return;fLv=+e
    talking characters
    ========================================================= */
 const CHARS={
-  Emma:{skin:'#F6CDAE',shade:'#E3A98A',hair:'#B5562A',hairHi:'#DD8550',shirt:'#2F4FE0',shirtSh:'#2238B0',iris:'#3E7A4C',style:'bob',g:'f',extra:'earrings'},
-  Jack:{skin:'#E8B48C',shade:'#CF9469',hair:'#3A2A20',hairHi:'#5C4434',shirt:'#17885A',shirtSh:'#0F6A45',iris:'#4A3324',style:'short',g:'m',extra:''},
-  Sara:{skin:'#C98B66',shade:'#A96E4D',hair:'#231B1A',hairHi:'#43352F',shirt:'#C9373B',shirtSh:'#9E2328',iris:'#3A2418',style:'bun',g:'f',extra:'band'},
-  Leo:{skin:'#8E5B3C',shade:'#74462D',hair:'#171111',hairHi:'#3A2C27',shirt:'#F2B705',shirtSh:'#C99500',iris:'#2B1A10',style:'curly',g:'m',extra:'glasses'},
+  Emma:{g:'f',skin:'#F9CFAE',shade:'#EDB591',deep:'#DB9470',brow:'#8E3626',top:'#FFC84A',topSh:'#F0AE34',line:'#E09B22',leg:['#7F97EE','#93A8F5'],shoe:['#C9483F','#DB574C','#F07A6C']},
+  Jack:{g:'m',skin:'#EDBE95',shade:'#DCA377',deep:'#C48455',brow:'#4A2E22',top:'#5F80EE',topSh:'#4A68D2',line:'#3E59BC',leg:['#C7A377','#D9B78B'],shoe:['#2F8373','#3F9E8B','#FBF3E4']},
+  Sara:{g:'f',skin:'#CF9269',shade:'#B87B53',deep:'#9C613C',brow:'#33213A',top:'#EF7F78',topSh:'#D9645F',line:'#C2504D',leg:['#A47BC4','#B78FD6'],shoe:['#E0A52E','#FFC84A','#FBF3E4']},
+  Leo:{g:'m',skin:'#9A6444',shade:'#835236',deep:'#6B3F28',brow:'#2B1B1D',top:'#45A893',topSh:'#358D7A',line:'#2C7767',leg:['#6179DA','#758CE8'],shoe:['#D9653A','#EE7C4C','#FBF3E4']},
 };
-// Illustrated 2-D characters. The mouth has seven shapes (visemes) chosen from the letters being spoken;
-// eyes have a movable pupil group (gaze), the head has an inner group that tilts with speech.
-const INK='#2A1F26';
+// The route friends, drawn by hand: every one has a coat, a pose and a thing of their own (Emma her hat and scarf, Jack his
+// headphones, Sara her book, Leo his camera). Left arm holds, right arm (upper + fore) gestures.
+// The mouth has seven shapes (visemes) chosen from the letters being spoken; vC is the closed smile of a listener.
+const INK='#33213A',ROUTE='#FFC84A',CREAM='#FBF3E4';let charN=0;
 function charSVG(n){
-  const c=CHARS[n],o=`stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
-  const hi=d=>`<path d="${d}" stroke="${c.hairHi}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const c=CHARS[n],id='ch'+(++charN),p=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,ln=(d,s,w,x='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`,ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+  const long=n==='Jack'||n==='Leo'; // a short jacket and longer legs
+  const coat=long?'M118 208C106 244 100 284 98 318q56 18 112 0C208 284 202 244 190 208q-36-14-72 0z':n==='Sara'?'M118 208C110 240 108 262 104 286q50 16 100 0C200 262 198 240 190 208q-36-14-72 0z':'M118 208C108 262 94 304 84 338q68 24 138 2C212 296 200 256 190 208q-36-14-72 0z';
+  const head=long?'M106 104c0-38 22-58 54-58s54 20 52 58l-3 32c-4 28-24 43-49 43s-45-15-49-43z':'M106 112c-2-44 22-66 54-66s54 24 52 66c-2 40-24 66-54 66s-50-26-52-66z';
   const back={
-    // chin-length wavy bob with a deep side part
-    bob:`<path d="M38 86C36 48 56 26 82 26c27 0 45 21 42 60l1 30q-6 9-14 4q-6 9-15 3q-7 7-15 1q-8 6-15 0q-8 5-14-2q-9 3-12-8z" fill="${c.hair}" ${o}/>${hi('M46 104q2 10 8 14M114 100q0 12-6 18')}`,
-    bun:`<circle cx="80" cy="24" r="17" fill="${c.hair}" ${o}/>${hi('M70 14q10-6 20 0')}`,
-    short:'',curly:''}[c.style];
+    Emma:p('M160 24C108 18 78 56 80 104c1 30-6 48-24 62-8 7-20 8-28 5 4 18 20 28 38 26-6 10-16 15-25 15 16 14 44 14 62-2 20 10 78 12 96-4 14 6 30 2 38-10-12 0-20-6-22-16 20-34 26-86 4-122-14-22-34-32-59-34z','#B94A35')+ln('M96 96c2 40-10 72-36 88M112 150c-4 22-14 36-28 46M214 130c2 22 4 38 14 50','#9C3A2A',5,'opacity=".7"'),
+    Jack:p('M104 100c-4-40 20-66 58-66s60 26 54 68l-6 26H110z','#5A3A2C'),
+    Sara:ci(186,16,30,'#4A2F4B')+ln('M170 4q12-14 32-8','#6E4A6E',5)+p('M158 28c-42 0-64 30-62 72 1 24 6 40 16 50h98c12-12 16-28 16-50 0-44-26-72-68-72z','#3F2740')+ln('M164 38q18-14 40-3',ROUTE,9),
+    Leo:p('M100 126c-20-6-28-30-18-46-8-24 10-46 32-46 12-20 42-26 60-12 24-6 46 10 48 32 20 12 22 44 2 58-2 10-10 16-18 16z','#33242B')}[n];
   const front={
-    bob:`<path d="M42 84C40 50 60 32 88 32c18 0 32 12 34 34-8-8-18-12-28-11-6 12-24 22-44 24-4 1-6 3-8 5z" fill="${c.hair}" ${o}/>${hi('M58 50q16-12 34-12')}${hi('M98 40q12 2 18 12')}<g transform="rotate(-24 108 54)"><rect x="98" y="50" width="20" height="7" rx="3.5" fill="#FFD84A" ${o}/></g>`,
-    short:`<path d="M45 76C42 44 60 28 82 28c24 0 38 16 33 46-5-12-14-20-28-21-8 0-14 4-22 0-8 6-14 13-20 23z" fill="${c.hair}" ${o}/>${hi('M66 38q12-6 26-2')}`,
-    bun:`<path d="M45 78C45 46 62 36 80 36s35 10 35 42c-8-16-20-24-35-24S53 62 45 78z" fill="${c.hair}" ${o}/>${c.extra==='band'?`<path d="M47 66q33-24 66 0" stroke="#FFD84A" stroke-width="6" fill="none" stroke-linecap="round"/>`:''}`,
-    curly:`<g fill="${c.hair}" ${o}>${[[50,58,13],[60,44,14],[76,36,15],[92,38,14],[106,48,13],[113,62,11],[46,70,10]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>${hi('M68 40q10-6 20-2')}`}[c.style];
-  const eye=x=>`<g class="eye"><ellipse cx="${x}" cy="82" rx="6.5" ry="7.5" fill="#fff" ${o}/><g class="pupil"><circle cx="${x}" cy="83" r="4.2" fill="${c.iris}"/><circle cx="${x}" cy="83" r="2" fill="${INK}"/><circle cx="${x+1.6}" cy="80.6" r="1.4" fill="#fff"/></g></g>`;
-  const lips='#6E1E2B',teeth='#FFFFFF',tongue='#E86A7A';
-  return `<svg viewBox="0 0 160 210" aria-hidden="true" data-m="0">
-    <ellipse cx="80" cy="204" rx="52" ry="6" fill="${INK}" opacity=".12"/>
-    <g class="torso">
-      <path d="M26 206c2-48 24-72 54-72s52 24 54 72z" fill="${c.shirt}" ${o}/>
-      <path d="M112 150c10 14 16 32 18 56h-18z" fill="${c.shirtSh}" opacity=".9"/>
-      <path d="M66 136l14 18 14-18" fill="none" ${o}/>
-      <path d="M34 206c0-20 4-36 12-46" fill="none" ${o}/>
-      <g class="arm"><path d="M120 158c10 12 14 26 12 40" fill="none" stroke="${c.shirt}" stroke-width="16" stroke-linecap="round"/><circle cx="132" cy="200" r="9" fill="${c.skin}" ${o}/></g>
-    </g>
-    <g class="head"><g class="hd">
-      ${back}
-      <path d="M70 116h20v20q-10 6-20 0z" fill="${c.shade}" ${o}/>
-      <ellipse cx="45" cy="88" rx="7" ry="10" fill="${c.skin}" ${o}/><ellipse cx="115" cy="88" rx="7" ry="10" fill="${c.skin}" ${o}/>
-      ${c.extra==='earrings'?`<circle cx="44" cy="100" r="3.5" fill="#FFD84A" ${o}/><circle cx="116" cy="100" r="3.5" fill="#FFD84A" ${o}/>`:''}
-      <ellipse cx="80" cy="84" rx="35" ry="38" fill="${c.skin}" ${o}/>
-      <path d="M104 62c8 10 11 24 8 38-4 10-12 18-22 21 14-12 18-36 14-59z" fill="${c.shade}" opacity=".55"/>
-      ${front}
-      <g class="brows"><path d="M60 69q7-5 14-1M86 68q7-4 14 1" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>
-      <g class="eyes">${eye(67)}${eye(93)}</g>
-      ${c.extra==='glasses'?`<g fill="none" ${o}><rect x="57" y="73" width="21" height="18" rx="6"/><rect x="82" y="73" width="21" height="18" rx="6"/><path d="M78 80h4"/></g>`:''}
-      <path d="M80 86q-4 9 1 11" fill="none" stroke="${c.shade}" stroke-width="2.6" stroke-linecap="round"/>
-      <ellipse cx="58" cy="99" rx="6" ry="3.5" fill="#EF8A8A" opacity=".45"/><ellipse cx="102" cy="99" rx="6" ry="3.5" fill="#EF8A8A" opacity=".45"/>
-      <g class="mouth">
-        <path class="v0" d="M70 106q10 8 20 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
-        <path class="vM" d="M71 107q9 2 18 0" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>
-        <g class="vS"><path d="M71 105q9 7 18 0q-9 3-18 0z" fill="${lips}" ${o}/></g>
-        <g class="vE"><path d="M67 104q13-3 26 0q-3 9-13 9t-13-9z" fill="${lips}" ${o}/><path d="M70 104.5q10-2 20 0v3h-20z" fill="${teeth}"/></g>
-        <g class="vA"><path d="M69 102q11-3 22 0q-1 16-11 16t-11-16z" fill="${lips}" ${o}/><path d="M71 103q9-2 18 0v2.5h-18z" fill="${teeth}"/><path d="M73 113q7-5 14 0q-7 4-14 0z" fill="${tongue}"/></g>
-        <g class="vO"><ellipse cx="80" cy="108" rx="7.5" ry="8.5" fill="${lips}" ${o}/><ellipse cx="80" cy="112" rx="4" ry="2.5" fill="${tongue}"/></g>
-        <g class="vU"><ellipse cx="80" cy="107" rx="4.6" ry="5.4" fill="${lips}" ${o}/></g>
-        <g class="vF"><path d="M70 106q10-3 20 0q-10 7-20 0z" fill="${lips}" ${o}/><path d="M72 103.5h16v3.5h-16z" fill="${teeth}" ${o}/></g>
-      </g>
-    </g></g></svg>`;
+    Emma:p('M96 116C92 60 118 28 164 30c36 2 58 30 54 80-6-26-16-44-32-54-14 22-50 36-76 38-6 6-11 12-14 22z','#CF5B42')+ln('M116 76c14-20 32-30 56-30M130 80c18-6 32-14 42-26','#E98367',5)
+      +p('M100 58C104 22 134 6 166 10c34 4 54 24 56 56-32-22-84-26-122-8z','#3F9E8B')+p('M190 18c18 10 30 26 32 48-10-7-22-12-34-15 6-12 6-22 2-33z','#338575')+p('M96 62c36-22 92-20 130 6q3 9-4 12C186 58 138 54 100 74q-9-3-4-12z','#4DB29D')+ci(168,8,12,ROUTE),
+    Jack:p('M102 108c-8-26-4-48 12-58-4-14 10-28 26-24 14-16 46-14 58 2 20 4 28 24 22 42-1 14-4 26-8 38-4-8-6-18-6-28-18 6-34 0-46-12-10 12-28 18-44 16-4 8-8 14-14 24z','#6E4836')+ln('M124 52c10-12 24-16 38-14M150 60c14 6 28 6 42 0','#906349',5),
+    Sara:p('M98 112c-4-44 18-78 60-78s66 30 62 76c-22-6-44-22-56-48-10 24-36 44-66 50z','#54365A')+ln('M118 76c6-14 16-22 28-26M188 58c8 6 14 14 16 24','#75507A',5),
+    Leo:p('M102 104c-6-14 0-34 12-42 12-30 80-30 92 2 12 10 14 28 8 40-6-6-10-14-12-24-26 8-58 8-84-2-4 12-8 20-16 26z','#42303A')+ln('M108 48q12-14 28-14M178 34q14 4 20 14','#5E4752',5)}[n];
+  const wear={ // around the neck, over the coat
+    Emma:p('M122 206q38-16 74 0 4 18-14 24-24 8-48 0-16-6-12-24z','#3F9E8B')+ln('M124 214q34 16 70-1','#2F8373',4)+`<g class="swing">${p('M132 224l24 4-6 46-24-6z','#4DB29D')}${p('M127 258l24 5-1 11-25-6z',CREAM)}</g>`,
+    Jack:p('M124 204q36-14 70 0 2 16-14 22-22 8-44 0-16-6-12-22z',c.topSh)+ln('M126 206q34 30 66 0',ROUTE,9)+`<rect x="112" y="196" width="21" height="32" rx="10" fill="${ROUTE}" transform="rotate(14 122 212)"/><rect x="185" y="196" width="21" height="32" rx="10" fill="${ROUTE}" transform="rotate(-14 196 212)"/><rect x="112" y="196" width="9" height="32" rx="4.5" fill="#E09B22" transform="rotate(14 122 212)"/><rect x="197" y="196" width="9" height="32" rx="4.5" fill="#E09B22" transform="rotate(-14 196 212)"/>${ln('M148 228v26M170 228v22',CREAM,4)}`,
+    Sara:p('M126 205q34-12 66 0l-32 34z',CREAM)+ln('M126 206l34 34 32-34',c.line,4),
+    Leo:p('M124 204q36-13 70 0l-14 26-20-12-22 12z',c.topSh)+ln('M130 212L118 276M188 212Q176 262 142 284','#6B3F28',5)}[n];
+  const under={ // skirt under a short coat
+    Sara:p('M106 276C98 304 92 326 88 344q66 22 134 0C218 326 212 304 202 276z','#8E64B0')+p('M176 276c8 26 12 50 12 76q18-2 34-8C218 326 212 304 202 276z','#7A5299')}[n]||'';
+  const detail={
+    Emma:ln('M156 204c3 50 3 100 0 146',c.line,3)+p('M104 290l28 4-3 24-29-5z',c.topSh)+p('M176 294l28-4 5 23-30 5z','#DF9B22')+ci(166,250,5,'#FFF3D2')+ci(167,280,5,'#FFF3D2'),
+    Jack:p('M118 268h72l12 40h-96z',c.topSh)+p('M96 306q58 18 116 0v14H96z',c.line),
+    Sara:ln('M158 240c2 20 2 36 0 58',c.line,3)+ci(168,256,4.5,CREAM)+ci(168,276,4.5,CREAM),
+    Leo:p('M140 200h42l-4 130h-36z',CREAM)+ln('M138 246h46M138 266h46M138 286h46M138 306h46','#E98367',7)+p('M136 200q10 70 4 130H90V200zM186 200q-10 70-4 130h36V200z',c.top)+p('M190 200c4 60 6 90 4 130h30V200z',c.topSh)}[n];
+  const held={Emma:'',Jack:'',
+    Sara:`<g transform="rotate(-10 122 272)">${p('M98 238h50q6 0 6 6v58q0 6-6 6H98z',CREAM)}<rect x="92" y="234" width="54" height="68" rx="6" fill="${ROUTE}"/><rect x="92" y="234" width="11" height="68" rx="5" fill="#E09B22"/><rect x="113" y="250" width="22" height="9" rx="4.5" fill="${CREAM}"/></g>`,
+    Leo:`<rect x="104" y="262" width="58" height="42" rx="9" fill="${ROUTE}"/><rect x="104" y="288" width="58" height="16" rx="8" fill="#E09B22"/><rect x="116" y="254" width="22" height="12" rx="4" fill="#E09B22"/>${ci(137,283,15,INK)}${ci(137,283,9,'#7FC8E8')}${ci(141,279,3,'#fff')}`}[n];
+  const leg=(x,x2,k)=>ln(`M${x} ${long?312:326}L${x2} 384`,c.leg[k],long?25:21);
+  const lips='#7A2436',tongue='#F0807F',teeth='#fff';
+  return `<svg viewBox="0 0 300 420" aria-hidden="true" data-m="0"><defs><clipPath id="${id}a"><path d="${coat}"/></clipPath><clipPath id="${id}b"><path d="${head}"/></clipPath></defs>
+  <ellipse class="shd" cx="154" cy="406" rx="66" ry="8" fill="#000" opacity=".2"/>
+  <g class="all">${leg(134,128,0)}${leg(176,184,1)}
+   ${p('M115 368h27l1 24q0 12-12 12H95q-7 0-6-8 2-10 15-13 10-2 11-15z',c.shoe[0])}${p('M89 396h54q0 8-10 8H96q-7 0-7-8z',CREAM)}${p('M114 367h29v8h-29z',c.shoe[2])}
+   ${p('M170 368h27q1 13 11 15 13 3 15 13 1 8-6 8h-36q-12 0-12-12z',c.shoe[1])}${p('M169 396h54q0 8-7 8h-37q-10 0-10-8z',CREAM)}${p('M169 367h29v8h-29z',c.shoe[2])}
+   <g class="torso">${n==='Emma'?`<g class="hairb">${back}</g>`:''}${under}
+    ${ln('M122 226C98 244 88 262 92 284',c.topSh,29)}${p('M146 166h32v40q-16 14-32 0z',c.shade)}${p(coat,c.top)}
+    <g clip-path="url(#${id}a)">${p('M182 200c4 60 6 100 2 160h50l-20-160z',c.topSh)}${long||n==='Sara'?'':p('M80 326q74 26 146 0v30H80z',c.topSh,'opacity=".8"')}${detail}</g>
+    ${n==='Leo'?wear:''}
+    <g class="al">${ln('M92 284q4 12 18 10',c.topSh,27)}${held}${ln('M112 283l5 20',CREAM,7)}${p('M118 284q14-2 20 6 2 12-8 16-12 2-14-4z',c.skin)}</g>
+    <g class="ar">${ln('M192 228L217 264',c.top,28)}<g class="fore">${ln('M217 264L215 292',c.top,27)}
+      ${ln('M208 316l-5 19M215 319l-2 24M223 318l2 23M229 313l7 18',c.skin,9.5)}${ln('M206 306l-9 12',c.skin,9.5)}<ellipse cx="217" cy="311" rx="14" ry="13.5" fill="${c.skin}"/>${ln('M203 299h25',CREAM,8)}</g></g>
+    ${n==='Leo'?'':wear}
+    <g class="head"><g class="hd">${n==='Emma'?'':`<g class="hairb">${back}</g>`}
+     ${n==='Emma'?'':ci(106,122,11,c.shade)+ci(212,120,11,c.shade)}${n==='Sara'?ci(104,140,6,ROUTE)+ci(214,138,6,ROUTE):''}
+     ${p(head,c.skin)}<g clip-path="url(#${id}b)">${p('M196 40c14 60 4 116-44 142h70V40z',c.shade,'opacity=".6"')}${p('M96 86q60 10 116-34V30H96z',c.deep,'opacity=".45"')}</g>
+     <g class="face"><ellipse cx="122" cy="138" rx="11" ry="7" fill="#F08A7B" opacity=".45"/><ellipse cx="196" cy="136" rx="10" ry="7" fill="#F08A7B" opacity=".45"/>
+      <g class="eyes"><ellipse cx="137" cy="117" rx="7" ry="9.5" fill="${INK}"/><ellipse cx="180" cy="116" rx="7" ry="9.5" fill="${INK}"/>${ci(139.5,113,2.6,'#fff')}${ci(182.5,112,2.6,'#fff')}${c.g==='f'?ln('M127 112q-5-1-8-5M190 111q5-1 8-5',INK,3.4):''}</g>
+      ${ln('M128 119q9-8 18 0M171 118q9-8 18 0',INK,4,'class="shut"')}
+      ${n==='Leo'?`<g fill="none" stroke="${CREAM}" stroke-width="5"><circle cx="137" cy="117" r="18"/><circle cx="181" cy="116" r="18"/><path d="M155 114q4-4 8 0"/></g>`:''}
+      ${ln(n==='Leo'?'M126 91q9-6 19-2M172 88q10-4 18 3':'M126 97q9-7 19-3M172 93q10-4 18 3',c.brow,c.g==='m'?6:5,'class="brows"')}
+      ${ln('M160 122q6 8-2 11',c.deep,4)}
+      <g class="mouth"><g class="v0">${p('M141 143q18 6 36-1-1 21-17 22-17 0-19-21z',lips)}${p('M144 144q15 4 30-1l-1 6q-14 4-28 1z',teeth)}${p('M149 158q10-7 20-1-9 11-20 1z',tongue)}</g>
+       ${ln('M144 147q15 12 30-1',lips,4.5,'class="vC"')}${ln('M147 150q12 3 24-1',lips,5,'class="vM"')}${p('M145 145q15 4 30-1-3 12-15 12t-15-11z',lips,'class="vS"')}
+       <g class="vE">${p('M140 143q20 5 39-1-2 17-19 18-17 0-20-17z',lips)}${p('M143 144q17 4 33-1l-1 7q-15 3-31 1z',teeth)}</g>
+       <g class="vA">${p('M143 141q17 4 34-1-1 29-17 29-15 0-17-28z',lips)}${p('M146 142q14 3 28-1v6q-14 3-28 1z',teeth)}<ellipse cx="160" cy="163" rx="9" ry="4.5" fill="${tongue}"/></g>
+       <g class="vO"><ellipse cx="160" cy="153" rx="11" ry="13" fill="${lips}"/><ellipse cx="160" cy="161" rx="6" ry="3.5" fill="${tongue}"/></g>
+       <ellipse class="vU" cx="160" cy="151" rx="7" ry="8" fill="${lips}"/><g class="vF">${p('M146 147q14 13 28-1z',lips)}${p('M148 142q12 3 24-1l-1 7q-11 2-22 1z',teeth)}</g></g>
+     </g>${front}</g></g>
+   </g></g></svg>`;
 }
-// illustrated backdrop: a small café with a window, a lamp, a plant and a counter, drawn in the theme's colours
+// flat backdrop: hills, a sun and the yellow road the friends stand on, in the theme's colours
 const sceneSVG=()=>`<svg class="scene-bg" viewBox="0 0 600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <rect width="600" height="260" fill="var(--sunk)"/>
-  <rect x="0" y="200" width="600" height="60" fill="var(--line)"/>
-  <g stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" opacity=".9">
-    <rect x="380" y="34" width="150" height="110" rx="10" fill="var(--accent-soft)"/>
-    <path d="M455 34v110M380 89h150" fill="none"/>
-    <circle cx="500" cy="62" r="12" fill="var(--marker)"/>
-    <path d="M400 120q14-12 30 0q12-10 26 0" fill="none" stroke-width="2"/>
-    <path d="M110 0v40" fill="none"/><path d="M88 40h44l-8 22H96z" fill="var(--marker)"/>
-    <rect x="40" y="150" width="150" height="56" rx="6" fill="var(--surface)"/><path d="M40 170h150" fill="none"/>
-    <path d="M70 150v-14h14v14M120 150v-18q8-6 16 0v18" fill="var(--surface)"/>
-    <path d="M560 206c-6-30 2-52 16-64M560 206c4-26 16-40 30-44M560 206c-12-22-30-30-46-28" fill="none" stroke="#17885A" stroke-width="5"/>
-    <path d="M540 206h40l-6 24h-28z" fill="#C9673D"/>
-  </g></svg>`;
+  <rect width="600" height="260" fill="var(--accent-soft)"/><circle cx="470" cy="70" r="30" fill="${ROUTE}"/>
+  <g fill="var(--surface)"><rect class="cl" x="96" y="44" width="92" height="22" rx="11"/><rect class="cl" x="120" y="30" width="44" height="30" rx="15"/><rect class="cl" x="330" y="86" width="70" height="18" rx="9"/></g>
+  <path d="M0 176q90-70 190-20t190-10 220 0v114H0z" fill="var(--accent)" opacity=".28"/><path d="M0 206q150-50 300-14t300-14v82H0z" fill="var(--accent)" opacity=".38"/>
+  <path d="M0 212h600v48H0z" fill="${ROUTE}"/><path d="M0 238h600" stroke="#fff" stroke-width="5" stroke-dasharray="26 22"/></svg>`;
 const castHTML=(names,{scene=false}={})=>`<div class="cast${scene?' staged':''}">${scene?sceneSVG():''}${names.map(n=>`<div class="chara" data-char="${n}">${charSVG(n)}<span class="nm en">${n}</span></div>`).join('')}</div>`;
 // one distinct voice per character where the browser has several; otherwise pitch tells them apart
 const F_RE=/aria|jenny|zira|samantha|sonia|libby|hazel|susan|emma|ava|michelle|natasha|karen|moira|tessa|fiona|serena|maisie|mia|clara|google us english|victoria|allison|susan/i;
@@ -2475,7 +2511,7 @@ function voiceFor(name){
    sequence of mouth shapes from its letters, timed to the speaking rate; if a voice sends no word
    events, the whole line is played through on the same timing.
    life: random blinks, small glances, listeners look at the speaker, the speaker looks back,
-   the head tilts with how open the mouth is, the hand and eyebrows move on some words. */
+   the head tilts with how open the mouth is, the arms and eyebrows move on some words, listeners lean in and nod. */
 const VISEME=ch=>/[ah]/.test(ch)?'A':/[eiy]/.test(ch)?'E':/o/.test(ch)?'O':/[uwq]/.test(ch)?'U':/[fv]/.test(ch)?'F':/[mbp]/.test(ch)?'M':/[a-z]/.test(ch)?'S':null;
 const OPEN={A:1,O:.85,E:.6,U:.45,S:.35,F:.3,M:0,'0':0};
 function visemesFor(word){const out=[];for(const ch of word.toLowerCase()){const v=VISEME(ch);if(v&&v!==out[out.length-1])out.push(v)}return out.length?out:['S']}
@@ -2488,7 +2524,7 @@ function lipWord(svg,word,rate){
   const seq=visemesFor(word),step=Math.max(55,(word.length*62/Math.max(.5,rate))/seq.length);
   seq.forEach((v,i)=>lipTimers.push(setTimeout(()=>setMouth(svg,v),i*step)));
   lipTimers.push(setTimeout(()=>setMouth(svg,'S'),seq.length*step));
-  if(Math.random()<.3){svg.classList.add('gest');lipTimers.push(setTimeout(()=>svg.classList.remove('gest'),700))}
+  if(!/\bg\d/.test(svg.getAttribute('class')||'')&&Math.random()<.45){const g=pickOne(['g1','g2','g3']);svg.classList.add(g);setTimeout(()=>svg.classList.remove(g),1000)}
   if(Math.random()<.18){svg.classList.add('brow');lipTimers.push(setTimeout(()=>svg.classList.remove('brow'),380))}
 }
 function lipLine(svg,text,rate){ // fallback when the voice gives no word timings
@@ -2498,26 +2534,29 @@ function lipLine(svg,text,rate){ // fallback when the voice gives no word timing
 function lookAt(root,speakerEl){
   const cs=[...root.querySelectorAll('.chara')];
   cs.forEach(c=>{const s=c.querySelector('svg');
-    if(!speakerEl){s.style.setProperty('--gx','0px');return}
+    if(!speakerEl){s.style.setProperty('--gx','0px');s.style.setProperty('--lean','0deg');return}
     const target=c===speakerEl?cs.find(x=>x!==c):speakerEl;
     if(!target){s.style.setProperty('--gx','0px');return}
     const dx=target.getBoundingClientRect().left-c.getBoundingClientRect().left;
-    s.style.setProperty('--gx',(dx>0?2.4:-2.4)+'px');s.style.setProperty('--gy','.4px')});
+    s.style.setProperty('--gx',(dx>0?2.4:-2.4)+'px');s.style.setProperty('--lean',c===speakerEl?'0deg':dx>0?'4deg':'-4deg');s.style.setProperty('--gy','.4px')});
 }
 let talkTimer=null;
 function mouthLoop(el,root=document){ // el = the character now speaking, or null for silence
   clearLips();
-  document.querySelectorAll('.chara.talk').forEach(x=>{x.classList.remove('talk');setMouth(x.querySelector('svg'),'0')});
+  document.querySelectorAll('.chara.talk').forEach(x=>{x.classList.remove('talk');x.querySelector('svg').classList.remove('g1','g2','g3');setMouth(x.querySelector('svg'),'0')});
   if(!el){lookAt(root,null);return}
-  el.classList.add('talk');lookAt(root,el);
+  el.classList.add('talk');document.querySelectorAll('.chara .act').forEach(x=>x.classList.remove('act'));lookAt(root,el);
 }
-// idle life for every character on screen: blinks at random 2-6 s, the odd glance when nobody talks
+// idle life for every character on screen: blinks at random 2-6 s, the odd glance and, one friend at a time, a wave when nobody talks
 setInterval(()=>{
   const now=Date.now();
   document.querySelectorAll('.chara svg').forEach(s=>{
     if(!s.isConnected)return;
     if(now>(s._nb||0)){s.classList.add('blink');setTimeout(()=>s.classList.remove('blink'),120+Math.random()*60);s._nb=now+2000+Math.random()*4200}
     if(!document.querySelector('.chara.talk')&&now>(s._ng||0)){s.style.setProperty('--gx',((Math.random()*4.4)-2.2).toFixed(1)+'px');s.style.setProperty('--gy',((Math.random()*1.6)-.6).toFixed(1)+'px');s._ng=now+2500+Math.random()*4500}
+    if(s.closest('.guide'))return;
+    s._na??=now+900+Math.random()*2500;
+    if(now>s._na&&s.checkVisibility()&&!document.querySelector('.chara.talk,.chara .act')&&document.documentElement.classList.contains('motion')){s.classList.add('act');setTimeout(()=>s.classList.remove('act'),2650);s._na=now+5000+Math.random()*4000}
   });
 },150);
 // recorded voices for the dialogues: American = ElevenLabs, British = Microsoft neural voices (edge-tts, free); files with the 'uk' prefix are British
@@ -2968,7 +3007,7 @@ function mapHTML(){
     return `<div class="mrow"><button class="mnode${isDone?' done':''}${isNext?' next':''}${u.type==='exam'?' exam'+(examOpen(u.lvl)?'':' lock'):''}" data-unit="${u.id}" style="--x:${x}px;--c:${s.c}" aria-label="${esc(unitTitle(u))}">
       <span class="dot"><svg viewBox="0 0 24 24">${isDone?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':s.i}</svg></span>
       <span class="ml">${esc(unitTitle(u))}${u.boost?` <i>${L('تقوية','boost')}</i>`:''}</span>
-      ${isNext?`<span class="guide ${x>0?'l':'r'}">${charSVG('Emma')}<em>${L('ابدأ من هنا','Start here')}</em></span>`:''}</button></div>`;
+      ${isNext?`<span class="chara guide ${x>0?'l':'r'}" data-char="Emma">${charSVG('Emma')}<em>${L('ابدأ من هنا','Start here')}</em></span>`:''}</button></div>`;
   }).join('');
   return `<div class="sec-head"><h1 class="st">${L('خريطتك','Your map')}</h1><small class="en">${done} / ${units.length}</small></div>
    ${pmap.weak.length?`<div class="panel maphead"><p>${L('سنركّز أولًا على: ','We focus first on: ')}${pmap.weak.map(w=>`<span class="skchip" style="--c:${SKILLS[w].c}">${tx(SKILLS[w].n)}</span>`).join(' ')}</p></div>`:''}

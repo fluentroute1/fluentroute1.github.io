@@ -2702,6 +2702,16 @@
       "file_type": "code",
       "norm_label": "no landing page (2026-12-24): renderhome and its hero removed; #home always goes to #today; gate() shows the sign-in screen first (google, guest, language, site links) without waiting for firebase; v-home keeps static text for search engines, hidden by html.js; fr-seen guest returns straight in; tag before-no-landing",
       "source_file": "index.html"
+    },
+    {
+      "id": "route_friends",
+      "label": "Route friends (Emma, Jack, Sara, Leo): charSVG(name) hand-drawn characters from CHARS colours, approved Dec 2026 (coat, hat, headphones, book, camera), pal-* CSS animations: idle dip, wave with smiling eyes (.act, one at a time), gestures g1/g2/g3 and visemes while talking, listeners smile closed and nod; sceneSVG() flat hills and yellow road; .guide beside the next lesson is a .chara",
+      "_origin": "semantic",
+      "community": 8,
+      "community_name": "User walk (2026-12-23) in index.html: whole site used as a visitor and fixed. Word popup (wpop) stays on screen; meanings in the learner's language (natLang, mean, fillDef, i18n keys w|word and w|us word); Back follows trail; Type instead and Skip it when the mic fails; ieSure asks before submitting blank IELTS answers; each test part starts at the top; level test mistakes show the word; tools/i18n/add.js adds single translations",
+      "file_type": "code",
+      "norm_label": "route friends (emma, jack, sara, leo): charsvg(name) hand-drawn characters from chars colours, approved dec 2026 (coat, hat, headphones, book, camera), pal-* css animations: idle dip, wave with smiling eyes (.act, one at a time), gestures g1/g2/g3 and visemes while talking, listeners smile closed and nod; scenesvg() flat hills and yellow road; .guide beside the next lesson is a .chara",
+      "source_file": "index.html"
     }
   ],
   "links": [
@@ -5506,6 +5516,96 @@
     {
       "source": "first_screen_g1",
       "target": "signed_in_skips_landing",
+      "relation": "contains",
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "source_file": "functions/_middleware.js",
+          "source_location": "L31"
+        }
+      ],
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "functions/_middleware.js",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "route_friends",
+      "target": "index_playlines",
+      "relation": "contains",
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "source_file": "functions/_middleware.js",
+          "source_location": "L31"
+        }
+      ],
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "functions/_middleware.js",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "route_friends",
+      "target": "index_scene",
+      "relation": "contains",
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "source_file": "functions/_middleware.js",
+          "source_location": "L31"
+        }
+      ],
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "functions/_middleware.js",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "route_friends",
+      "target": "index_renderhome",
+      "relation": "contains",
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "source_file": "functions/_middleware.js",
+          "source_location": "L31"
+        }
+      ],
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "functions/_middleware.js",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "route_friends",
+      "target": "landing_text_per_language",
+      "relation": "contains",
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "source_file": "functions/_middleware.js",
+          "source_location": "L31"
+        }
+      ],
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "functions/_middleware.js",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "route_friends",
+      "target": "route_friends",
       "relation": "contains",
       "_origin": "ast",
       "also_seen": [
