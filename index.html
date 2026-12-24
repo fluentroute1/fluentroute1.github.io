@@ -449,7 +449,7 @@ html:not(.motion) .mpath path{stroke-dashoffset:0}
 .mnode.exam .dot{width:84px;height:84px;border-radius:26px;transform:rotate(45deg)}.mnode.exam .dot svg{transform:rotate(-45deg);width:36px;height:36px}
 .mnode.exam:hover .dot{transform:rotate(45deg) translateY(-3px)}.mnode.exam .ml{font-weight:800}
 .mnode.exam:active .dot{transform:rotate(45deg) translateY(4px)}
-.mnode.lock .dot{filter:grayscale(1);opacity:.55}.mnode.lock{cursor:not-allowed}
+.mnode.lock .dot{--c:#A3ABC9}.mnode.lock .ml{color:var(--muted)}.mnode.lock{cursor:not-allowed}:root[data-theme="dark"] .mnode.lock .dot{--c:#48527F}
 .exam-res{display:grid;justify-items:center;text-align:center;gap:10px;padding:8px 0 4px}
 .exam-score{font-family:var(--f-display);display:flex;align-items:baseline;gap:6px}.exam-score b{font-size:56px;line-height:1}.exam-score span{font-size:22px;color:var(--muted)}
 .exam-res.pass .exam-score b{color:var(--c-mint,#17C08A)}.exam-res.fail .exam-score b{color:var(--c-coral,#FF5C6C)}
@@ -2973,6 +2973,8 @@ function examResult(w,L_){
   renderPath();
 }
 const nextUnit=()=>mapUnits().find(u=>u.id&&!mapDone[u.id]);
+// lessons open in order: finished ones and the next one; exams also open once their level is finished
+const unitOpen=u=>!!mapDone[u.id]||(u.type==='exam'?examOpen(u.lvl):nextUnit()?.id===u.id);
 let mapAll=false;
 function mapHTML(){
   const all=mapUnits(),units=all.filter(u=>u.id),done=units.filter(u=>mapDone[u.id]).length,nx=nextUnit();
@@ -2982,7 +2984,7 @@ function mapHTML(){
   const rows=part.map(u=>{
     if(u.chapter!==undefined)return `<div class="mchap">${u.chapter==='boost'?L('تقوية نقاط ضعفك','Strengthen your weak areas'):`<b class="en">${LV[u.chapter]}</b> ${tx(STAGES[u.chapter].n)}`}</div>`;
     const s=SKILLS[u.type],isDone=!!mapDone[u.id],isNext=nx&&nx.id===u.id,x=xs[k++%xs.length];
-    return `<div class="mrow"><button class="mnode${isDone?' done':''}${isNext?' next':''}${u.type==='exam'?' exam'+(examOpen(u.lvl)?'':' lock'):''}" data-unit="${u.id}" style="--x:${x}px;--c:${s.c}" aria-label="${esc(unitTitle(u))}">
+    return `<div class="mrow"><button class="mnode${isDone?' done':''}${isNext?' next':''}${u.type==='exam'?' exam':''}${unitOpen(u)?'':' lock'}" ${unitOpen(u)?'':'aria-disabled="true" '}data-unit="${u.id}" style="--x:${x}px;--c:${s.c}" aria-label="${esc(unitTitle(u))}">
       <span class="dot"><svg viewBox="0 0 24 24">${isDone?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':s.i}</svg></span>
       <span class="ml">${esc(unitTitle(u))}${u.boost?` <i>${L('تقوية','boost')}</i>`:''}</span>
       ${isNext?`<span class="chara guide ${x>0?'l':'r'}" data-char="Emma">${charSVG('Emma')}<em>${L('ابدأ من هنا','Start here')}</em></span>`:''}</button></div>`;
@@ -3037,7 +3039,7 @@ function sheetBody(u){
   return '';
 }
 function openSheet(id){
-  const u=mapUnits().find(x=>x.id===id);if(!u)return;if(u.type==='exam')return openExam(u);const s=SKILLS[u.type];
+  const u=mapUnits().find(x=>x.id===id);if(!u)return;if(u.type==='exam')return openExam(u);if(!unitOpen(u))return toast(L('أكمل الدرس الذي قبله أولًا.','Finish the lesson before this one first.'));const s=SKILLS[u.type];
   let el=$('sheet');if(!el){el=document.createElement('div');el.id='sheet';el.className='sheet-wrap';document.body.appendChild(el)}
   el.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
     <div class="sh-top"><span class="skchip" style="--c:${s.c}">${tx(s.n)} · <span class="en">${LV[u.lvl]}</span></span><button class="sh-x" data-close aria-label="${L('إغلاق','Close')}">✕</button></div>

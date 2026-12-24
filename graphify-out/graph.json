@@ -1493,7 +1493,7 @@
     },
     {
       "id": "index_renderpath",
-      "label": "renderPath(): Path screen = lesson map only, one centred column on every size",
+      "label": "renderPath(): Path screen = lesson map only, one centred column on every size; lessons open in order: unitOpen(u) = done, next, or an exam whose level is finished; the rest grey .lock with a toast",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
@@ -1501,7 +1501,7 @@
       "community_name": "renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)",
       "contributor": null,
       "file_type": "code",
-      "norm_label": "renderpath(): path screen = lesson map only, one centred column on every size",
+      "norm_label": "renderpath(): path screen = lesson map only, one centred column on every size; lessons open in order: unitopen(u) = done, next, or an exam whose level is finished; the rest grey .lock with a toast",
       "source_file": "index.html",
       "source_location": null,
       "source_url": null
