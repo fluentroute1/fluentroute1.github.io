@@ -1185,7 +1185,7 @@ a.item:hover,a.stat:hover,a.read-card:hover,.task:not(.done):hover{transform:tra
 
 /* test banner: sunny with an edge */
 .cta{background:var(--c-sun);color:#2A1E00;border-radius:var(--r);box-shadow:0 5px 0 #D99A00}
-.cta .btn{background:#2A1E00;box-shadow:0 5px 0 #000!important}
+.cta .btn{background:#2A1E00;color:#FFD84A!important;box-shadow:0 5px 0 #000!important}
 
 /* today plan: each task is a colourful stop on the route */
 .plan-bar,.t-prog,.line{height:14px!important;border-radius:99px;background:var(--sunk)!important;overflow:hidden}
@@ -1458,6 +1458,40 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
   .hero-day .walk{margin-top:14px}
   .lp-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;padding:16px;align-items:center}.lp-steps li>b{grid-row:1/span 2}
 }
+/* phone bottom bar: toy icons, the open screen stands on a road sign */
+nav .gi{display:none}
+@media (max-width:759px){
+  .side nav a>svg:not(.gi){display:none}
+  .side nav .wrap::before{display:none}
+  .side nav a{--tc:#2F4FE0;--td:#1D35A8;gap:1px;padding:3px 0 2px;font-size:11px;font-weight:700;isolation:isolate;-webkit-tap-highlight-color:transparent}
+  .side nav a:nth-child(2){--tc:#12A878;--td:#0A7352}.side nav a:nth-child(3){--tc:#F0505F;--td:#B02F3D}.side nav a:nth-child(4){--tc:#8052E8;--td:#5530AC}.side nav a:nth-child(5){--tc:#FFC928;--td:#C98F00}
+  .side nav a .gi{display:block;width:34px;height:34px;overflow:visible;stroke:none!important;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+  .side nav a::before{content:"";position:absolute;z-index:-1;left:50%;top:-13px;width:43px;height:43px;margin-left:-21.5px;border-radius:13px;background:var(--tc);box-shadow:3px 3px 0 var(--td),0 0 0 4px var(--navy);transform:rotate(45deg) scale(0);opacity:0}
+  .side nav a[aria-current="page"]{color:#fff!important}
+  .side nav a[aria-current="page"]::before{transform:rotate(45deg);opacity:1}
+  .side nav a[aria-current="page"] .gi{transform:translateY(-10px)}
+  .side nav a:active .gi{transform:scale(.86,.78)}.side nav a[aria-current="page"]:active .gi{transform:translateY(-7px) scale(1.06,.88)}
+  .motion .side nav a::before{transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+  .motion .side nav a:not([aria-current])::before{transform:rotate(-45deg) scale(0);transition-duration:.2s}
+  .motion .side nav a[aria-current="page"] .gi{animation:gi-in .6s var(--out)}
+  .gi [class]{transform-box:fill-box;transform-origin:center}
+  .motion .side nav a[aria-current="page"] .g-rays{animation:gi-spin 14s linear infinite}
+  .motion .side nav a[aria-current="page"] .g-flag{transform-origin:0 50%;animation:gi-flag 1.5s ease-in-out infinite}
+  .motion .side nav a[aria-current="page"] .g-mic{transform-origin:50% 100%;animation:gi-mic 2.4s ease-in-out infinite}
+  .motion .side nav a[aria-current="page"] .g-wave{animation:gi-wave 1.2s ease-out infinite}
+  .motion .side nav a[aria-current="page"] .g-back{transform-origin:50% 100%;animation:gi-back 2.8s ease-in-out infinite}
+  .motion .side nav a[aria-current="page"] .g-front{transform-origin:50% 100%;animation:gi-front 2.8s ease-in-out infinite}
+  .motion .side nav a[aria-current="page"] .g-top{transform-origin:0 100%;animation:gi-top 2.8s ease-in-out infinite}
+}
+@media (max-width:374px){.side nav a{font-size:9.5px}}
+@keyframes gi-in{0%{transform:translateY(4px) scale(1.1,.75)}40%{transform:translateY(-19px) scale(.94,1.1)}70%{transform:translateY(-8px) scale(1.07,.93)}}
+@keyframes gi-spin{to{transform:rotate(360deg)}}
+@keyframes gi-flag{50%{transform:scaleX(.82) skewY(9deg)}}
+@keyframes gi-mic{0%,60%,100%{transform:none}15%,45%{transform:rotate(-9deg)}30%{transform:rotate(9deg)}}
+@keyframes gi-wave{0%{opacity:0;transform:scale(.7)}40%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+@keyframes gi-back{0%,55%,100%{transform:none}25%{transform:rotate(-9deg)}}
+@keyframes gi-front{0%,55%,100%{transform:none}25%{transform:rotate(8deg) translateY(-2px)}}
+@keyframes gi-top{0%,55%,100%{transform:none}25%{transform:rotate(-11deg) translateY(-2px)}}
 </style>
 </head>
 <body>
@@ -2072,6 +2106,13 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-theme-tgl]'))r
   document.querySelectorAll('[data-theme-tgl]').forEach(b=>b.outerHTML=themeBtn())});
 // the device switching modes redraws the icon while no choice is saved
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>document.querySelectorAll('[data-theme-tgl]').forEach(b=>b.outerHTML=themeBtn()));
+// toy icons for the phone bottom bar
+const NAV_ART={
+ today:'<g class="g-rays" fill="#FF9F1C"><rect x="20.5" y="2" width="7" height="44" rx="3.5"/><rect x="20.5" y="2" width="7" height="44" rx="3.5" transform="rotate(45 24 24)"/><rect x="20.5" y="2" width="7" height="44" rx="3.5" transform="rotate(90 24 24)"/><rect x="20.5" y="2" width="7" height="44" rx="3.5" transform="rotate(135 24 24)"/></g><circle cx="24" cy="24" r="14" fill="#F2B40C"/><circle cx="24" cy="23" r="13" fill="#FFD84A"/><path d="M15.5 20a9.5 9.5 0 0 1 7-6" fill="none" stroke="#FFF3BF" stroke-width="3" stroke-linecap="round"/><path d="M19.5 22v2M28.5 22v2M20 28q4 3.6 8 0" fill="none" stroke="#6B3E00" stroke-width="2.6" stroke-linecap="round"/>',
+ path:'<path d="M4 39q0-5 6-6l28-3q6 0 6 5v4q0 5-6 5H10q-6 0-6-5z" fill="#1C7F62"/><path d="M4 36q0-5 6-6l28-3q6 0 6 5t-6 6l-28 2q-6 0-6-4z" fill="#5BE0AE"/><path d="M11 35.5l5-.5M21 34l5-.5M31 33l5-.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="17" y="4" width="4.5" height="31" rx="2.250" fill="#F4F1EA"/><rect x="19.6" y="4" width="1.9" height="31" rx=".95" fill="#C9C3B5"/><g class="g-flag"><path d="M21.5 6q7-3 11 0t10 0v14q-6 3-10 0t-11 0z" fill="#FFC928"/><path d="M21.5 15.5q7-3 11 0t10 0V20q-6 3-10 0t-11 0z" fill="#E89F00"/></g>',
+ speak:'<g fill="none" stroke="#FFD84A" stroke-width="3.4" stroke-linecap="round"><path class="g-wave" d="M8 12q-4 7 0 14"/><path class="g-wave" d="M40 12q4 7 0 14"/></g><g class="g-mic"><path d="M13.5 21a10.5 10.5 0 0 0 21 0" fill="none" stroke="#AEB9E8" stroke-width="3.6" stroke-linecap="round"/><path d="M24 32v8" stroke="#AEB9E8" stroke-width="4"/><rect x="14.5" y="38" width="19" height="6.5" rx="3.250" fill="#8C99D3"/><rect x="14.5" y="37" width="19" height="5" rx="2.5" fill="#DCE3FF"/><rect x="16" y="3" width="16" height="25" rx="8" fill="#FFF6E3"/><path d="M27 3.6A8 8 0 0 1 32 11v9a8 8 0 0 1-8 8 8 8 0 0 1-2-.250q5-1 5-8z" fill="#E6D3AE"/><path d="M16 15h16v5H16z" fill="#FF8A3D"/><path d="M20 8.5v3" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></g>',
+ words:'<g class="g-back"><rect x="5" y="9" width="24" height="31" rx="6" fill="#1FA7D8" transform="rotate(-13 17 24)"/><rect x="5" y="7" width="24" height="30" rx="6" fill="#5BD0F5" transform="rotate(-13 17 24)"/></g><g class="g-front"><rect x="17" y="10" width="26" height="34" rx="6.5" fill="#D9C9A5" transform="rotate(7 30 26)"/><rect x="17" y="8" width="26" height="33" rx="6.5" fill="#FFF8E8" transform="rotate(7 30 26)"/><path d="M23.5 31.5l7.5-15 4.5 16M26 27l8.3 1" fill="none" stroke="#F0505F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>',
+ more:'<rect x="5" y="34" width="38" height="11" rx="4" fill="#1D35A8"/><rect x="5" y="33" width="38" height="9" rx="4" fill="#4C6BFF"/><path d="M12 35.5h31v4H12z" fill="#FFF8E8"/><rect x="8" y="23" width="33" height="11" rx="4" fill="#0A7352"/><rect x="8" y="22" width="33" height="9" rx="4" fill="#22C793"/><path d="M8 24.5h27v4H8z" fill="#FFF8E8"/><g class="g-top"><rect x="6" y="11" width="35" height="12" rx="4" fill="#B02F3D"/><rect x="6" y="10" width="35" height="10" rx="4" fill="#FF6472"/><path d="M13 13h28v4H13z" fill="#FFF8E8"/><path d="M29 10h6v13l-3-2.5-3 2.5z" fill="#5530AC"/></g>'};
 const NAV=[['today','اليوم','Today'],['path','المسار','Path'],['speak','تدريب','Practice'],['words','الكلمات','Words'],['more','المكتبة','Library']];
 function renderShell(){
   document.documentElement.lang=S.lang;document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.title=L('تعلم اللغة الإنجليزية من الصفر إلى الطلاقة مجانًا','Learn English from zero to fluent')+' | Fluent Route'+(LOCAL_NAME[S.lang]?' '+LOCAL_NAME[S.lang]:'');if(location.search.includes('lang='))document.querySelector('link[rel=canonical]')?.setAttribute('href','https://fluent-route.com/?lang='+S.lang);
@@ -2086,7 +2127,7 @@ function renderShell(){
    <div class="authbox">${authHTML()}<button class="motion-tgl" data-motion>${motionPref()?L('إيقاف الحركة','Turn motion off'):L('تشغيل الحركة','Turn motion on')}</button></div></div>
    <div class="pb"><div class="ring" style="--p:${p}" aria-label="${p}%"><div><strong class="en">${p}%</strong><em>${LV[currentStage()]}</em></div></div>
     <div class="pb-text"><strong>${L('مستواك','Your level')} <span class="en">${LV[currentStage()]}</span></strong><small>${L(`أكملت ${p}% من المسار`,`${p}% of the route complete`)}</small></div></div>`;
-  $('nav').innerHTML=NAV.map(([k,ar,en])=>`<a href="#${k}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg>${L(ar,en)}</a>`).join('');
+  $('nav').innerHTML=NAV.map(([k,ar,en])=>`<a href="#${k}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg><svg class="gi" viewBox="0 0 48 48" aria-hidden="true">${NAV_ART[k]}</svg>${L(ar,en)}</a>`).join('');
   markNav();
 }
 // tapping outside the account menu closes it

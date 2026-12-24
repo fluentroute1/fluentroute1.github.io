@@ -2712,6 +2712,16 @@
       "file_type": "code",
       "norm_label": "route friends (emma, jack, sara, leo): charsvg(name) hand-drawn characters from chars colours, approved dec 2026 (coat, hat, headphones, book, camera), pal-* css animations: idle dip, wave with smiling eyes (.act, one at a time), gestures g1/g2/g3 and visemes while talking, listeners smile closed and nod; scenesvg() flat hills and yellow road; .guide beside the next lesson is a .chara",
       "source_file": "index.html"
+    },
+    {
+      "id": "phone_bar_toys",
+      "label": "Phone bottom bar toy icons: NAV_ART (sun, flag on road, mic, cards, books) drawn as svg.gi beside the line icon in renderShell(); under 760px the current link stands on a coloured road sign (a::before, --tc/--td) and its icon hops and plays gi-* keyframes; desktop keeps line icons; .cta .btn text fixed yellow in dark mode",
+      "_origin": "semantic",
+      "community": 8,
+      "community_name": "User walk (2026-12-23) in index.html: whole site used as a visitor and fixed. Word popup (wpop) stays on screen; meanings in the learner's language (natLang, mean, fillDef, i18n keys w|word and w|us word); Back follows trail; Type instead and Skip it when the mic fails; ieSure asks before submitting blank IELTS answers; each test part starts at the top; level test mistakes show the word; tools/i18n/add.js adds single translations",
+      "file_type": "code",
+      "norm_label": "phone bottom bar toy icons: nav_art (sun, flag on road, mic, cards, books) drawn as svg.gi beside the line icon in rendershell(); under 760px the current link stands on a coloured road sign (a::before, --tc/--td) and its icon hops and plays gi-* keyframes; desktop keeps line icons; .cta .btn text fixed yellow in dark mode",
+      "source_file": "index.html"
     }
   ],
   "links": [
@@ -5588,6 +5598,24 @@
     {
       "source": "route_friends",
       "target": "landing_text_per_language",
+      "relation": "contains",
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "source_file": "functions/_middleware.js",
+          "source_location": "L31"
+        }
+      ],
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "functions/_middleware.js",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "phone_bar_toys",
+      "target": "index_desktop_layout",
       "relation": "contains",
       "_origin": "ast",
       "also_seen": [
