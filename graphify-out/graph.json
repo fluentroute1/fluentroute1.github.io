@@ -2722,6 +2722,16 @@
       "file_type": "code",
       "norm_label": "phone bottom bar toy icons: nav_art (sun, flag on road, mic, cards, books) drawn as svg.gi beside the line icon in rendershell(); under 760px the current link stands on a coloured road sign (a::before, --tc/--td) and its icon hops and plays gi-* keyframes; desktop keeps line icons; .cta .btn text fixed yellow in dark mode",
       "source_file": "index.html"
+    },
+    {
+      "id": "phone_smoothness",
+      "label": "Phone smoothness (2026-12-25) in index.html: under 760px Bobo and the characters move as one whole drawing (mbob / pal-sway on the svg, GPU transform), arms wave in short bursts, nav icons play a few times then stop, scroll-linked card entrance is desktop only; road strip in .sec-head slides by transform; moving() and seen() pause boboLife and the character idle loop while scrolling or off screen; coach() empties itself after hiding",
+      "_origin": "semantic",
+      "community": 8,
+      "community_name": "User walk (2026-12-23) in index.html: whole site used as a visitor and fixed. Word popup (wpop) stays on screen; meanings in the learner's language (natLang, mean, fillDef, i18n keys w|word and w|us word); Back follows trail; Type instead and Skip it when the mic fails; ieSure asks before submitting blank IELTS answers; each test part starts at the top; level test mistakes show the word; tools/i18n/add.js adds single translations",
+      "file_type": "code",
+      "norm_label": "phone smoothness (2026-12-25) in index.html: under 760px bobo and the characters move as one whole drawing (mbob / pal-sway on the svg, gpu transform), arms wave in short bursts, nav icons play a few times then stop, scroll-linked card entrance is desktop only; road strip in .sec-head slides by transform; moving() and seen() pause bobolife and the character idle loop while scrolling or off screen; coach() empties itself after hiding",
+      "source_file": "index.html"
     }
   ],
   "links": [
@@ -5629,6 +5639,16 @@
       "confidence_score": 1.0,
       "source_file": "functions/_middleware.js",
       "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "phone_smoothness",
+      "target": "phone_bar_toys",
+      "relation": "references",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "index.html",
       "weight": 1.0
     }
   ],

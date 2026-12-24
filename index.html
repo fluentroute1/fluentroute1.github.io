@@ -417,8 +417,10 @@ html.motion.js .rv.in{opacity:1;transform:none}
 /* hello: a wave with smiling eyes, one friend at a time; the one beside the next lesson keeps waving */
 .motion .chara .act .ar{animation:pal-wu 2.6s ease-in-out}.motion .chara .act .fore{animation:pal-wf 2.6s ease-in-out}
 .motion .chara .act .eyes{animation:pal-off 2.6s step-end}.motion .chara .act .shut{animation:pal-on 2.6s step-end}
+@media (min-width:760px){
 .motion .guide.chara .ar{animation:pal-wu 4.6s ease-in-out infinite}.motion .guide.chara .fore{animation:pal-wf 4.6s ease-in-out infinite}
 .motion .guide.chara .eyes{animation:pal-off 4.6s step-end infinite}.motion .guide.chara .shut{animation:pal-on 4.6s step-end infinite}
+}
 @keyframes pal-wu{0%,86%,100%{transform:none}14%,72%{transform:rotate(-68deg)}}
 @keyframes pal-wf{0%,86%,100%{transform:none}14%{transform:rotate(-96deg)}25%,47%{transform:rotate(-70deg)}36%,58%{transform:rotate(-114deg)}72%{transform:rotate(-94deg)}}
 @keyframes pal-off{0%{opacity:1}18%{opacity:0}62%{opacity:1}}
@@ -1281,13 +1283,13 @@ main .sec-head:has(>h1.st),main .stack>h1.st{position:relative;overflow:hidden;i
 main .sec-head>h1.st{flex:1 1 100%;font-size:clamp(28px,3.4vw,42px);line-height:1.15;color:inherit}
 main .stack>h1.st{font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0}
 main .sec-head:has(>h1.st)>small{color:inherit;font-size:16px;font-weight:600;opacity:1}
-main .sec-head:has(>h1.st)::before,main .stack>h1.st::before{content:"";position:absolute;z-index:-1;inset:auto 0 12px;height:40px;background:var(--road) 0 0/240px 40px repeat-x}
+main .sec-head:has(>h1.st)::before,main .stack>h1.st::before{content:"";position:absolute;z-index:-1;inset:auto -240px 12px 0;height:40px;background:var(--road) 0 0/240px 40px repeat-x}
 main .sec-head:has(>h1.st)::after,main .stack>h1.st::after{content:"";position:absolute;z-index:-1;bottom:20px;inset-inline-end:26px;width:112px;height:121px;background:url(/bobo.svg) center/contain no-repeat}
 .motion main .sec-head:has(>h1.st)::before,.motion main .stack>h1.st::before{animation:road 9s linear infinite}
 .motion main .sec-head:has(>h1.st)::after,.motion main .stack>h1.st::after{animation:stroll 1.5s ease-in-out infinite}
 .motion.enter main .sec-head>h1.st{animation:headin .7s var(--out) both}
 .motion.enter main .sec-head:has(>h1.st),.motion.enter main .stack>h1.st{animation:bandin .65s var(--out) both}
-@keyframes road{to{background-position-x:-240px}}[dir=rtl] main{--rd:1}[dir=rtl].motion main .sec-head::before,[dir=rtl].motion main .stack>h1.st::before{animation-direction:reverse!important}
+@keyframes road{to{transform:translateX(-240px)}}[dir=rtl] main{--rd:1}[dir=rtl].motion main .sec-head::before,[dir=rtl].motion main .stack>h1.st::before{animation-direction:reverse!important}
 @keyframes stroll{0%,100%{transform:translateY(0) rotate(-3deg)}25%{transform:translateY(-9px) rotate(0)}50%{transform:translateY(0) rotate(3deg)}75%{transform:translateY(-9px) rotate(0)}}
 @keyframes bandin{from{clip-path:inset(0 50% 60% 50% round 28px);transform:scale(.94)}to{clip-path:inset(0 0 0 0 round 28px)}}
 @keyframes headin{from{opacity:0;transform:translateY(34px)}}
@@ -1366,7 +1368,7 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
 .set-group h2{font:800 19px var(--f-display);color:var(--ink);padding-top:18px}.set-row{border:0}
 
 /* long lists rise in as they are scrolled to (individual properties, so hover moves still work) */
-@supports (animation-timeline:view()){.motion main :is(.item,.set-group,.mrow,.read-card,.vw,.shelf .book,.ie-type button,.intro-list li){animation:scrollin linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@supports (animation-timeline:view()){@media (min-width:760px){.motion main :is(.item,.set-group,.read-card,.vw,.shelf .book,.ie-type button,.intro-list li){animation:scrollin linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}}
 @keyframes scrollin{from{opacity:0;translate:0 46px;scale:.94}}
 
 @media (max-width:759px){
@@ -1429,6 +1431,14 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
   .hero-day .walk{margin-top:14px}
   .lp-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;padding:16px;align-items:center}.lp-steps li>b{grid-row:1/span 2}
 }
+/* phones: endless motion inside a drawing repaints the page every frame, so the drawing moves as a whole (GPU only) and arms wave in short bursts */
+@media (max-width:759px){
+  .mascot .mb{animation:none}.mascot svg{animation:mbob 2.8s ease-in-out infinite}
+  .m-cheer .mb{animation:mjump .8s cubic-bezier(.3,.8,.4,1) 4}.m-wave .ar{animation-iteration-count:5}
+  .motion .chara :is(.torso,.head,.hairb,.swing){animation:none}.motion .chara:nth-child(even) .head{animation:none}
+  .motion .chara svg{animation:pal-sway 3.6s ease-in-out infinite}.motion .chara:nth-child(even) svg{animation-delay:-1.6s}
+}
+@keyframes pal-sway{0%,100%{transform:rotate(-1.6deg)}25%{transform:translateY(2px) scaleY(.985)}50%{transform:rotate(1.6deg)}75%{transform:translateY(2px) scaleY(.985)}}
 /* phone bottom bar: toy icons, the open screen stands on a road sign */
 nav .gi{display:none}
 @media (max-width:759px){
@@ -1446,13 +1456,13 @@ nav .gi{display:none}
   .motion .side nav a:not([aria-current])::before{transform:rotate(-45deg) scale(0);transition-duration:.2s}
   .motion .side nav a[aria-current="page"] .gi{animation:gi-in .6s var(--out)}
   .gi [class]{transform-box:fill-box;transform-origin:center}
-  .motion .side nav a[aria-current="page"] .g-rays{animation:gi-spin 14s linear infinite}
-  .motion .side nav a[aria-current="page"] .g-flag{transform-origin:0 50%;animation:gi-flag 1.5s ease-in-out infinite}
-  .motion .side nav a[aria-current="page"] .g-mic{transform-origin:50% 100%;animation:gi-mic 2.4s ease-in-out infinite}
-  .motion .side nav a[aria-current="page"] .g-wave{animation:gi-wave 1.2s ease-out infinite}
-  .motion .side nav a[aria-current="page"] .g-back{transform-origin:50% 100%;animation:gi-back 2.8s ease-in-out infinite}
-  .motion .side nav a[aria-current="page"] .g-front{transform-origin:50% 100%;animation:gi-front 2.8s ease-in-out infinite}
-  .motion .side nav a[aria-current="page"] .g-top{transform-origin:0 100%;animation:gi-top 2.8s ease-in-out infinite}
+  .motion .side nav a[aria-current="page"] .g-rays{animation:gi-spin 7s cubic-bezier(.2,.6,.3,1)}
+  .motion .side nav a[aria-current="page"] .g-flag{transform-origin:0 50%;animation:gi-flag 1.5s ease-in-out 3}
+  .motion .side nav a[aria-current="page"] .g-mic{transform-origin:50% 100%;animation:gi-mic 2.4s ease-in-out 2}
+  .motion .side nav a[aria-current="page"] .g-wave{animation:gi-wave 1.2s ease-out 4}
+  .motion .side nav a[aria-current="page"] .g-back{transform-origin:50% 100%;animation:gi-back 2.8s ease-in-out 2}
+  .motion .side nav a[aria-current="page"] .g-front{transform-origin:50% 100%;animation:gi-front 2.8s ease-in-out 2}
+  .motion .side nav a[aria-current="page"] .g-top{transform-origin:0 100%;animation:gi-top 2.8s ease-in-out 2}
 }
 @media (max-width:374px){.side nav a{font-size:9.5px}}
 @keyframes gi-in{0%{transform:translateY(4px) scale(1.1,.75)}40%{transform:translateY(-19px) scale(.94,1.1)}70%{transform:translateY(-8px) scale(1.07,.93)}}
@@ -2527,16 +2537,20 @@ function mouthLoop(el,root=document){ // el = the character now speaking, or nul
   if(!el){lookAt(root,null);return}
   el.classList.add('talk');document.querySelectorAll('.chara .act').forEach(x=>x.classList.remove('act'));lookAt(root,el);
 }
+// nothing in the drawings starts moving while the page is being scrolled or when the drawing is out of sight: that is what made phones stutter
+let lastScroll=0;const moving=()=>Date.now()-lastScroll<250,seen=e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+addEventListener('scroll',()=>{if(!moving())document.querySelectorAll('.guide .act').forEach(x=>x.classList.remove('act'));lastScroll=Date.now()},{passive:true});
 // idle life for every character on screen: blinks at random 2-6 s, the odd glance and, one friend at a time, a wave when nobody talks
 setInterval(()=>{
+  if(moving())return;
   const now=Date.now();
   document.querySelectorAll('.chara svg').forEach(s=>{
     if(!s.isConnected)return;
     if(now>(s._nb||0)){s.classList.add('blink');setTimeout(()=>s.classList.remove('blink'),120+Math.random()*60);s._nb=now+2000+Math.random()*4200}
     if(!document.querySelector('.chara.talk')&&now>(s._ng||0)){s.style.setProperty('--gx',((Math.random()*4.4)-2.2).toFixed(1)+'px');s.style.setProperty('--gy',((Math.random()*1.6)-.6).toFixed(1)+'px');s._ng=now+2500+Math.random()*4500}
-    if(s.closest('.guide'))return;
+    if(innerWidth>759&&s.closest('.guide'))return;
     s._na??=now+900+Math.random()*2500;
-    if(now>s._na&&s.checkVisibility()&&!document.querySelector('.chara.talk,.chara .act')&&document.documentElement.classList.contains('motion')){s.classList.add('act');setTimeout(()=>s.classList.remove('act'),2650);s._na=now+5000+Math.random()*4000}
+    if(now>s._na&&seen(s)&&s.checkVisibility()&&!document.querySelector('.chara.talk,.chara .act')&&document.documentElement.classList.contains('motion')){s.classList.add('act');setTimeout(()=>s.classList.remove('act'),2650);s._na=now+(s.closest('.guide')?9000:5000)+Math.random()*4000}
   });
 },150);
 // recorded voices for the dialogues: American = ElevenLabs, British = Microsoft neural voices (edge-tts, free); files with the 'uk' prefix are British
@@ -3513,8 +3527,8 @@ window.addEventListener('hashchange',e=>{const h=location.hash,i=trail.indexOf(h
 const popIn=()=>{const c=document.documentElement.classList;c.add('enter');clearTimeout(popIn.t);popIn.t=setTimeout(()=>c.remove('enter'),900)};popIn();window.addEventListener('hashchange',popIn);
 
 // Bobo alive: every visible Bobo blinks on his own clock (sometimes twice), glances around and now and then hops, tilts or wiggles; a tap makes him jump
-const boboLife=()=>{const now=Date.now(),on=document.documentElement.classList.contains('motion'),R=(a,b)=>a+Math.random()*(b-a);
-  for(const m of document.querySelectorAll('.mascot')){if(!m.offsetParent)continue;
+const boboLife=()=>{if(moving())return;const now=Date.now(),on=document.documentElement.classList.contains('motion'),R=(a,b)=>a+Math.random()*(b-a);
+  for(const m of document.querySelectorAll('.mascot')){if(!m.offsetParent||!seen(m))continue;
     m._b??=now+R(800,3000);m._l??=now+R(1500,4000);m._i??=now+R(5000,10000);
     if(now>m._b){m.classList.add('bl');setTimeout(()=>m.classList.remove('bl'),140);if(Math.random()<.25)setTimeout(()=>{m.classList.add('bl');setTimeout(()=>m.classList.remove('bl'),120)},260);m._b=now+R(2200,5500)}
     if(!on)continue;
@@ -3564,7 +3578,7 @@ const OOPS=[['لا بأس، ستظهر لك مرة أخرى','No worries, it wil
 let coachT=0;
 function coach(msg,mood='happy',ms=2600){
   let c=$('coach');if(!c){c=document.createElement('div');c.id='coach';c.setAttribute('role','status');document.body.appendChild(c)}
-  c.innerHTML=mascot(mood,64)+`<p>${msg}</p>`;c.className='coach on';clearTimeout(coachT);coachT=setTimeout(()=>c.classList.remove('on'),ms);
+  c.innerHTML=mascot(mood,64)+`<p>${msg}</p>`;c.className='coach on';clearTimeout(coachT);coachT=setTimeout(()=>{c.classList.remove('on');coachT=setTimeout(()=>c.innerHTML='',600)},ms);
 }
 function addXP(n,{silent=false,mood='cheer',msg=''}={}){
   if(xp.d!==today())xp={t:xp.t||0,d:today(),n:0};
