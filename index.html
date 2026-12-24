@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="ar" href="https://fluent-route.com/?lang=ar"><link rel="alternate" hreflang="en" href="https://fluent-route.com/?lang=en"><link rel="alternate" hreflang="es" href="https://fluent-route.com/?lang=es"><link rel="alternate" hreflang="fr" href="https://fluent-route.com/?lang=fr"><link rel="alternate" hreflang="pt" href="https://fluent-route.com/?lang=pt"><link rel="alternate" hreflang="de" href="https://fluent-route.com/?lang=de"><link rel="alternate" hreflang="it" href="https://fluent-route.com/?lang=it"><link rel="alternate" hreflang="tr" href="https://fluent-route.com/?lang=tr"><link rel="alternate" hreflang="ru" href="https://fluent-route.com/?lang=ru"><link rel="alternate" hreflang="hi" href="https://fluent-route.com/?lang=hi"><link rel="alternate" hreflang="id" href="https://fluent-route.com/?lang=id"><link rel="alternate" hreflang="zh-CN" href="https://fluent-route.com/?lang=zh-CN"><link rel="alternate" hreflang="ja" href="https://fluent-route.com/?lang=ja"><link rel="alternate" hreflang="ko" href="https://fluent-route.com/?lang=ko"><link rel="alternate" hreflang="ur" href="https://fluent-route.com/?lang=ur"><link rel="alternate" hreflang="fa" href="https://fluent-route.com/?lang=fa"><link rel="alternate" hreflang="vi" href="https://fluent-route.com/?lang=vi"><link rel="alternate" hreflang="x-default" href="https://fluent-route.com/">
 <meta name="theme-color" content="#0F1430">
 <script id="themeInit">document.documentElement.classList.add("js");try{var t=JSON.parse(localStorage.getItem("fr-theme"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<script id="introInit">try{if(!sessionStorage.getItem("fr-intro")){document.documentElement.classList.add("intro-on")}var u=JSON.parse(localStorage.getItem("fr-ui"));if(u&&u.size)document.documentElement.style.setProperty("--zoom",u.size)}catch(e){}</script>
+<script id="introInit">try{var ls=localStorage,ss=sessionStorage,vis=!window.Capacitor&&ls.getItem("fr-in")!=="1"&&ls.getItem("fr-seen")!=="guest"&&ss.getItem("fr-guest")!=="1"&&location.hash.indexOf("#test")!==0;if(vis)document.documentElement.classList.add("first-open");else if(!ss.getItem("fr-intro"))document.documentElement.classList.add("intro-on");var u=JSON.parse(localStorage.getItem("fr-ui"));if(u&&u.size)document.documentElement.style.setProperty("--zoom",u.size)}catch(e){}</script>
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
@@ -881,18 +881,9 @@ html.intro-on body{overflow:hidden}
 @keyframes in-blink{0%,100%{transform:none}50%{transform:scaleY(.1)}}
 
 /* sign-in screen */
-#gate{position:fixed;inset:0;z-index:60;overflow-y:auto;background:radial-gradient(90% 55% at 50% 0%,#5B4BFF 0%,#3A2FD0 55%,#211C80 100%);color:#fff;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom))}
+#gate{position:fixed;inset:0;z-index:60;overflow-y:auto;background:#0F1430;color:#fff}
 #gate[hidden]{display:none}
 body.gated{overflow:hidden}
-.gate-in{width:min(420px,100%);display:grid;justify-items:center;gap:14px;text-align:center;animation:rise .5s var(--ease) both}
-.gate-in h1{font:800 28px/1.25 var(--f-display);margin:0}
-.gate-in>p{color:rgba(255,255,255,.85);font-size:15px}
-.gate-feats{list-style:none;margin:6px 0;padding:0;display:grid;gap:10px;width:100%}
-.gate-feats li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;text-align:start;font-size:15px}
-.gate-feats svg{flex:none;width:38px;height:38px;padding:8px;border-radius:12px;background:#FFC83D;fill:none;stroke:#1B1F4B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.gate-in .gbtn{background:#fff;color:#1B1F4B;width:100%;justify-content:center;padding:15px!important;font-size:16px!important;border-radius:16px;border:0;box-shadow:0 5px 0 rgba(0,0,0,.25)}
-.gate-in .gbtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
-.gate-in small{color:rgba(255,255,255,.7);font-size:12.5px}
 .gate-lang{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:99px;padding:6px 16px;font-size:14px}
 .flag{display:inline-block;flex:none;width:22px;height:22px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px rgba(0,0,0,.12)}
 .flag svg{display:block;width:100%;height:100%}
@@ -922,51 +913,79 @@ body.gated{overflow:hidden}
 .seg-sel{background-color:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--band-fg,inherit)}
 .seg-sel option{color:#121935;background:#fff}
 
-/* sign-in v5: a moving stage with Bobo, then a white card */
-#gate{background:#0D1233;padding:0;display:flex;flex-direction:column;place-items:initial}
-.gate-stage{position:relative;flex:1;min-height:300px;display:grid;place-items:center;overflow:hidden}
-.gs-blob{position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(60px);opacity:.55}
-.gs-blob.a{background:#4352F0;top:-80px;inset-inline-start:-90px;animation:gsdrift 9s ease-in-out infinite alternate}
-.gs-blob.b{background:#FFC83D;opacity:.25;bottom:-120px;inset-inline-end:-80px;animation:gsdrift 11s ease-in-out infinite alternate-reverse}
-@keyframes gsdrift{to{transform:translate(40px,30px) scale(1.15)}}
-.gs-bobo{position:relative;z-index:2;animation:gsfloat 3.2s ease-in-out infinite}
-.gs-bobo.hop .mascot{animation:gshop .55s cubic-bezier(.3,1.6,.5,1)}
-@keyframes gsfloat{50%{transform:translateY(-12px)}}
-@keyframes gshop{0%{transform:scale(1)}40%{transform:scale(1.08,.92) translateY(4px)}70%{transform:scale(.96,1.06) translateY(-10px)}100%{transform:none}}
-.gs-say{position:absolute;z-index:3;bottom:12%;right:8%;margin:0;max-width:62%;padding:10px 16px;border-radius:4px 18px 18px 18px;background:#fff;color:#121935;font:700 15px/1.3 var(--f-display);direction:ltr;box-shadow:0 10px 24px rgba(0,0,0,.25)}
-.gs-say.in{animation:gssay .45s cubic-bezier(.3,1.5,.5,1)}
-@keyframes gssay{from{opacity:0;transform:translateY(8px) scale(.8)}}
-/* the route: a dashed path from A1 to C2 that draws itself, stops light up one by one */
-.gs-route{position:absolute;inset:8% 6%;width:88%;height:84%;overflow:visible}
-.gs-route path{fill:none;stroke:rgba(255,255,255,.22);stroke-width:2.5;stroke-dasharray:6 8;vector-effect:non-scaling-stroke}
-.gs-route path.glow{stroke:#FFC83D;stroke-dasharray:3000;stroke-width:3;opacity:.85;stroke-dashoffset:3000;animation:gsdraw 3.2s .3s var(--ease) forwards}
-@keyframes gsdraw{to{stroke-dashoffset:0}}
-.gs-stops{position:absolute;inset:8% 6%}
-.gs-stop{position:absolute;transform:translate(-50%,-50%);padding:5px 11px;border-radius:99px;background:#1B2255;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.6);font:800 12.5px/1 var(--f-display);direction:ltr;animation:gsstop .4s var(--ease) forwards;animation-delay:calc(.5s + var(--i) * .5s)}
-@keyframes gsstop{to{background:#FFC83D;border-color:#FFC83D;color:#1B1F4B;box-shadow:0 0 0 6px rgba(255,200,61,.18)}}
-.gs-stop:last-child{animation:gsstop .4s var(--ease) forwards,gspulse 1.8s 3.6s ease-in-out infinite}
-@keyframes gspulse{50%{box-shadow:0 0 0 12px rgba(255,200,61,0)}}
+/* first screen: one night scene. The yellow road from A1 to C2 runs through it, Bobo travels on it, and the opening is this same scene */
+#gate:not([hidden]):has(.solo){display:flex;flex-direction:column;justify-content:center;background:radial-gradient(80% 50% at 50% 0%,#232B7A,#0D1233)}
+html.first-open #intro{display:block;position:fixed;inset:0;z-index:100;background:#0F1430}html.first-open #intro>*{display:none}
+.g1{position:relative;min-height:100svh;overflow:hidden;display:grid;grid-template:auto auto minmax(230px,1fr) auto/minmax(0,1fr);padding:max(14px,env(safe-area-inset-top)) 20px 0}
+.g1-top{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.g1-brand{display:flex;align-items:center;gap:10px;transform-origin:0 0}.g1-brand svg{width:38px;height:38px;border-radius:11px}
+.g1-brand b{font:800 22px/1 var(--f-display);white-space:nowrap}.g1-brand b span{color:#FFC83D}
+.g1 .lang-btn{background:#1C2450;border-color:transparent;color:#fff;min-height:40px}
+.g1-copy{position:relative;z-index:3;padding-top:clamp(14px,3.4vh,30px)}
+.g1-copy h1{margin:0;font:800 var(--fs,40px)/1.12 var(--f-display);letter-spacing:-.02em;color:#fff}[dir=rtl] .g1-copy h1{letter-spacing:0;line-height:1.3}
+.g1-copy h1 span{display:block;width:max-content;white-space:nowrap}
+.g1-copy p{margin:8px 0 0;color:#D5DBFA;font-size:16px;line-height:1.55;max-width:42ch}
+.g1-act{position:relative;z-index:4;display:grid;gap:10px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.g1-act .g-google,:root[data-theme="dark"] .g1-act .g-google{max-width:none;background:#fff;color:#1F1F1F;border-color:#fff}
+.g1-act .g-guest{max-width:none;margin:0;height:52px;border:0;background:#2B3680;color:#fff;font-size:16px}.g1-act .g-guest:hover{background:#3644A0}
+.g1-act button{transition:transform .15s,background .2s}.g1-act button:active{transform:scale(.97)}
+.g1-act small{color:#AEB7E6;font-size:13px;line-height:1.5;text-align:center}
+.g1 :focus-visible,.g1-more :focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.g1-scene{position:relative;z-index:1}
+.g1-cam{position:absolute;inset:0}
+.g1-map{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.g1-map .disc{fill:#1D2760}.g1-map .hill{fill:#161D48}.g1-map .hill.b{fill:#1A2256}
+.g1-map .road{fill:none;stroke:#2B3570;stroke-width:var(--rw);stroke-linecap:round}
+.g1-map .lit{fill:none;stroke:#FFC83D;stroke-width:var(--rw);stroke-linecap:round}
+.g1-map .dash{fill:none;stroke:#0F1430;stroke-width:3;stroke-dasharray:12 13;opacity:.35}
+.g1-stop{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.g1-stop i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#3A4690;color:#fff;font:800 14px/1 var(--f-display);transition:background .3s,color .3s,transform .4s cubic-bezier(.3,1.8,.5,1),box-shadow .3s}
+.g1-stop.on i{background:#fff;color:#121935;box-shadow:0 0 0 5px #3B4BF0}.g1-stop:hover i{transform:scale(1.14)}.g1-stop.at i{transform:scale(1.1)}
+.g1-bobo{position:absolute;left:0;top:0;z-index:2;pointer-events:none;will-change:transform}
+.g1-bobo .hop{position:absolute;left:0;bottom:8px;transform:translateX(-50%)}.g1-bobo .mascot{display:block}.g1-bobo .msh{display:none}
+.g1-bobo.run .hop{animation:g1hop .3s ease-in-out infinite alternate}
+@keyframes g1hop{from{transform:translateX(-50%) scale(1.05,.95)}to{transform:translateX(-50%) translateY(-18px) scale(.97,1.05)}}
+.g1-say{position:absolute;left:0;top:0;z-index:3;width:max-content;max-width:var(--sw,230px);margin:0;padding:11px 16px;border-radius:18px;background:#fff;color:#121935;font:700 16px/1.3 var(--f-display);unicode-bidi:plaintext;text-align:start;pointer-events:none;opacity:0}
+.g1-say.in{opacity:1;animation:g1say .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes g1say{from{opacity:0;scale:.7}}
+/* below the first screen the road runs into its own yellow field */
+.g1-more{background:#FFC83D;color:#121935;padding:clamp(48px,9vw,110px) max(20px,calc((100vw - 1240px)/2)) max(28px,env(safe-area-inset-bottom))}
+.g1-more h2{margin:0;color:#121935;font:800 clamp(30px,4.6vw,60px)/1.12 var(--f-display);max-width:18ch}
+.g1-more ul{list-style:none;margin:clamp(26px,4vw,56px) 0 0;padding:0;display:grid;gap:26px clamp(28px,6vw,90px)}
+.g1-more li{display:grid;gap:4px;align-content:start}.g1-more li b{font:800 clamp(21px,2vw,27px)/1.25 var(--f-display)}.g1-more li span{font-size:17px;line-height:1.55;max-width:40ch}
+.g1-more .site-links{display:block;margin-top:clamp(36px,5vw,70px);font-size:15px;color:#121935}
+.g1-more .rv{opacity:0;transform:translateY(24px);transition:opacity .6s calc(var(--d)*80ms),transform .7s calc(var(--d)*80ms) var(--out)}.g1-more .rv.in{opacity:1;transform:none}
+@media (max-width:350px){.g1{padding-inline:14px}.g1-brand{gap:7px}.g1-brand svg{width:32px;height:32px}.g1-brand b{font-size:18px}.g1-top .lang-btn span:not(.flag){max-width:58px}}
+@media (max-width:899px) and (max-height:600px){.g1{grid-template-rows:auto auto minmax(176px,1fr) auto}.g1-act{gap:8px}.g1-act .g-google,.g1-act .g-guest{height:46px}}
+@media (min-width:700px){.g1-more ul{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){
+  .g1{grid-template-rows:auto 1fr auto;padding:26px clamp(28px,4.4vw,72px) 0}
+  .g1-scene{position:absolute;inset:0}
+  .g1-copy{align-self:end;padding:0 0 26px;pointer-events:none}.g1-copy p{font-size:19px;margin-top:14px}
+  .g1-act{grid-template-columns:auto auto;justify-content:start;gap:14px;padding-bottom:27vh}
+  .g1-act .g-google,.g1-act .g-guest{width:auto;min-width:220px;padding-inline:28px;height:56px}
+  .g1-act small{grid-column:1/-1;text-align:start;max-width:min(430px,46vw)}
+  .g1-brand svg{width:46px;height:46px}.g1-brand b{font-size:27px}
+  .g1-stop{width:56px;height:56px;margin:-28px}.g1-stop i{font-size:17px}.g1-say{font-size:clamp(16px,1.4vw,20px);padding:14px 20px;--sw:min(300px,20vw)}
+}
+/* the opening: road and Bobo first, then the words and the buttons arrive around them (--el = seconds already played) */
+.g1.opening :is(.g1-copy h1 span,.g1-copy p,.g1-act>*,.g1-top>.lang-btn){animation:g1up .7s calc(var(--at) - var(--el,0s)) cubic-bezier(.2,1.1,.35,1) both}
+.g1.opening .g1-copy h1 span{--at:1.72s}.g1.opening .g1-copy h1 span+span{--at:1.82s}.g1.opening .g1-copy p{--at:1.95s}
+.g1.opening .g1-act>*{--at:2.05s}.g1.opening .g1-act>*+*{--at:2.15s}.g1.opening .g1-act>small{--at:2.25s}.g1.opening .g1-top>.lang-btn{--at:2.2s}
+@keyframes g1up{from{opacity:0;transform:translateY(34px)}}
+html:not(.motion) :is(.g1,.g1-more) *{animation:none!important;transition:none!important}html:not(.motion) .g1-more .rv{opacity:1;transform:none}
 .gate-card{position:relative;z-index:3;background:var(--surface,#fff);color:var(--ink);border-radius:30px 30px 0 0;padding:24px 22px max(22px,env(safe-area-inset-bottom));display:grid;gap:14px;justify-items:center;text-align:center;box-shadow:0 -12px 40px rgba(0,0,0,.25);animation:rise .55s var(--ease) both}
 .gate-card h1{margin:0;font:800 clamp(26px,7vw,34px)/1.15 var(--f-display)}.gate-card h1 span{color:var(--accent)}
-.gate-brand{display:flex;align-items:center;gap:10px}.gate-brand svg{width:38px;height:38px;border-radius:11px}
-.gate-brand b{font:800 21px/1 var(--f-display)}.gate-brand b span{color:var(--marker,var(--accent))}
-.gate-feats2{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%;max-width:400px}
-.gate-feats2 li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--accent) 7%,transparent);text-align:start;font-size:14px;line-height:1.35}
-.gate-feats2 li b{display:block;font-size:15px}.gate-feats2 li span{color:var(--muted);font-size:13px}
-.gate-feats2 svg{flex:none;width:40px;height:40px;padding:9px;border-radius:12px;background:var(--accent);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gate-card>p{margin:0;color:var(--muted);font-size:15px;max-width:34ch}
 .gate-card small{color:var(--muted);font-size:12.5px}
 .g-guest{width:100%;max-width:400px;height:48px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px var(--f-display);cursor:pointer;margin-top:4px;transition:background .15s}.g-guest:hover{background:var(--sunk)}
 .gate-card .gate-lang{border-color:var(--line);color:var(--muted)}
 .gate-card.solo{margin:auto;width:min(460px,calc(100% - 28px));border-radius:28px;padding:26px 20px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 30px 80px rgba(0,0,0,.5)}
-#gate:has(.solo){justify-content:center;background:radial-gradient(80% 50% at 50% 0%,#232B7A,#0D1233)}
 /* Google's own button style: white, thin grey border, the four-colour G, medium weight */
 .g-google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:400px;height:52px;border-radius:99px;border:1px solid #747775;background:#fff;color:#1F1F1F;font:600 16px/1 'Roboto',system-ui,sans-serif;cursor:pointer;transition:background .2s,box-shadow .2s}
 .g-google:hover{background:#F8F9FA;box-shadow:0 1px 3px rgba(60,64,67,.3)}.g-google:active{background:#EEF0F1}
 .g-google .g-ic{display:grid;width:22px;height:22px}.g-google svg{width:22px;height:22px}
 :root[data-theme="dark"] .g-google,.dark .g-google{background:#131314;border-color:#8E918F;color:#E3E3E3}
-@media (min-width:900px){#gate{flex-direction:row}.gate-stage{min-height:100vh}.gs-bobo .mascot{--s:280px!important}.gs-say{font-size:20px;bottom:20%;right:14%}.gs-stop{font-size:15px;padding:7px 14px}.gate-card{width:480px;flex:none;border-radius:0;justify-content:center;align-content:center;box-shadow:none;padding:40px 48px}.gate-card h1{font-size:40px}.gate-card>p{font-size:16px}}
-@media (max-width:899px){.gate-feats2{order:1}.gate-stage{min-height:min(44vh,360px)}.gs-bobo .mascot{--s:140px!important}}
 .start-opt{position:relative;display:grid;gap:4px;width:100%;text-align:start;padding:16px 18px;border-radius:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font:inherit;cursor:pointer;transition:transform .15s,border-color .2s}
 .start-opt:active{transform:scale(.98)}.start-opt b{font-size:17px}.start-opt span{font-size:14px;color:var(--muted)}
 .start-opt.main{border-color:var(--accent);background:var(--accent-soft)}.start-opt em{order:-1;justify-self:start;font-style:normal;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--accent);color:#fff}
@@ -1007,7 +1026,7 @@ body.gated{overflow:hidden}
   main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
 }
 @keyframes navpop{from{transform:scale(.85)}}
-html:not(.motion) :is(.gs-bobo,.gs-blob,.gs-route path.glow,.gs-stop,nav a[aria-current="page"]){animation:none!important}html:not(.motion) .gs-route path.glow{stroke-dashoffset:0}html:not(.motion) .gs-stop{background:#FFC83D;color:#1B1F4B}
+html:not(.motion) nav a[aria-current="page"]{animation:none!important}
 
 /* settings */
 .set-group{background:var(--surface);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
@@ -3580,20 +3599,113 @@ document.addEventListener('click',e=>{
 });
 // sign-in is required everywhere, the landing page too
 let authReady=false;
-const GATE_ROUTE='M6 94 C 14 82, 4 72, 10 62 S 14 38, 24 30 S 40 10, 52 10 S 70 22, 80 16 S 90 6, 94 6';
-const GATE_ICONS=[ICONS.path,ICONS.speak,ICONS.more];
-const LV_CAN=[['أعرف بعض الكلمات والجمل البسيطة جدًا','I know a few words and very simple sentences'],['أستطيع تقديم نفسي والحديث عن أمور يومية بسيطة','I can introduce myself and talk about simple daily things'],['أستطيع إجراء محادثة بسيطة ورواية ما حدث','I can hold a simple conversation and tell what happened'],['أتحدث براحة في معظم المواضيع وأتابع المسلسلات بترجمة إنجليزية','I talk comfortably on most topics and follow series with English subtitles'],['أتابع الأفلام من دون ترجمة وأعبّر عن آراء معقدة','I follow films without subtitles and express complex opinions'],['أتحدث مثل أهل اللغة تقريبًا','I speak almost like a native speaker']];
-let boboLoop=0,gatePick=null;
-const BOBO_ACTS=[['wave',"Hi! I'm Bobo."],['talk',"Let's speak English!"],['cheer','No translating!'],['think','What will you say first?'],['happy','You can do this!']];
-function boboAct(){
-  const m=document.querySelector('#gate .gs-bobo .mascot'),b=document.querySelector('#gate .gs-say');if(!m||!b){clearInterval(boboLoop);boboLoop=0;return}
-  const i=(+m.dataset.i+1||0)%BOBO_ACTS.length,[mood,line]=BOBO_ACTS[i];m.dataset.i=i;
-  m.className='mascot m-'+mood;m.parentNode.classList.remove('hop');void m.offsetWidth;m.parentNode.classList.add('hop');
-  b.classList.remove('in');void b.offsetWidth;b.textContent=line;b.classList.add('in');
-}
+let gatePick=null;
 const firstRun=()=>!place&&!store.get('fr-lastTest',null)&&!store.get('fr-skip',null); // fr-skip: no level chosen, the app shows its find-your-level cards
 // fr-in remembers the sign-in, so the sign-in screen does not flash for a learner while Firebase loads
 const signedIn=()=>{if(guest)return false;if(authReady)return !!fbUser;try{return localStorage.getItem('fr-in')==='1'}catch(e){return false}};
+// first screen: Bobo travels the road and says, at each stop, a sentence a person of that level can say
+const G1_LINES=['Hi! My name is Bobo.','Yesterday I went to the market.','I think the book is better than the film.',"If I'd known, I would have come earlier.","It's not what you say, it's how you say it.",'Had I not practiced, I would be lost for words.'];
+const HELLO={ar:'مرحبًا!',es:'¡Hola!',fr:'Bonjour !',pt:'Olá!',de:'Hallo!',it:'Ciao!',tr:'Merhaba!',ru:'Привет!',hi:'नमस्ते!',id:'Halo!',zh:'你好！',ja:'こんにちは！',ko:'안녕하세요!',ur:'السلام علیکم!',fa:'سلام!',vi:'Xin chào!'};
+let g1=null; // {el, len, stops, s: how far Bobo is, i: his stop, raf, timer, t0: when the opening began}
+function g1Copy(){
+  return `<h1><span>${L('تحدّث الإنجليزية','Speak English')}</span><span>${L('من دون ترجمة','without translating')}</span></h1><p>${L('سجّل الدخول لتبدأ رحلتك من مستواك حتى الطلاقة.','Sign in to start your route from your level to fluency.')}</p>`;
+}
+const g1Act=()=>`<button class="g-google" data-auth="in"><span class="g-ic">${G_ICON}</span><span>${L('المتابعة بحساب Google','Continue with Google')}</span></button>
+  <button class="g-guest" data-guest>${L('المتابعة كزائر','Continue as guest')}</button><small>${L('نستخدم حسابك فقط لحفظ تقدمك على جميع أجهزتك.','We only use your account to save your progress on all your devices.')}</small>`;
+const g1More=()=>`<h2 class="rv" style="--d:0">${L('كل ما تحتاج إليه لتتحدث','Everything you need to speak')}</h2><ul>${[
+  [L('اختبار مستوى دقيق','An accurate level test'),L('ستة أجزاء تتكيّف مع إجاباتك، وتعطيك درجة لكل مهارة.','Six adaptive parts with a score for every skill.')],
+  [L('تحدّث بالميكروفون','Speak with the mic'),L('انطق الجملة واعرف أي الكلمات كانت مفهومة.','Say a sentence and see which words were understood.')],
+  [L('إملاء','Dictation'),L('استمع واكتب. درّب أذنك على التقاط كل كلمة.','Hear it, type it, catch every word.')],
+  [L('درّب أذنك','Train your ear'),L('ship أم sheep؟ أصوات يسهل الخلط بينها.','ship or sheep? Sounds that are easy to mix up.')]
+ ].map(([b,s],i)=>`<li class="rv" style="--d:${i+1}"><b>${b}</b><span>${s}</span></li>`).join('')}</ul>${siteLinks()}`;
+// draws the first screen once; later calls (Firebase ready, language changed) only swap the words that changed, so the scene never restarts
+function g1Show(g){
+  if(!g1||!g.contains(g1.el)){
+    g.innerHTML=`<section class="g1"><div class="g1-top"><div class="g1-brand" dir="ltr">${LOGO}<b>Fluent <span>Route</span></b></div><span class="g1-lang"></span></div>
+      <div class="g1-copy"></div>
+      <div class="g1-scene"><div class="g1-cam"><svg class="g1-map" aria-hidden="true"><circle class="disc"/><path class="hill b"/><path class="hill"/><path class="road"/><path class="lit"/><path class="dash"/></svg>
+        ${LV.slice(0,6).map((l,i)=>`<button class="g1-stop" data-stop="${i}" aria-label="${l}: ${esc(G1_LINES[i])}"><i>${l}</i></button>`).join('')}
+        <div class="g1-bobo"><div class="hop">${mascot('wave',150)}</div></div><p class="g1-say" lang="en" aria-hidden="true"></p></div></div>
+      <div class="g1-act"></div></section><section class="g1-more"></section>`;
+    g1={el:g.querySelector('.g1'),s:0,i:-1,raf:0,timer:0,t0:performance.now()};
+  }
+  const q=c=>g.querySelector(c),put=(c,h)=>{const e=q(c);if(e._h!==h){e._h=h;e.innerHTML=h;return true}};
+  g1.el.style.setProperty('--el',(performance.now()-g1.t0)/1000+'s');
+  put('.g1-copy',g1Copy());put('.g1-act',g1Act());
+  const lb=langSel();if(q('.g1-top')._h!==lb){q('.g1-top')._h=lb;q('.g1-top').lastElementChild.outerHTML=lb}
+  if(put('.g1-more',g1More())){
+    const els=q('.g1-more').querySelectorAll('.rv');
+    if(window.IntersectionObserver){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
+  }
+}
+// the road is drawn in pixels for the space there is, mirrored for right-to-left languages
+function g1Draw(){
+  if(!g1||!g1.el.isConnected||$('gate').hidden)return;
+  const el=g1.el,sc=el.querySelector('.g1-scene'),W=sc.clientWidth,H=sc.clientHeight,wide=innerWidth>=900,rtl=document.documentElement.dir==='rtl',X=x=>(rtl?1-x:x)*W;
+  const P=(wide?[[-.04,1.12],[.07,.9],[.27,.86],[.47,.9],[.645,.77],[.7,.5],[.88,.4],[1.06,.06]]:[[-.16,1.2],[.08,.84],[.34,.88],[.65,.82],[.46,.63],[.7,.52],[.91,.41],[1.2,.1]]).map(([x,y])=>[X(x),!wide&&y<1?Math.min(y*H,H-30):y*H]);
+  const seg=n=>{let d=`M${P[0]}`;for(let i=0;i<n;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`}return d};
+  const road=el.querySelector('.road'),lit=el.querySelector('.lit');
+  g1.stops=P.slice(1,7).map((_,i)=>{road.setAttribute('d',seg(i+1));return road.getTotalLength()});
+  const d=seg(P.length-1);[road,lit,el.querySelector('.dash')].forEach(p=>p.setAttribute('d',d));g1.road=road;g1.lit=lit;g1.W=W;g1.wide=wide;
+  const m=el.querySelector('.g1-map');m.setAttribute('viewBox',`0 0 ${W} ${H}`);m.style.setProperty('--rw',wide?34:22);
+  const c=el.querySelector('.disc');c.setAttribute('cx',X(wide?.86:.8));c.setAttribute('cy',H*(wide?.3:.3));c.setAttribute('r',wide?H*.3:Math.min(W,H)*.42);
+  const x0=-W,x1=W*2,hb=H*3; // wider than the screen: the opening's camera starts closer and to the side
+  el.querySelector('.hill.b').setAttribute('d',`M${x0} ${hb}V${H*.8}H0C${W*.2} ${H*.6} ${W*.36} ${H*.72} ${W*.52} ${H*.76}S${W*.84} ${H*.56} ${W} ${H*.7}H${x1}V${hb}Z`);
+  el.querySelector('.hill').setAttribute('d',`M${x0} ${hb}V${H*.86}H0C${W*.16} ${H*.76} ${W*.34} ${H*.84} ${W*.5} ${H*.86}S${W*.8} ${H*.74} ${W} ${H*.88}H${x1}V${hb}Z`);
+  el.querySelectorAll('.g1-stop').forEach((b,i)=>b.style.transform=`translate(${P[i+1][0]}px,${P[i+1][1]}px)`);
+  el.querySelector('.g1-bobo .mascot').style.setProperty('--s',(wide?Math.min(230,H*.27):Math.min(130,H*.36))+'px');
+  // the headline is as large as its own words allow, in every language, always two lines
+  const h=el.querySelector('.g1-copy h1');h.style.setProperty('--fs','40px');
+  const room=wide?W*.56:el.querySelector('.g1-copy').clientWidth,need=Math.max(...[...h.children].map(x=>x.offsetWidth));
+  h.style.setProperty('--fs',Math.min(wide?Math.min(92,W*.07):Math.min(Math.max(44,W*.085),innerHeight*.062),wide?H*.115:99,40*room/need).toFixed(1)+'px');
+  g1Set(g1.i>=0&&!g1.raf?g1.stops[g1.i]:g1.s);
+}
+function g1Set(s){
+  g1.s=s;const p=g1.road.getPointAtLength(s),el=g1.el;
+  // on wide screens Bobo starts small and grows with his level, so he never covers the buttons; the opening shows him full size
+  const f=g1.wide&&!g1.el.classList.contains('opening')?.48+.52*Math.max(0,Math.min(1,(s-g1.stops[1])/(g1.stops[3]-g1.stops[1]))):1;
+  g1.lit.style.strokeDasharray=`${s} 99999`;el.querySelector('.g1-bobo').style.transform=`translate(${p.x}px,${p.y}px) scale(${f})`;
+  el.querySelectorAll('.g1-stop').forEach((b,i)=>{b.classList.toggle('on',s>=g1.stops[i]-4);b.classList.toggle('at',i===g1.i)});
+  // the bubble sits beside Bobo on the side with more room
+  const say=el.querySelector('.g1-say'),bw=f*(parseFloat(el.querySelector('.g1-bobo .mascot').style.getPropertyValue('--s'))||120),w=say.offsetWidth,h=say.offsetHeight;
+  const rtl=document.documentElement.dir==='rtl',out=rtl?p.x-bw*.42-w>8:p.x+bw*.42+w<g1.W-8,left=g1.wide&&out?rtl:p.x>g1.W/2,x=Math.max(4,Math.min(g1.W-w-4,left?p.x-bw*.42-w:p.x+bw*.42)),y=Math.max(g1.wide?84:2,p.y-bw*.98-h*(f<.8?0:.35));
+  say.style.transform=`translate(${x}px,${y}px)`;say.style.borderRadius=left?'18px 18px 4px 18px':'18px 18px 18px 4px';
+}
+function g1Say(t){const b=g1.el.querySelector('.g1-say');b.classList.remove('in');b.textContent=t;void b.offsetWidth;b.classList.add('in');g1Set(g1.s)}
+function g1Mood(m){g1.el.querySelector('.g1-bobo .mascot').className='mascot m-'+m}
+function g1Go(i,ms,then){
+  cancelAnimationFrame(g1.raf);const bo=g1.el.querySelector('.g1-bobo'),from=g1.s,t0=performance.now();
+  g1.el.querySelector('.g1-say').classList.remove('in');g1.i=i;bo.classList.add('run');g1Mood('happy');
+  const me=g1,step=now=>{if(g1!==me||!me.el.isConnected)return;const k=ms?Math.min(1,(now-t0)/ms):1,e=k<.5?2*k*k:1-(2-2*k)**2/2;
+    g1Set(from+(g1.stops[i]-from)*e);
+    if(k<1)g1.raf=requestAnimationFrame(step);else{g1.raf=0;bo.classList.remove('run');then()}};
+  g1.raf=requestAnimationFrame(step);
+}
+function g1Stop(i,loud){clearTimeout(g1.timer);g1Go(i,Math.max(700,Math.abs(g1.stops[i]-g1.s)*(g1.wide?2:3)),()=>{g1Mood(i===5?'cheer':'talk');g1Say(G1_LINES[i]);if(loud)say(G1_LINES[i],{});g1Next()})}
+function g1Next(){clearTimeout(g1.timer);if(!motionPref())return;g1.timer=setTimeout(()=>{if(!g1||!g1.el.isConnected||$('gate').hidden)return;if(document.hidden)return g1Next();g1Stop((g1.i+1)%6)},4200)}
+// starts the scene: the first time in a visit it is the opening itself, later it is just there
+function g1Start(){
+  if(g1.on){g1Draw();return}
+  g1.on=true;g1Draw();if(window.ResizeObserver)new ResizeObserver(()=>g1Draw()).observe(g1.el.querySelector('.g1-scene')); // a late font can change the room the road has
+  const root=document.documentElement,open=!sessionStorage.getItem('fr-intro')&&motionPref();sessionStorage.setItem('fr-intro','1');root.classList.remove('first-open');
+  const rest=4;
+  if(!open){g1.i=rest;g1Set(g1.stops[rest]);g1Say("Let's speak English!");g1Next();return}
+  const el=g1.el,cam=el.querySelector('.g1-cam'),br=el.querySelector('.g1-brand'),r=br.getBoundingClientRect(),z=Math.min(2.6,innerWidth*.8/r.width);
+  g1.t0=performance.now();el.classList.add('opening');el.style.setProperty('--el','0s');
+  const s0=(g1.stops[0]+g1.stops[1])/2,p0=g1.road.getPointAtLength(s0),sc=cam.getBoundingClientRect(),cx=g1.W/2-p0.x,cy=innerHeight*.86-sc.top-p0.y;cam.style.transformOrigin=`${p0.x}px ${p0.y}px`;
+  const top=innerHeight*(g1.wide?.24:.2),dx=(innerWidth-r.width*z)/2-r.left,dy=top-r.top;
+  const A=[cam.animate([{transform:`translate(${cx}px,${cy}px) scale(${g1.wide?1.6:1.32})`},{transform:`translate(${cx}px,${cy}px) scale(${g1.wide?1.5:1.26})`,offset:.32},{transform:'none'}],{duration:2300,easing:'cubic-bezier(.45,0,.2,1)',fill:'backwards'}),
+    br.animate([{transform:`translate(${dx}px,${dy+40}px) scale(${z})`,opacity:0},{transform:`translate(${dx}px,${dy}px) scale(${z})`,opacity:1,offset:.2,easing:'linear'},{transform:`translate(${dx}px,${dy}px) scale(${z})`,offset:.56,easing:'cubic-bezier(.6,0,.2,1)'},{transform:'none'}],{duration:1850,fill:'backwards'})];
+  const own=HELLO[S.lang]||HELLO[(navigator.language||'').split('-')[0]]||'Hi!';
+  g1Set(s0);g1Say(own);
+  const done=()=>{clearTimeout(g1.timer);g1Mood('wave');g1Say("Let's speak English!");g1Next()};
+  g1.timer=setTimeout(()=>g1Go(rest,1500,done),800);
+  // a tap anywhere skips to the finished screen
+  const skip=e=>{if(!g1||performance.now()-g1.t0>2400)return;A.forEach(a=>a.finish());g1.el.classList.remove('opening');clearTimeout(g1.timer);g1Go(rest,0,done)};
+  $('gate').addEventListener('pointerdown',skip,{once:true});setTimeout(()=>{$('gate').removeEventListener('pointerdown',skip);g1&&g1.el.classList.remove('opening')},3100);
+}
+addEventListener('resize',()=>g1Draw());document.fonts?.addEventListener?.('loadingdone',()=>g1Draw());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stop]');if(b&&g1)g1Stop(+b.dataset.stop,true)});
 const siteLinks=()=>`<small class="site-links"><a href="/level-test/${S.lang==='en'?'':S.lang+'/'}">${L('اختبار المستوى','Level test')}</a> · <a href="/privacy/">${L('سياسة الخصوصية','Privacy')}</a> · <a href="/contact/">${L('تواصل معنا','Contact')}</a></small>`;
 function gate(){
   // the level test is open to everyone: a visitor without an account goes in as a guest (checked after writing, so blocked storage cannot loop)
@@ -3601,19 +3713,7 @@ function gate(){
   const g=$('gate'),signIn=!fbUser&&!guest&&(authReady?!!fb:!isApp&&!signedIn()&&curView()!=='test'); // the first screen of the site: shown at once, without waiting for Firebase
   // signed in but no level yet: they choose before anything else (the test page itself stays open)
   const choose=!signIn&&authReady&&(!fb||!!fbUser||guest)&&firstRun()&&curView()!=='test';
-  if(signIn)g.innerHTML=`<div class="gate-stage" aria-hidden="true"><i class="gs-blob a"></i><i class="gs-blob b"></i>
-     <svg class="gs-route" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${GATE_ROUTE}"/><path class="glow" d="${GATE_ROUTE}"/></svg>
-     <div class="gs-stops">${LV.slice(0,6).map((l,i)=>`<span class="gs-stop" style="--i:${i}">${l}</span>`).join('')}</div>
-     <div class="gs-bobo">${mascot('wave',168)}</div><p class="gs-say in">Hi! I'm Bobo.</p></div>
-    <div class="gate-card">
-     <div class="gate-brand">${LOGO}<b class="en" dir="ltr">Fluent <span>Route</span></b></div>
-     <h1>${L('تحدّث الإنجليزية','Speak English')}<br><span>${L('من دون ترجمة','without translating')}</span></h1>
-     <p>${L('سجّل الدخول لتبدأ رحلتك من مستواك حتى الطلاقة.','Sign in to start your route from your level to fluency.')}</p>
-     <ul class="gate-feats2">${[[L('اختبار يحدد مستواك','A test finds your level'),L('أو اختر مستواك بنفسك','or choose your level yourself')],[L('خطة يومية تناسبك','A daily plan that fits you'),L('ما يفوتك ينتظرك حتى تكمله','Missed tasks wait until you finish them')],[L('تحدّث بالميكروفون كل يوم','Speak with the mic every day'),L('وBobo يصحّح لك','and Bobo corrects you')]].map(([b,s],i)=>`<li><svg viewBox="0 0 24 24">${GATE_ICONS[i]}</svg><div><b>${b}</b><span>${s}</span></div></li>`).join('')}</ul>
-     <button class="g-google" data-auth="in"><span class="g-ic">${G_ICON}</span><span>${L('المتابعة بحساب Google','Continue with Google')}</span></button>
-     <small>${L('نستخدم حسابك فقط لحفظ تقدمك على جميع أجهزتك.','We only use your account to save your progress on all your devices.')}</small>
-     <button class="g-guest" data-guest>${L('المتابعة كزائر','Continue as guest')}</button>
-     ${langSel('gate-lang')}${siteLinks()}</div>`;
+  if(signIn)g1Show(g);
   else if(choose)g.innerHTML=gatePick===null?`<div class="gate-card solo">${mascot('wave',96)}
      <h1>${L('من أين نبدأ؟','Where would you like to start?')}</h1><p>${L('لتناسب خطتك اليومية مستواك تمامًا.','We\'ll match your daily plan to your level.')}</p>
      <a class="start-opt main" href="#test"><b>${savedTest()?L('متابعة اختبار المستوى','Continue the level test'):L('إجراء اختبار المستوى','Take the level test')}</b><span>${L('٦ أجزاء في نحو ٣٠ دقيقة. الخيار الأدق، ويعطيك خريطة مبنية على نقاط ضعفك.','6 parts, about 30 minutes. The most accurate option, with a map built around your weak areas.')}</span><em>${L('موصى به','Recommended')}</em></a>
@@ -3626,9 +3726,7 @@ function gate(){
      <button class="gate-lang" data-pick-back>${L('رجوع','Back')}</button></div>`;
   const need=signIn||choose;
   g.hidden=!need;document.body.classList.toggle('gated',need);
-  if(signIn){const p=g.querySelector('.gs-route path'),n=p.getTotalLength();
-    g.querySelectorAll('.gs-stop').forEach((s,i)=>{const pt=p.getPointAtLength(n*i/5);s.style.left=pt.x+'%';s.style.top=pt.y+'%'})}
-  if(signIn&&!boboLoop&&motionPref())boboLoop=setInterval(boboAct,2600);
+  if(signIn)g1Start();else document.documentElement.classList.remove('first-open');
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-pick-open]')){gatePick=-1;gate()}

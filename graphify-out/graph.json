@@ -2594,7 +2594,7 @@
       "community": 8,
       "community_name": "User walk (2026-12-23) in index.html: whole site used as a visitor and fixed. Word popup (wpop) stays on screen; meanings in the learner's language (natLang, mean, fillDef, i18n keys w|word and w|us word); Back follows trail; Type instead and Skip it when the mic fails; ieSure asks before submitting blank IELTS answers; each test part starts at the top; level test mistakes show the word; tools/i18n/add.js adds single translations",
       "file_type": "code",
-      "norm_label": "landing page only for first-time visitors: localstorage fr-seen ('guest' or 'in') is set when someone enters as guest or signs in; camein() makes route() send #home to #today; a returning guest re-enters guest mode automatically; signed out users get the sign-in gate (2026-12-24)",
+      "norm_label": "no landing page (2026-12-24): renderhome and its hero removed; #home always goes to #today; gate() shows the sign-in screen first (google, guest, language, site links) without waiting for firebase; v-home keeps static text for search engines, hidden by html.js; fr-seen guest returns straight in; tag before-no-landing",
       "source_file": "index.html"
     },
     {
@@ -2692,6 +2692,16 @@
       "norm_label": "ref_acorn_walk",
       "source_file": "",
       "type": "external"
+    },
+    {
+      "id": "first_screen_g1",
+      "label": "First screen (g1, 2026-12-24): the sign-in screen as one night scene with the yellow road A1 to C2; g1Show builds once and swaps words, g1Draw draws the road in pixels (mirrored RTL), g1Go moves Bobo, G1_LINES a sentence per level (tap a stop), g1Start plays the opening in the same scene once per visit; yellow g1-more section below; html.first-open covers until ready; #intro overlay is only for returning users; tag before-first-screen",
+      "_origin": "semantic",
+      "community": 8,
+      "community_name": "User walk (2026-12-23) in index.html: whole site used as a visitor and fixed. Word popup (wpop) stays on screen; meanings in the learner's language (natLang, mean, fillDef, i18n keys w|word and w|us word); Back follows trail; Type instead and Skip it when the mic fails; ieSure asks before submitting blank IELTS answers; each test part starts at the top; level test mistakes show the word; tools/i18n/add.js adds single translations",
+      "file_type": "code",
+      "norm_label": "no landing page (2026-12-24): renderhome and its hero removed; #home always goes to #today; gate() shows the sign-in screen first (google, guest, language, site links) without waiting for firebase; v-home keeps static text for search engines, hidden by html.js; fr-seen guest returns straight in; tag before-no-landing",
+      "source_file": "index.html"
     }
   ],
   "links": [
@@ -5492,8 +5502,26 @@
       "confidence": "INFERRED",
       "confidence_score": 1.0,
       "source_file": "pages.js"
+    },
+    {
+      "source": "first_screen_g1",
+      "target": "signed_in_skips_landing",
+      "relation": "contains",
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "source_file": "functions/_middleware.js",
+          "source_location": "L31"
+        }
+      ],
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "functions/_middleware.js",
+      "source_location": "L65",
+      "weight": 1.0
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "7e0cd3ebfd9fca3cca5c93fb7f3f490247afbe35"
+  "built_at_commit": "e04d42a910b028a76c82e73f34f1d0aaef974212"
 }
