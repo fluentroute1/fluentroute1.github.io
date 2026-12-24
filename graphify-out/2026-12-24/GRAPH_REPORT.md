@@ -1,96 +1,143 @@
-# Graph Report - fluent-route  (2026-11-04)
+# Graph Report - fluent-route  (2026-12-24)
 
 ## Corpus Check
-- Corpus is ~14,721 words - fits in a single context window. You may not need a graph.
+- 40 files · ~846,982 words
+- Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 7 file(s) not represented in the graph (top: .css 2, (none) 1, .ico 1)
 
 ## Summary
-- 82 nodes · 126 edges · 8 communities
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
+- 203 nodes · 253 edges · 29 communities (13 shown, 16 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
+## Graph Freshness
+- Built from commit: `ab40794b`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
+
 ## Community Hubs (Navigation)
-- Practice
-- Flashcards
-- Placement Test Scoring
-- Sign-in And Sync
-- Characters And Lip Sync
-- Sign-in And Sync
-- Personal Map And Lessons
-- Stages And Progress
+- App Shell And Routing
+- Today And Progress
+- renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)
+- renderShell() header + nav
+- voices.js
+- build.js
+- Bobo mascot: mascot(mood,size) SVG speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (BOBO_TIPS per skill, quiz reactions +3 XP), test intro (bobo-say), test progress bar, and cheers between test parts (nextAfter); Bobo speaks with a male voice (say voice/pitch options); boboTalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (AndrewNeural) and bobo-uk.mp3 (RyanNeural) via edge-tts; boboVoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; boboTalk() is the fallback
+- extract.js
+- User walk (2026-12-23) in index.html: whole site used as a visitor and fixed. Word popup (wpop) stays on screen; meanings in the learner's language (natLang, mean, fillDef, i18n keys w|word and w|us word); Back follows trail; Type instead and Skip it when the mic fails; ieSure asks before submitting blank IELTS answers; each test part starts at the top; level test mistakes show the word; tools/i18n/add.js adds single translations
+- _middleware.js
+- translate.js
+- Desktop sidebar layout (.side, .today-grid) + phone bottom bar
+- level-test.js
+- Google + ads (Dec 2026): explicit <head>/<body> so Search Console finds the google-site-verification meta (verified, sitemap.xml submitted); AdSense script ca-pub-5864830488091070 in head + ads.txt at root, site under AdSense review; no ad slots placed yet (Cloudflare redirects .html, so file verification fails); languages for Google: hreflang links for 17 langs + x-default in head and sitemap.xml, each ?lang= page sets its own canonical (script after LANGS); urlLang() reads ?lang= or the /xx/ path (Cloudflare serves index.html for /ar/), so asset paths are root-absolute (/logo.svg, /i18n/, /audio/, /books/); setLang clears the language from the URL; WebSite JSON-LD (name Fluent Route) + application-name meta so Google shows the site name instead of Cloudflare; favicons for Google results: favicon.ico (48px PNG inside) + favicon-48/96/192.png made from icon-512.png, linked in head
+- Custom domain fluent-route.com (2026-12-23): main hosting is Cloudflare Pages project fluent-route on the WORK account (fluent-route-1em pages address, apex + www); the old fluent-route pages address on the personal account runs the same files and functions/_middleware.js answers 301 to fluent-route.com, except the Android app WebView and Google-Site-Verification; deploy to BOTH projects; visitor counter injected by Cloudflare automatically; two google-site-verification tags, one per address
+- Daily plan carry-over: fr-day {d,n,from,done,c,ks}; rollDay() moves to day n+1 only when every task in ks is done, otherwise the same day (and its progress) is carried with a banner naming the missed weekday; new map task (c.unit from finishing a map lesson); the map shows skipped levels as passed (.passed). Today v6 layout: main column = greeting, carry banner, plan-card (plan-bar + tasks, first unfinished task .next glows with a Start here tag); side column = stage card, 12W fluency, IELTS. Quick tiles and the signed-out panel removed. Bars grow on open (html.motion only)
+- Sign-in v6 (gate): required on every page incl. landing; dark stage with a dashed route A1..C2 that draws itself (GATE_ROUTE, stops placed by getPointAtLength), Bobo cycling moods with speech bubble; card with brand, 3 feature rows (GATE_ICONS), Google button. First run: required choice (level test or pick level, LV_CAN) on every page except #test. signIn: popup first, falls back to signInWithRedirect when the popup is blocked (getRedirectResult reports errors); in-app browsers (Instagram/FB/TikTok) get an open-in-Chrome message; toast sits above the gate (z-index 70)
+- Guest mode: progress saved on the device in localStorage under 'g:' keys (keyOf), apart from account data; settings PREFS unprefixed; on sign-in adoptGuest() merges all guest progress into the account via mergeData, a self-picked level (date '') never beats the account's own level (2026-12-24)
+- Level exams: mapUnits() adds exam-<lvl> after each level chapter (not boost) at render time, so saved maps get them; examOpen(lvl) = all that level lessons done; openExam() in the lesson sheet: 8 GRAMMAR[lvl] questions + 4 UOE + 3 LISTEN (data-say), immediate right/wrong via .mq data-ok; examResult() needs 80% (EXAM_PASS), pass sets mapDone[exam-lvl], +50 XP, confetti; fail offers retry. Diamond trophy node, .lock when closed
+- v7 look (Dec 2026): last CSS layer before </style>. Own palette --c-blue/sun/coral/mint/grape, cards 2px outline + 5px bottom edge, solid .btn with accent-deep pressed edge, chunky chips/tabs, solid blue hero-day, sunny .cta, plan tasks coloured per nth-child (--tc), thick progress bars, popIn() adds html.enter on hashchange so cards pop in only when a screen opens Plan task circles (.tick) hidden until the task is done. Bobo alive (boboLife, 200ms tick): pops in on html.enter (mintro), random blinks (.bl, sometimes double), pupils glance via --lx/--ly, idle i-hop/i-tilt/i-wig every 7-14s, tap = i-tap jump; idle/tap only with .motion.
+- Android app speech: CapP SpeechRecognition look-alike (@capacitor-community/speech-recognition, restarts for continuous talk) and speechSynthesis look-alike (@capacitor-community/text-to-speech), defined before const SR so every caller works unchanged
+- Wide layout (min-width 1400px, last CSS block): main .wrap 1560px, Today 2fr/1fr with sticky side column, hero-day in one row, plan tasks in 2 columns, #v-path grid with stages left and .map right, #v-settings groups in 2 CSS columns. RTL languages on desktop keep the LTR layout: [dir=rtl] .side pinned left, main margin-left, .today-grid and path grid direction:ltr with rtl children
+- Per-language SEO in raw HTML (2026-12-21): functions/_middleware.js (Cloudflare Pages Function, HTMLRewriter) sets canonical /?lang=xx, html lang/dir, title, meta description, og:url/title/description for / ?lang=xx and the /xx/ paths (served from / via env.ASSETS); _routes.json limits it to / and /xx, /xx/; replaces the old _redirects language rewrites. sitemap.xml lists / (x-default) + all 17 ?lang= pages each with the full reciprocal hreflang set. Deploy from scratchpad cf dir so cf/functions is picked up.
+- Skip on the start screen (2026-12-22): gate() choose card has a Skip for now button [data-skip-level]; sets fr-skip (this device only, not in SYNC_KEYS; session only for guests), firstRun() is false after it; no place/map is made, so Today and Path keep showing the find-your-level cards
+- Visitor counter (2026-12-22): Cloudflare Web Analytics beacon before </body> in index.html, privacy/ and contact/; site fluent-route.com lives in the WORK Cloudflare account (phainora1), while hosting stays on the personal account; mentioned on the privacy page
 
 ## God Nodes (most connected - your core abstractions)
-1. `renderTest()` - 19 edges
-2. `renderSpeak()` - 10 edges
+1. `renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)` - 21 edges
+2. `renderSpeak()` - 13 edges
 3. `renderAll()` - 9 edges
-4. `say() + accentVoices()/vScore(): clearest voice of the chosen accent only (Natural > Google > local), natural pitch` - 8 edges
-5. `finishTest()` - 8 edges
-6. `renderShell() header + nav` - 8 edges
-7. `Accent choice accentPick() in Practice, test and tips (not in header)` - 7 edges
-8. `renderHome() app-style landing (hero with talking characters, features, route, steps)` - 7 edges
-9. `Google sign-in + sync: Firebase project fluent-route-ed587 (europe-west1), users/{uid} doc, Sign in / Sign up button; auth change redraws the open screen` - 7 edges
-10. `renderToday()` - 6 edges
+4. `renderToday()` - 9 edges
+5. `renderShell() header + nav` - 9 edges
+6. `say() + accentVoices()/vScore(): clearest voice of the chosen accent only (Natural > Google > local), natural pitch` - 8 edges
+7. `finishTest()` - 8 edges
+8. `Fluent Route site` - 8 edges
+9. `Accent choice accentPick() in Practice, test and tips (not in header)` - 7 edges
+10. `renderMore() library + tips` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `renderMore() library + tips` --calls--> `Accent choice accentPick() in Practice, test and tips (not in header)`  [EXTRACTED]
-  index.html → index.html  _Bridges community 0 → community 1_
-- `renderShell() header + nav` --shares_data_with--> `Accent choice accentPick() in Practice, test and tips (not in header)`  [EXTRACTED]
-  index.html → index.html  _Bridges community 0 → community 5_
-- `renderTest()` --calls--> `Accent choice accentPick() in Practice, test and tips (not in header)`  [EXTRACTED]
-  index.html → index.html  _Bridges community 0 → community 4_
-- `selfCheck() scoring asserts` --calls--> `matchWords() LCS word match`  [EXTRACTED]
-  index.html → index.html  _Bridges community 0 → community 2_
-- `renderHome() app-style landing (hero with talking characters, features, route, steps)` --calls--> `say() + accentVoices()/vScore(): clearest voice of the chosen accent only (Natural > Google > local), natural pitch`  [EXTRACTED]
-  index.html → index.html  _Bridges community 0 → community 3_
+- `Inside app redesign v8 (2026-12-23) in index.html: navy shell and dock with a sliding yellow tab (navBlob), a coloured band with Bobo (bobo.svg) on a moving road on every screen, Today road with one stop per task (greetHTML .walk), flat cards, flip card, mic rings, scroll-in lists, motion on by default. Translations: 116 missing texts and 55 wrong ones fixed in the 15 i18n files. Settings no longer say no ads` --shares_look_with--> `Public level test page /level-test/ (2026-12-23) in 17 languages: built by tools/level-test/build.js from lang0.js lang1.js lang2.js and bobo.svg, styled by level-test.css, motion in level-test.js (Bobo walks the A1 to C2 route, rides the line beside the six parts, three practice questions). Its button opens the existing in-app test at #test; gate() turns a visitor without an account into a guest there; guestTest() carries a finished test into the account on sign-in; tSave button on the result screen. Home titles now start with the learn-English words`  [EXTRACTED]
+  index.html → tools/level-test/build.js
+- `Privacy page lists every outside service: Firebase, AdSense, Google Fonts, YouTube, LanguageTool, Google Translate, Wiktionary (English and Arabic)` --refines--> `User walk (2026-12-23) in index.html: whole site used as a visitor and fixed. Word popup (wpop) stays on screen; meanings in the learner's language (natLang, mean, fillDef, i18n keys w|word and w|us word); Back follows trail; Type instead and Skip it when the mic fails; ieSure asks before submitting blank IELTS answers; each test part starts at the top; level test mistakes show the word; tools/i18n/add.js adds single translations`  [EXTRACTED]
+  privacy/index.html → index.html
+- `Privacy + contact pages (Dec 2026): /privacy/ and /contact/ static, Arabic + English in one page (pages.js picks by ?lang or saved fr-lang), shared pages.css; contact form POSTs to Firestore REST collection messages, rule allows create only (name,email,msg,lang with size limits), no reads; AdSense script on both; home view stays open without the sign-in gate (OPEN_VIEWS in gate()) + 404.html (real 404 status, noindex, AR/EN via pages.js) and _redirects rewriting /ar/, /fr/ ... language paths to / (200) so only unknown links 404` --part_of--> `Google + ads (Dec 2026): explicit <head>/<body> so Search Console finds the google-site-verification meta (verified, sitemap.xml submitted); AdSense script ca-pub-5864830488091070 in head + ads.txt at root, site under AdSense review; no ad slots placed yet (Cloudflare redirects .html, so file verification fails); languages for Google: hreflang links for 17 langs + x-default in head and sitemap.xml, each ?lang= page sets its own canonical (script after LANGS); urlLang() reads ?lang= or the /xx/ path (Cloudflare serves index.html for /ar/), so asset paths are root-absolute (/logo.svg, /i18n/, /audio/, /books/); setLang clears the language from the URL; WebSite JSON-LD (name Fluent Route) + application-name meta so Google shows the site name instead of Cloudflare; favicons for Google results: favicon.ico (48px PNG inside) + favicon-48/96/192.png made from icon-512.png, linked in head`  [EXTRACTED]
+  pages.js → index.html
 
 ## Import Cycles
 - None detected.
 
-## Communities (8 total, 0 thin omitted)
+## Communities (29 total, 16 thin omitted)
 
-### Community 0 - "Practice"
+### Community 0 - "App Shell And Routing"
+Cohesion: 0.21
+Nodes (13): Accent choice accentPick() in Practice, test and tips (not in header), Dictation practice (dictPool, dCheck), Ear training minimal pairs (EAR, newEar), High-variability phonetic training, listen() speech recognition, LISTEN listening item bank, micMsg() mic errors, PROMPTS free-talk topics (+5 more)
+
+### Community 1 - "Today And Progress"
+Cohesion: 0.13
+Nodes (22): Arabic meanings reviewed (CARDS, USUK, VOCAB_SETS, GRAMMAR) Nov 2026, Back bar: sticky back button on screens you go into (read, watch, test); history.back() or PARENT fallback, books/*.json built by books.js from Gutenberg text: {t,a,ch:[{h,p}]}, CARDS flashcard deck, curView(): no hash always opens the landing (#home); hasProgress() switches its main button to Continue, DECK: 1168 core words A1-C1, hand-checked Arabic + hand-written example; deckCards() orders by level; category core; examples also feed dictPool(), DRAW map + onlyIf(): only the visible screen renders, dueCards() (+14 more)
+
+### Community 2 - "renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)"
+Cohesion: 0.09
+Nodes (26): CANDO level descriptors, Computer adaptive testing, CEFR levels, CHARS + charSVG(): illustrated 2D Emma (wavy bob + clip), Jack, Sara, Leo with 8 mouth visemes, CTESTS word-completion passages A2-C2, DIALOGS conversation bank (12), eap() ability estimate, finishTest() (+18 more)
+
+### Community 3 - "renderShell() header + nav"
+Cohesion: 0.10
+Nodes (26): Published artifact claude.ai/artifact/67Qn5XzDPdmhtZhCMaVHUF, Google sign-in + sync: Firebase project fluent-route-ed587 (europe-west1), users/{uid} doc, Sign in / Sign up button; auth change redraws the open screen; sign-in now MERGES device and cloud key by key (mergeData), never overwrites; cloud values saved as JSON text (toCloud/fromCloud, Firestore rejects nested arrays), canon() compare, reload at most once a minute (fr-sync-reload), buildMap(): personal map from test result, boost chapter for weak skills, weak skills first, currentStage(), Fluent Route site, Fonts: Baloo Bhaijaan 2 + Readex Pro, Arabic/English switch (S.lang, L(), tx()), Logo: route ending in speech bubble (LOGO, logo.svg) (+18 more)
+
+### Community 4 - "voices.js"
+Cohesion: 0.09
+Nodes (10): fs, items, fs, all, BS, fs, h, path (+2 more)
+
+### Community 5 - "build.js"
+Cohesion: 0.12
+Nodes (14): alts(), at, BOBO, DEMO, EXAMPLE, fs, LV, NAMES (+6 more)
+
+### Community 6 - "Bobo mascot: mascot(mood,size) SVG speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (BOBO_TIPS per skill, quiz reactions +3 XP), test intro (bobo-say), test progress bar, and cheers between test parts (nextAfter); Bobo speaks with a male voice (say voice/pitch options); boboTalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (AndrewNeural) and bobo-uk.mp3 (RyanNeural) via edge-tts; boboVoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; boboTalk() is the fallback"
+Cohesion: 0.43
+Nodes (8): Bobo mascot: mascot(mood,size) SVG speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (BOBO_TIPS per skill, quiz reactions +3 XP), test intro (bobo-say), test progress bar, and cheers between test parts (nextAfter); Bobo speaks with a male voice (say voice/pitch options); boboTalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (AndrewNeural) and bobo-uk.mp3 (RyanNeural) via edge-tts; boboVoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; boboTalk() is the fallback, Recorded character voices: audio/v/<key>.mp3, key = (uk prefix for British) + FNV hash of name|line; EL_CLIPS set; playClips() in playLines when every line is recorded, else browser voices. American = ElevenLabs premade (Emma=Jessica, Sara=Sarah, Jack=Will, Leo=Chris, Bobo=Liam); British = edge-tts Microsoft neural (Libby, Sonia, Ryan, Thomas), free with no limit; generator tries ElevenLabs then falls back to edge-tts when quota runs out; covers DIALOGS, HERO_LINES, LISTEN, IE_LISTEN; API key never in the repo. Home is now https://fluent-route.com (Cloudflare Pages); clips load relative there and on localhost, absolute from pages.dev elsewhere, Fluency plan (#fluent): 12 weeks FL_WEEKS (theme, talk seconds 30->150, 5 prompts, check prompt, 6 phrases), days 1-5 = shadow a DIALOGS line with recorded voices + matchWords, 3 ready-made phrases, timed free talk; day 6 = 2-minute check saving wpm, fillers (FL_FILL, no like/so), LanguageTool errors, estSpeaking band to fr-fluent.hist with a wpm chart; Today card; tools/voices.js records new lines (ElevenLabs, edge-tts fallback), GRAMMAR: 30 lessons A1-C2 (Arabic explanation, examples, quiz), IELTS prep section (#ielts): setup (Academic/General, target band, weeks) -> first test (listening once via playLines, reading with timer, Task 2 essay, Part 2 cue card with mic or typed fallback) -> band scores (LR_BAND raw/40, estWriting/estSpeaking rough estimates with LanguageTool errors, caps for short/off-topic) -> iePlan daily plan weighted to weak skills -> practice tasks auto-tick -> final test verdict ieReady (overall >= target, every skill >= target-0.5), else extend 2 weeks; data IE_LISTEN/IE_READ/IE_W2/IE_W1A/IE_W1G/IE_S1/IE_S2/IE_LESSONS; saved in fr-ielts (synced, newest u wins), ltCheck()/ltHTML()/runCheck(): LanguageTool free API grammar and spelling correction for map writing (wrCheck), Practice Write tab (pwCheck) and Talk transcripts (talkCheck), openSheet() lesson sheet: grammar quiz, vocab, listening, speaking, pronunciation, reading, writing, XP + daily goal: addXP(n), fr-xp {t,d,n} synced/merged, XP_GOAL 50, greetHTML() card on Today; points for tasks, cards, practice, lessons, chapters, test; daily tasks tick themselves: progress(key,n) counters in fr-day.c, TASK_RULE/TASK_GOAL, task XP once per day; watch page time counts as listening/watching; reading task = 5 min active reading time (readsec), not page flips; XP card live-updates bar and totals
+
+### Community 7 - "extract.js"
+Cohesion: 0.18
+Nodes (7): acorn, exact, fs, html, pat, scripts, walk
+
+### Community 8 - "User walk (2026-12-23) in index.html: whole site used as a visitor and fixed. Word popup (wpop) stays on screen; meanings in the learner's language (natLang, mean, fillDef, i18n keys w|word and w|us word); Back follows trail; Type instead and Skip it when the mic fails; ieSure asks before submitting blank IELTS answers; each test part starts at the top; level test mistakes show the word; tools/i18n/add.js adds single translations"
 Cohesion: 0.20
-Nodes (14): Accent choice accentPick() in Practice, test and tips (not in header), Dictation practice (dictPool, dCheck), Ear training minimal pairs (EAR, newEar), High-variability phonetic training, listen() speech recognition, LISTEN listening item bank, matchWords() LCS word match, micMsg() mic errors (+6 more)
+Nodes (10): Site name in local letters for Google (LOCAL_NAME in index.html and functions/_middleware.js): ar فلونت روت, ur, fa, ru, hi, zh-CN, ja, ko. Used in title, description, footer and WebSite JSON-LD alternateName; spellings checked Dec 23 (ru Флюэнт Роут); Latin-script languages keep Fluent Route, Inside app redesign v8 (2026-12-23) in index.html: navy shell and dock with a sliding yellow tab (navBlob), a coloured band with Bobo (bobo.svg) on a moving road on every screen, Today road with one stop per task (greetHTML .walk), flat cards, flip card, mic rings, scroll-in lists, motion on by default. Translations: 116 missing texts and 55 wrong ones fixed in the 15 i18n files. Settings no longer say no ads, Opening intro #intro (Dec 2026): Bobo rides the yellow route A1 to C1 (.in-ride offset-path), his bubble changes from hello in the visitor language (#inOwn) to Hello!, Fluent Route rises, circle clip-path opens the site; once per visit, tap skips. Old one: git tag before-new-intro, LANDING + landing() in functions/_middleware.js: Google gets the landing text translated per language (i18n json) inside .lp-static; must match renderHome(). Arabic targets تعلم الإنجليزي من الصفر إلى الطلاقة, Public level test page /level-test/ (2026-12-23) in 17 languages: built by tools/level-test/build.js from lang0.js lang1.js lang2.js and bobo.svg, styled by level-test.css, motion in level-test.js (Bobo walks the A1 to C2 route, rides the line beside the six parts, three practice questions). Its button opens the existing in-app test at #test; gate() turns a visitor without an account into a guest there; guestTest() carries a finished test into the account on sign-in; tSave button on the result screen. Home titles now start with the learn-English words, Phone pass (2026-12-23) in index.html: last CSS block for max-width 759px. Slim title bands, bottom dock flush with the screen edge, finished tasks folded, whole task card tappable, map winds again (drawMapPath uses layout offsets, .mnode uses translate), main overflow-x clip stops the dock shaking, Privacy page lists every outside service: Firebase, AdSense, Google Fonts, YouTube, LanguageTool, Google Translate, Wiktionary (English and Arabic), Landing page only for first-time visitors: localStorage fr-seen ('guest' or 'in') is set when someone enters as guest or signs in; cameIn() makes route() send #home to #today; a returning guest re-enters guest mode automatically; signed out users get the sign-in gate (2026-12-24) (+2 more)
 
-### Community 1 - "Flashcards"
-Cohesion: 0.16
-Nodes (15): CARDS flashcard deck, curView(): no hash always opens the landing (#home); hasProgress() switches its main button to Continue, Desktop sidebar layout (.side, .today-grid) + phone bottom bar, DRAW map + onlyIf(): only the visible screen renders, dueCards(), grade() Leitner scheduler, Leitner spaced repetition, NEW_PER_DAY = 10 new flashcards a day (+7 more)
+### Community 9 - "_middleware.js"
+Cohesion: 0.25
+Nodes (5): dicts, LANDING, LOCAL_NAME, RTL, T
 
-### Community 2 - "Placement Test Scoring"
-Cohesion: 0.20
-Nodes (10): Computer adaptive testing, eap() ability estimate, finishTest(), overall() old 3-part score (replaced by overall6), pCorrect() item response model, pickItem() adaptive selection, selfCheck() scoring asserts, stepScore() / nextStep() adaptive passage scoring (+2 more)
+### Community 10 - "translate.js"
+Cohesion: 0.25
+Nodes (3): all, fs, LANGS
 
-### Community 3 - "Sign-in And Sync"
-Cohesion: 0.20
-Nodes (10): Published artifact claude.ai/artifact/67Qn5XzDPdmhtZhCMaVHUF, Fluent Route site, Fonts: Baloo Bhaijaan 2 + Readex Pro, Logo: route ending in speech bubble (LOGO, logo.svg), Motion switch: html.motion, motionPref(), fr-motion, renderHome() app-style landing (hero with talking characters, features, route, steps), ROUTE_SVG: illustrated landscape route with drawing road and flag, SEO head: meta, Open Graph, JSON-LD, canonical (+2 more)
+### Community 11 - "Desktop sidebar layout (.side, .today-grid) + phone bottom bar"
+Cohesion: 0.40
+Nodes (5): Android app fluent-route-apk (Capacitor 7, com.fluentroute.app): loads live site via server.url, errorPath offline page, mic permission; signIn() uses Capacitor.Plugins.FirebaseAuthentication when native, else toast, Desktop sidebar layout (.side, .today-grid) + phone bottom bar, v2 look (Dec 2026): light white top bar + light sidebar (--band tokens = surface), elevated cards with --sh shadow instead of outlines, .btn pressed edge (--accent-deep), frosted phone tab bar with pill behind active icon, brand gradient greeting card, Continue route button on Today, sign-in nudge moved below, v3 mobile-first (Dec 2026): logo = Bobo face (blue speech-bubble head, eyes, yellow scarf) on yellow, LOGO solid #FFC83D, logo.svg yellow gradient; Android adaptive bg #FFC83D, header hstats (streak, XP data-xp) + hmenu-btn account menu (.hmenu holds language/theme/sign-in/motion, #head.open), greetHTML = hero-day with goal-ring (--p updated in addXP), .quick colour tiles (speak/words/read/watch) replace statrow and read-card, routine as one grouped list on phones, body margin 0, v4: #intro opening animation (introInit head script adds html.intro-on once per session, tap skips), gate(): required Google sign-in screen (#gate) after authReady when fb loaded, everywhere in the app (isApp) and all but #home on the web; renderSettings() #settings: theme light/dark/auto, FONTS readex/cairo/tajawal/plex/almarai loaded on demand, SIZES via main zoom --zoom, motion, language, accent, daily goal GOALS 20/50/100 -> XP_GOAL (fr-ui, device only); is-app: .app-title screen name in top bar, #home -> #today
 
-### Community 4 - "Characters And Lip Sync"
-Cohesion: 0.24
-Nodes (10): CANDO level descriptors, CHARS + charSVG(): illustrated 2D Emma (wavy bob + clip), Jack, Sara, Leo with 8 mouth visemes, CTESTS word-completion passages A2-C2, DIALOGS conversation bank (12), Lip sync + life engine: VISEME, visemesFor, lipWord, lipLine, lookAt gaze, random blinks and glances, playLines() + voiceFor() + voiceGender(): voice always matches the character gender, distinct voice per character, word-boundary lip sync, renderTest(), Test mistakes review (tst.wrong) (+2 more)
-
-### Community 5 - "Sign-in And Sync"
-Cohesion: 0.31
-Nodes (9): Google sign-in + sync: Firebase project fluent-route-ed587 (europe-west1), users/{uid} doc, Sign in / Sign up button; auth change redraws the open screen, currentStage(), Arabic/English switch (S.lang, L(), tx()), place (placement result), renderShell() header + nav, firestore.rules: users/{uid} owner only, stageDone(), store (localStorage wrapper) (+1 more)
-
-### Community 6 - "Personal Map And Lessons"
-Cohesion: 0.29
-Nodes (7): buildMap(): personal map from test result, boost chapter for weak skills, weak skills first, GRAMMAR: 30 lessons A1-C2 (Arabic explanation, examples, quiz), mapHTML() + drawMapPath(): illustrated winding lesson path, overall6() weighted six-part level, renderPath(), openSheet() lesson sheet: grammar quiz, vocab, listening, speaking, pronunciation, reading, writing, VOCAB_SETS + WRITING tasks per level
-
-### Community 7 - "Stages And Progress"
-Cohesion: 0.50
-Nodes (4): CEFR levels, LV levels A1-Native, STAGES with checklists, UOE grammar and reading item bank
+### Community 13 - "Google + ads (Dec 2026): explicit <head>/<body> so Search Console finds the google-site-verification meta (verified, sitemap.xml submitted); AdSense script ca-pub-5864830488091070 in head + ads.txt at root, site under AdSense review; no ad slots placed yet (Cloudflare redirects .html, so file verification fails); languages for Google: hreflang links for 17 langs + x-default in head and sitemap.xml, each ?lang= page sets its own canonical (script after LANGS); urlLang() reads ?lang= or the /xx/ path (Cloudflare serves index.html for /ar/), so asset paths are root-absolute (/logo.svg, /i18n/, /audio/, /books/); setLang clears the language from the URL; WebSite JSON-LD (name Fluent Route) + application-name meta so Google shows the site name instead of Cloudflare; favicons for Google results: favicon.ico (48px PNG inside) + favicon-48/96/192.png made from icon-512.png, linked in head"
+Cohesion: 0.67
+Nodes (3): Google + ads (Dec 2026): explicit <head>/<body> so Search Console finds the google-site-verification meta (verified, sitemap.xml submitted); AdSense script ca-pub-5864830488091070 in head + ads.txt at root, site under AdSense review; no ad slots placed yet (Cloudflare redirects .html, so file verification fails); languages for Google: hreflang links for 17 langs + x-default in head and sitemap.xml, each ?lang= page sets its own canonical (script after LANGS); urlLang() reads ?lang= or the /xx/ path (Cloudflare serves index.html for /ar/), so asset paths are root-absolute (/logo.svg, /i18n/, /audio/, /books/); setLang clears the language from the URL; WebSite JSON-LD (name Fluent Route) + application-name meta so Google shows the site name instead of Cloudflare; favicons for Google results: favicon.ico (48px PNG inside) + favicon-48/96/192.png made from icon-512.png, linked in head, Languages (i18n): LANGS 17 (ar+en in code, 15 machine-translated in i18n/<lang>.json keyed by the English text; templates as {0} slots via slotRe). L()/tx() look up trn(en) when I18N.lang===S.lang; loadLang fetches the file; setLang; langSel() is a flag pill button (data-lang-open) opening openLangPicker(): card grid of drawn SVG flags (FLAGS/flag()), bottom sheet on phones; used in header, landing, settings, gate. pickLang: ?lang= > saved fr-lang > English (no browser detection, user asked); after sign-in the account language (synced fr-lang) is applied via setLang; head tags and html lang/dir default to English. RTL set: ar ur fa. hreflang links + sitemap per ?lang=, canonical follows ?lang. Rebuild: tools/i18n extract.js -> translate.js -> words.js Word meanings (w|word, 1168 per language) translated by local Ollama phainora-gemma, done 2026-12-09., Privacy + contact pages (Dec 2026): /privacy/ and /contact/ static, Arabic + English in one page (pages.js picks by ?lang or saved fr-lang), shared pages.css; contact form POSTs to Firestore REST collection messages, rule allows create only (name,email,msg,lang with size limits), no reads; AdSense script on both; home view stays open without the sign-in gate (OPEN_VIEWS in gate()) + 404.html (real 404 status, noindex, AR/EN via pages.js) and _redirects rewriting /ar/, /fr/ ... language paths to / (200) so only unknown links 404
 
 ## Knowledge Gaps
-- **25 isolated node(s):** `micMsg() mic errors`, `PROMPTS free-talk topics`, `High-variability phonetic training`, `Shadowing`, `curView(): no hash always opens the landing (#home); hasProgress() switches its main button to Continue` (+20 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 28 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **50 isolated node(s):** `micMsg() mic errors`, `PROMPTS free-talk topics`, `High-variability phonetic training`, `Shadowing`, `curView(): no hash always opens the landing (#home); hasProgress() switches its main button to Continue` (+45 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 116 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `renderTest()` connect `Characters And Lip Sync` to `Practice`, `Flashcards`, `Placement Test Scoring`, `Sign-in And Sync`, `Personal Map And Lessons`, `Stages And Progress`?**
-  _High betweenness centrality (0.519) - this node is a cross-community bridge._
+- **Why does `renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)` connect `renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)` to `App Shell And Routing`, `Today And Progress`, `renderShell() header + nav`, `Bobo mascot: mascot(mood,size) SVG speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (BOBO_TIPS per skill, quiz reactions +3 XP), test intro (bobo-say), test progress bar, and cheers between test parts (nextAfter); Bobo speaks with a male voice (say voice/pitch options); boboTalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (AndrewNeural) and bobo-uk.mp3 (RyanNeural) via edge-tts; boboVoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; boboTalk() is the fallback`?**
+  _High betweenness centrality (0.111) - this node is a cross-community bridge._
 - **What connects `micMsg() mic errors`, `PROMPTS free-talk topics`, `High-variability phonetic training` to the rest of the system?**
-  _25 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Why does `renderAll()` connect `Flashcards` to `Practice`, `Sign-in And Sync`, `Characters And Lip Sync`, `Sign-in And Sync`, `Personal Map And Lessons`?**
-  _High betweenness centrality (0.306) - this node is a cross-community bridge._
-- **Why does `finishTest()` connect `Placement Test Scoring` to `Characters And Lip Sync`, `Personal Map And Lessons`?**
-  _High betweenness centrality (0.145) - this node is a cross-community bridge._
+  _50 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Today And Progress` be split into smaller, more focused modules?**
+  _Cohesion score 0.1341991341991342 - nodes in this community are weakly interconnected._
+- **Why does `renderAll()` connect `Today And Progress` to `App Shell And Routing`, `renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)`, `renderShell() header + nav`?**
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._
+- **Should `renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)` be split into smaller, more focused modules?**
+  _Cohesion score 0.08994708994708994 - nodes in this community are weakly interconnected._
+- **Why does `renderSpeak()` connect `App Shell And Routing` to `Today And Progress`, `renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)`, `Bobo mascot: mascot(mood,size) SVG speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (BOBO_TIPS per skill, quiz reactions +3 XP), test intro (bobo-say), test progress bar, and cheers between test parts (nextAfter); Bobo speaks with a male voice (say voice/pitch options); boboTalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (AndrewNeural) and bobo-uk.mp3 (RyanNeural) via edge-tts; boboVoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; boboTalk() is the fallback`?**
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
+- **Should `renderShell() header + nav` be split into smaller, more focused modules?**
+  _Cohesion score 0.09538461538461539 - nodes in this community are weakly interconnected._
