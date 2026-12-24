@@ -1,0 +1,62 @@
+{
+  "index.html": {
+    "mtime": 1793794947.459928,
+    "seen": 1793794964.6584432,
+    "ast_hash": "acbc0aa421cce5e5df556a06aee08eb2",
+    "semantic_hash": "acbc0aa421cce5e5df556a06aee08eb2"
+  },
+  "robots.txt": {
+    "mtime": 1793790867.538174,
+    "seen": 1793791733.6757908,
+    "ast_hash": "446e722db1a254f9eb186d2f4eea9f8b",
+    "semantic_hash": "446e722db1a254f9eb186d2f4eea9f8b"
+  },
+  "apple-touch-icon.png": {
+    "mtime": 1793779479.196765,
+    "seen": 1793779524.1668215,
+    "ast_hash": "39f03670a0dfc1cb144d70ec811db7be",
+    "semantic_hash": "39f03670a0dfc1cb144d70ec811db7be"
+  },
+  "icon-512.png": {
+    "mtime": 1793779479.1841998,
+    "seen": 1793779524.1668215,
+    "ast_hash": "574a7991678194f8bcfbcf1ef5f3af34",
+    "semantic_hash": "574a7991678194f8bcfbcf1ef5f3af34"
+  },
+  "logo.svg": {
+    "mtime": 1793779335.5263815,
+    "seen": 1793779524.1668215,
+    "ast_hash": "79de3cf4e3c2554f984602d5ecdb9e4d",
+    "semantic_hash": "79de3cf4e3c2554f984602d5ecdb9e4d"
+  },
+  "og.png": {
+    "mtime": 1793779479.254526,
+    "seen": 1793779524.1668215,
+    "ast_hash": "77b8b69a9eace48207e09eb688cedda7",
+    "semantic_hash": "77b8b69a9eace48207e09eb688cedda7"
+  },
+  "img/clouds.jpg": {
+    "mtime": 1793780248.798184,
+    "seen": 1793781115.6954918,
+    "ast_hash": "b8d8e3f22796c0f36535ac9e247cb9a3",
+    "semantic_hash": "b8d8e3f22796c0f36535ac9e247cb9a3"
+  },
+  "img/fog.jpg": {
+    "mtime": 1793780250.7181475,
+    "seen": 1793781115.6954918,
+    "ast_hash": "8dd63579206c75e3dc7080d4835e9f00",
+    "semantic_hash": "8dd63579206c75e3dc7080d4835e9f00"
+  },
+  "img/hero.jpg": {
+    "mtime": 1793780247.6331182,
+    "seen": 1793781115.6954918,
+    "ast_hash": "0f37bc351bfa3a19bebe928f5f4eaa0a",
+    "semantic_hash": "0f37bc351bfa3a19bebe928f5f4eaa0a"
+  },
+  "img/jetty.jpg": {
+    "mtime": 1793780249.8183966,
+    "seen": 1793781115.6954918,
+    "ast_hash": "58107cd90772d2b4ee47d28b460fa97f",
+    "semantic_hash": "58107cd90772d2b4ee47d28b460fa97f"
+  }
+}

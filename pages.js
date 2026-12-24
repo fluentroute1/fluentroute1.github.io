@@ -4,6 +4,8 @@
   const q=new URLSearchParams(location.search).get('lang');
   const show=l=>{document.querySelectorAll('[data-lang]').forEach(e=>e.hidden=e.dataset.lang!==l);
     document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+    const F={'/':['Home','الرئيسية'],'/level-test/':['Level test','اختبار المستوى'],'/privacy/':['Privacy','الخصوصية'],'/contact/':['Contact','تواصل معنا']};
+    document.querySelectorAll('footer a').forEach(a=>{const f=F[a.getAttribute('href')];if(f)a.textContent=f[l==='ar'?1:0]});
     document.querySelectorAll('[data-l]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.l===l))};
   show(q==='ar'||q==='en'?q:saved==='ar'?'ar':'en');
   document.addEventListener('click',e=>{const a=e.target.closest('[data-l]');if(a){e.preventDefault();show(a.dataset.l)}});
