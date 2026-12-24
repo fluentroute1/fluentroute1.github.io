@@ -962,9 +962,9 @@ html.first-open #intro{display:block;position:fixed;inset:0;z-index:100;backgrou
   .g1{grid-template-rows:auto 1fr auto;padding:26px clamp(28px,4.4vw,72px) 0}
   .g1-scene{position:absolute;inset:0}
   .g1-copy{align-self:end;padding:0 0 26px;pointer-events:none}.g1-copy p{font-size:19px;margin-top:14px}
-  .g1-act{grid-template-columns:auto auto;justify-content:start;gap:14px;padding-bottom:27vh}
+  .g1-act{pointer-events:none;grid-template-columns:auto auto;justify-content:start;gap:14px;padding-bottom:27vh}
   .g1-act .g-google,.g1-act .g-guest{width:auto;min-width:220px;padding-inline:28px;height:56px}
-  .g1-act small{grid-column:1/-1;text-align:start;max-width:min(430px,46vw)}
+  .g1-act button{pointer-events:auto}.g1-act small{grid-column:1/-1;text-align:start;max-width:min(430px,46vw)}
   .g1-brand svg{width:46px;height:46px}.g1-brand b{font-size:27px}
   .g1-stop{width:56px;height:56px;margin:-28px}.g1-stop i{font-size:17px}.g1-say{font-size:clamp(16px,1.4vw,20px);padding:14px 20px;--sw:min(300px,20vw)}
 }
@@ -3600,6 +3600,7 @@ document.addEventListener('click',e=>{
 // sign-in is required everywhere, the landing page too
 let authReady=false;
 let gatePick=null;
+const LV_CAN=[['أعرف بعض الكلمات والجمل البسيطة جدًا','I know a few words and very simple sentences'],['أستطيع تقديم نفسي والحديث عن أمور يومية بسيطة','I can introduce myself and talk about simple daily things'],['أستطيع إجراء محادثة بسيطة ورواية ما حدث','I can hold a simple conversation and tell what happened'],['أتحدث براحة في معظم المواضيع وأتابع المسلسلات بترجمة إنجليزية','I talk comfortably on most topics and follow series with English subtitles'],['أتابع الأفلام من دون ترجمة وأعبّر عن آراء معقدة','I follow films without subtitles and express complex opinions'],['أتحدث مثل أهل اللغة تقريبًا','I speak almost like a native speaker']];
 const firstRun=()=>!place&&!store.get('fr-lastTest',null)&&!store.get('fr-skip',null); // fr-skip: no level chosen, the app shows its find-your-level cards
 // fr-in remembers the sign-in, so the sign-in screen does not flash for a learner while Firebase loads
 const signedIn=()=>{if(guest)return false;if(authReady)return !!fbUser;try{return localStorage.getItem('fr-in')==='1'}catch(e){return false}};
