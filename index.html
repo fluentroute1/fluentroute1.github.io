@@ -176,7 +176,6 @@ main .wrap{padding-block:22px 110px}
   main .wrap{max-width:1080px;padding:40px max(40px,env(safe-area-inset-right,0px)) 64px max(40px,env(safe-area-inset-left,0px))}
   .today-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px}
   #v-speak,#v-test,#v-words{max-width:760px;margin-inline:auto}
-  .stages{grid-template-columns:1fr}
   h2{font-size:22px}
 }
 
@@ -219,28 +218,9 @@ main .wrap{padding-block:22px 110px}
 .stat span{font-size:14px;color:var(--muted)}
 a.stat:hover{border-color:var(--accent)}
 
-/* stages */
-.stages{display:grid;gap:10px}
-.stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.stage.current{border:2px solid var(--accent)}
-.stage summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px}
-.stage summary::-webkit-details-marker{display:none}
-.code{font:700 15px/1 var(--f-display);width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--sunk)}
-.stage.current .code{background:var(--marker);color:var(--marker-ink)}
-.stage.done .code{background:var(--ok);color:#fff}
-.s-name{font-weight:700;font-size:17px;display:block}
-.s-meta{font-size:13px;color:var(--muted)}
-.s-count{font:500 13px var(--f-mono);color:var(--muted)}
-.s-body{display:grid;gap:16px;padding:4px 16px 18px}
 .label{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
-.checks{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 0}
-.checks input{margin:4px 0 0;width:20px;height:20px;accent-color:var(--ok);flex:none}
-.checks input:checked+span{color:var(--muted);text-decoration:line-through}
-.picks,.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 .list{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
-.more{justify-self:start;font-weight:700;text-decoration:none}
-.honest{border-inline-start:4px solid var(--marker);background:var(--surface);border-radius:12px;padding:14px 16px;font-size:15px}
 
 /* resources */
 .item{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:inherit;min-width:0;transition:border-color .2s,transform .2s var(--ease)}
@@ -753,10 +733,9 @@ header .wrap{padding-block:12px}
 .ring{background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--sunk) 0)}
 
 /* cards: elevation, no outlines */
-.panel,.task,.stat,.stage,.item,.stage.current{border-color:transparent;box-shadow:var(--sh)}
-.panel,.stage{border-radius:var(--r)}
+.panel,.task,.stat,.item{border-color:transparent;box-shadow:var(--sh)}
+.panel{border-radius:var(--r)}
 .task,.stat,.item{border-radius:16px}
-.stage.current{box-shadow:0 0 0 2px var(--accent),var(--sh)}
 a.item:hover,a.stat:hover,a.read-card:hover{border-color:transparent;box-shadow:var(--sh-hi);transform:translateY(-2px)}
 a.stat,a.read-card{transition:box-shadow .2s,transform .2s var(--ease)}
 .task.done{box-shadow:none}
@@ -1152,10 +1131,9 @@ h1,h2,h1.st,.sec-head h2,.hd-t strong,.t-title,.lp-head h2{font-family:var(--f-d
 h1.st{font-size:27px}.sec-head h2{font-size:21px}
 
 /* cards: outline + chunky bottom edge */
-.panel,.stage,.stat,.item,.plan-card,.quick a,.read-card{background:var(--surface);border:2px solid var(--line)!important;border-bottom-width:5px!important;box-shadow:none!important;border-radius:var(--r)}
+.panel,.stat,.item,.plan-card,.quick a,.read-card{background:var(--surface);border:2px solid var(--line)!important;border-bottom-width:5px!important;box-shadow:none!important;border-radius:var(--r)}
 .task,.opt{border:2px solid var(--line)!important;border-bottom-width:4px!important;box-shadow:none!important;border-radius:18px!important}
 a.item:hover,a.stat:hover,a.read-card:hover,.task:not(.done):hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))!important}
-.stage.current{border-color:var(--accent)!important}
 
 /* buttons: solid, rounded, bold, pressed edge (colour follows the accent) */
 .btn{border-radius:16px;font:800 16px/1.2 var(--f-display);letter-spacing:.01em;padding:13px 22px;background:var(--accent);color:#fff;box-shadow:0 5px 0 var(--accent-deep)!important;transition:transform .08s,box-shadow .08s,filter .15s}
@@ -1230,11 +1208,6 @@ a.item:hover,a.stat:hover,a.read-card:hover,.task:not(.done):hover{transform:tra
   .plan-card{padding:24px}
   .plan-card .tasks{grid-template-columns:1fr 1fr;gap:12px}
   .plan-card .task{align-content:start}
-  /* Path: stage info and checklists on the left, the map on the right */
-  #v-path:has(>.map){display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);column-gap:40px;align-items:start}
-  #v-path:has(>.map)>*{grid-column:1}
-  #v-path>.map{grid-column:2;grid-row:1/span 99}
-  #v-path:has(>.map)>.sec-head:not(:first-child){margin-top:24px}
   /* Settings: groups in two columns */
   #v-settings>.stack{display:block;columns:2;column-gap:24px}
   #v-settings>.stack>*{break-inside:avoid;margin-bottom:16px}
@@ -1315,10 +1288,9 @@ main .sec-head:has(>h1.st)>.note{flex:1 1 100%;margin-inline-end:0;background:#f
 @media (max-width:759px){main .sec-head:has(>h1.st),main .stack>h1.st{padding:20px 20px 46px;padding-inline-end:104px;min-height:138px;border-radius:24px;margin-bottom:14px}main .sec-head:has(>h1.st)::after,main .stack>h1.st::after{width:82px;height:89px;inset-inline-end:16px;bottom:16px}main .sec-head:has(>h1.st)::before,main .stack>h1.st::before{bottom:6px}main .sec-head:has(>h1.st)>small{font-size:14px}}
 
 /* flat cards; only things you press keep an edge */
-.panel,.stage,.stat,.item,.plan-card,.quick a,.read-card,.face,.empty-card,.set-group{border:0!important;box-shadow:none!important;background:var(--surface);border-radius:24px}
+.panel,.stat,.item,.plan-card,.quick a,.read-card,.face,.empty-card,.set-group{border:0!important;box-shadow:none!important;background:var(--surface);border-radius:24px}
 a.item,a.stat,a.read-card,.ie-entry{transition:translate .25s cubic-bezier(.3,1.5,.5,1),background .2s}
 a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;translate:0 -5px;background:var(--accent-soft)}.ie-entry:hover{background:#1C2450}.ie-entry.fl:hover{background:#0E8A62}
-.stage.current{box-shadow:inset 0 0 0 3px var(--accent)!important}
 .opt{border:0!important;background:var(--surface);box-shadow:0 5px 0 var(--line)!important;padding:16px 20px;transition:translate .15s,background .2s,box-shadow .15s}
 .opt:hover{background:var(--accent-soft);translate:0 -2px}.opt:active{translate:0 4px;box-shadow:0 1px 0 var(--line)!important}
 .opt.right,.chip.right{background:#1C8A5E!important;color:#fff!important}.opt.wrong,.chip.wrong{background:#C23A44!important;color:#fff!important}
@@ -1389,7 +1361,7 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
 .set-group h2{font:800 19px var(--f-display);color:var(--ink);padding-top:18px}.set-row{border:0}
 
 /* long lists rise in as they are scrolled to (individual properties, so hover moves still work) */
-@supports (animation-timeline:view()){.motion main :is(.item,.set-group,.stage,.mrow,.read-card,.vw,.shelf .book,.ie-type button,.intro-list li){animation:scrollin linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@supports (animation-timeline:view()){.motion main :is(.item,.set-group,.mrow,.read-card,.vw,.shelf .book,.ie-type button,.intro-list li){animation:scrollin linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
 @keyframes scrollin{from{opacity:0;translate:0 46px;scale:.94}}
 
 @media (max-width:759px){
@@ -1441,9 +1413,6 @@ a.item:hover,a.stat:hover,a.read-card:hover,.ie-entry:hover{transform:none;trans
 .toolrow .seg.light{border:0;border-radius:14px;padding:4px}.toolrow .seg.light>span{display:none}.toolrow .note{flex-basis:100%;margin:0}
 .extra{display:grid;gap:10px;margin-top:26px}.extra h2{margin:0;font-size:19px}
 .map-more{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 8px}
-.stages-box{margin-top:26px}.stages-box>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:20px;background:var(--surface);font:800 18px var(--f-display)}
-.stages-box>summary::-webkit-details-marker{display:none}.stages-box>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;rotate:45deg;translate:0 -2px;transition:rotate .25s}.stages-box[open]>summary::after{rotate:225deg;translate:0 3px}
-.stages-box>.stages{margin-top:10px}
 .today-grid:not(:has(>.stack:nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
 .authbox .motion-tgl{display:none!important}
 @media (min-width:1000px){
@@ -1703,22 +1672,7 @@ const RES=[
  ['tool','Claude',2,6,'تحدّث معه واطلب منه أن يصحّح أخطاءك','Talk to it and ask it to correct you','https://claude.ai'],
 ];
 
-const STAGES=[
- {n:['البداية','The Start'],d:['٦ أسابيع','6 weeks'],g:['تفهم وتقول جملًا بسيطة عن نفسك وعمّا حولك.','Understand and say simple sentences about yourself and what is around you.'],c:[
-  ['أقدّم نفسي دقيقة كاملة من دون توقف','I can introduce myself for a full minute without stopping'],['تعلّمت أول ٥٠٠ كلمة من Oxford 3000','I learned the first 500 words of the Oxford 3000'],['أفهم حلقة من Extra English بترجمة إنجليزية','I understand an Extra English episode with English subtitles'],['أنطق p وv وth نطقًا صحيحًا','I pronounce p, v and th correctly'],['أنهيت نصف Essential Grammar in Use','I finished half of Essential Grammar in Use']]},
- {n:['الأساس المتين','Solid Ground'],d:['شهران','2 months'],g:['تتحدث عن يومك وعمّا حدث أمس وعن خططك.','Talk about your day, what happened yesterday and your plans.'],c:[
-  ['أعرف ١٠٠٠ كلمة','I know 1,000 words'],['حكيت أحداث أمس دقيقتين بالماضي وسجّلت صوتي','I told yesterday\'s story for 2 minutes in the past tense and recorded it'],['أنهيت أول رواية مبسطة','I finished my first graded reader'],['تدربت على التقليد (shadowing) كل يوم لمدة أسبوعين','I shadowed every day for two weeks'],['أفهم معظم 6 Minute English','I understand most of 6 Minute English']]},
- {n:['الانطلاق','Take-off'],d:['٣ أشهر','3 months'],g:['تجري محادثة عادية وتتابع مسلسلًا بترجمة إنجليزية.','Hold a normal conversation and follow a series with English subtitles.'],c:[
-  ['أعرف ٢٠٠٠ كلمة و١٠٠ phrasal verb','I know 2,000 words and 100 phrasal verbs'],['شاهدت موسمًا من Friends بترجمة إنجليزية','I watched a season of Friends with English subtitles'],['أجريت محادثة مدتها ١٥ دقيقة مع شخص ما','I had a 15-minute conversation with someone'],['أكتب ٥ أسطر من اليوميات كل يوم','I write a 5-line diary every day'],['قرأت Wonder أو Diary of a Wimpy Kid','I read Wonder or Diary of a Wimpy Kid']]},
- {n:['الطلاقة','Fluency'],d:['٤ أشهر','4 months'],g:['تتحدث براحة في المواضيع اليومية، وتبدأ التفكير بالإنجليزية.','Speak comfortably about everyday topics and start thinking in English.'],c:[
-  ['أنهيت Oxford 3000 كاملة','I finished the Oxford 3000'],['أشاهد Modern Family من دون ترجمة وأفهم ٨٠٪','I watch Modern Family without subtitles and get 80%'],['أصف في ذهني ما أفعله بالإنجليزية كل يوم','I narrate what I do in my head in English every day'],['أتحدث مع شخص ما ٣ مرات في الأسبوع','I talk to someone 3 times a week'],['قرأت الجزء الأول من Harry Potter','I read the first Harry Potter']]},
- {n:['مثل المحترفين','Like a Pro'],d:['٦ أشهر','6 months'],g:['تفهم أي فيلم أو بودكاست أصلي، وتعبّر عن آراء معقدة.','Understand any native film or podcast and express complex opinions.'],c:[
-  ['أنهيت Oxford 5000','I finished the Oxford 5000'],['أتابع This American Life من دون نص وأفهمه','I follow This American Life without a transcript'],['شرحت عملي ٥ دقائق بالإنجليزية وسجّلته','I explained my work for 5 minutes and recorded it'],['أعرف ٢٠٠ idiom وأستخدمها','I know and use 200 idioms'],['قرأت كتابًا واقعيًا كاملًا','I read a full non-fiction book']]},
- {n:['الإتقان','Mastery'],d:['أكثر من ٦ أشهر','6+ months'],g:['دقة وأسلوب: تختار الكلمة المناسبة وتفهم المزاح والتلميح.','Precision and style: the right word, the joke and the hint.'],c:[
-  ['أفهم نكات stand-up comedy','I get the jokes in stand-up comedy'],['كتبت مقالًا من ٥٠٠ كلمة وصحّحته','I wrote and corrected a 500-word essay'],['تحدثت ساعة من دون أن أبحث عن الكلمات','I talked for an hour without hunting for words'],['قرأت رواية أدبية','I read a literary novel'],['أفهم اللهجات البريطانية القوية','I understand a heavy British accent']]},
- {n:['كأنها لغتك الأم','Like a Native'],d:['مستمرة','Ongoing'],g:['النطق والإيقاع والكلام المتصل والعامية، حتى تأتيك الإنجليزية تلقائيًا.','Sound, rhythm, connected speech and slang, until English just comes out.'],c:[
-  ['اخترت لهجة والتزمت بها','I picked one accent and stuck to it'],['تعلّمت gonna وwanna وflap T','I learned gonna, wanna and the flap T'],['قلّدت مشهدًا كاملًا حتى أصبح صوتي مثله','I shadowed a full scene until I sounded the same'],['أحلم وأفكر بالإنجليزية','I dream and think in English'],['يتحدث معي أهل اللغة بسرعتهم العادية','Native speakers talk to me at full speed']]},
-];
+const STAGES=[{n:['البداية','The Start']},{n:['الأساس المتين','Solid Ground']},{n:['الانطلاق','Take-off']},{n:['الطلاقة','Fluency']},{n:['مثل المحترفين','Like a Pro']},{n:['الإتقان','Mastery']},{n:['كأنها لغتك الأم','Like a Native']}];
 
 // [category, english, arabic, example, english definition]
 const CARDS=[
@@ -2066,8 +2020,9 @@ const micMsg=code=>code==='not-allowed'||code==='service-not-allowed'||code==='s
 let checks=store.get('fr-checks',{});
 let place=store.get('fr-place',null); // {level, score, date, v, u, l}
 const skipped=i=>!!place&&i<place.level;
-const stageDone=i=>skipped(i)?STAGES[i].c.length:STAGES[i].c.filter((_,j)=>checks[i+'-'+j]).length;
-function currentStage(){const i=STAGES.findIndex((s,i)=>stageDone(i)<s.c.length);return i<0?STAGES.length-1:i}
+// share of a level that is done, 0 to 1: passed at placement, ticked in the old checklist (5 items), or its map lessons and exam
+const stageDone=i=>{if(skipped(i)||[0,1,2,3,4].every(j=>checks[i+'-'+j]))return 1;const u=mapUnits().filter(u=>u.id&&!u.boost&&u.lvl===i);return u.length?u.filter(u=>mapDone[u.id]).length/u.length:0};
+function currentStage(){const i=STAGES.findIndex((s,i)=>stageDone(i)<1);return i<0?STAGES.length-1:i}
 const forLevel=(t,lv)=>RES.filter(r=>r[0]===t&&r[2]<=lv&&lv<=r[3]);
 // podcasts and channels play inside the site: a YouTube playlist each (UU... = the channel's uploads, newest first)
 const YT={'Easy Stories in English':'UUCoLYcsDxFjnFPYF057l-7w','BBC 6 Minute English':'PLCzMpYYkPfXjQ3gPAVt6ne12Af0MTGR1N','All Ears English':'UUajKaiBJSwYcDFbfMICpSpA',
@@ -2116,7 +2071,7 @@ const NAV_ART={
 const NAV=[['today','اليوم','Today'],['path','المسار','Path'],['speak','تدريب','Practice'],['words','الكلمات','Words'],['more','المكتبة','Library']];
 function renderShell(){
   document.documentElement.lang=S.lang;document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.title=L('تعلم اللغة الإنجليزية من الصفر إلى الطلاقة مجانًا','Learn English from zero to fluent')+' | Fluent Route'+(LOCAL_NAME[S.lang]?' '+LOCAL_NAME[S.lang]:'');if(location.search.includes('lang='))document.querySelector('link[rel=canonical]')?.setAttribute('href','https://fluent-route.com/?lang='+S.lang);
-  const total=STAGES.reduce((a,s)=>a+s.c.length,0),n=STAGES.reduce((a,_,i)=>a+stageDone(i),0),p=Math.round(n/total*100);
+  const p=Math.floor([0,1,2,3,4,5].reduce((a,i)=>a+stageDone(i),0)/6*100+1e-9);
   $('head').innerHTML=`<a class="brand" href="#home" style="color:inherit;text-decoration:none">${LOGO}<div><b class="en" dir="ltr">Fluent <span>Route</span></b><span class="app-title"></span><small>${L('من الصفر حتى تتحدث الإنجليزية بتلقائية','From zero to speaking English naturally')}</small></div></a>
    <div class="hstats"><span class="hs fire" title="${L('أيام متتالية','Day streak')}">🔥 <b class="en">${streakFrom(fullDays,today())}</b></span><span class="hs xp" title="${L('نقاط اليوم','XP today')}">⚡ <b class="en" data-xp>${xp.n}</b></span></div>
    <button class="hmenu-btn" data-hmenu aria-expanded="false" aria-label="${L('حسابي والإعدادات','Account and settings')}">${fbUser&&fbUser.photoURL?`<img src="${esc(fbUser.photoURL)}" alt="" referrerpolicy="no-referrer">`:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'}</button>
@@ -2217,28 +2172,10 @@ function renderToday(){
    path (stages)
    ========================================================= */
 function renderPath(){
-  const open=[...document.querySelectorAll('#stages details')].map(d=>d.open),cur=currentStage();
-  $('v-path').innerHTML=(pmap?mapHTML():`<div class="sec-head"><h1 class="st">${L('خريطتك','Your map')}</h1></div><div class="cta" style="margin-bottom:18px"><div><strong>${L('أجرِ الاختبار لنُعدّ لك خريطتك','Take the test to get your map')}</strong><p>${L('خريطة دروس تناسب مستواك ونقاط ضعفك: قواعد وكلمات واستماع وتحدث ونطق وقراءة وكتابة.','A lesson map for your level and weak spots: grammar, words, listening, speaking, pronunciation, reading and writing.')}</p></div><a class="btn" href="#test">${L('ابدأ الاختبار','Take the test')}</a></div>`)+`<details class="stages-box" ${$('v-path').querySelector('.stages-box')?.open?'open':''}><summary>${L('المراحل السبع','The seven stages')}</summary>
-   <div class="stages" id="stages">${STAGES.map((s,i)=>{
-    const n=stageDone(i),full=n===s.c.length,picks=Object.keys(TYPES).map(t=>forLevel(t,i)[0]).filter(Boolean);
-    return `<details class="stage ${full?'done':''} ${i===cur?'current':''}" ${(open.length?open[i]:i===cur)?'open':''}>
-      <summary><span class="code en">${full?'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" aria-label="done"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':LV[i]}</span><span><span class="s-name">${tx(s.n)}</span><span class="s-meta">${skipped(i)?L('اجتزتها بالاختبار','Passed with the test'):tx(s.d)}</span></span><span class="s-count en">${n}/${s.c.length}</span></summary>
-      <div class="s-body">
-        <p><strong>${L('الهدف:','Goal:')}</strong> ${tx(s.g)}</p>
-        <div><p class="label">${L('حدّد كل بند عند إكماله','Check off each item when done')}</p>
-        <ul class="checks">${s.c.map((c,j)=>`<li><label><input type="checkbox" id="c${i}-${j}" data-k="${i}-${j}" ${checks[i+'-'+j]||skipped(i)?'checked':''} ${skipped(i)?'disabled':''}><span>${tx(c)}</span></label></li>`).join('')}</ul></div>
-        <div><p class="label">${L('ابدأ بهذه','Start with these')}</p><div class="picks">${picks.map(r=>itemHTML(r)).join('')}</div></div>
-        <a class="more" href="#more" data-lv="${i}">${L(`كل مصادر ${LV[i]} ←`,`All ${LV[i]} resources →`)}</a>
-      </div></details>`}).join('')}</div>
-   <p class="honest" style="margin-top:16px">${L('بصراحة: من الصعب جدًا على أي شخص بالغ أن يصل إلى نطق مطابق تمامًا لأهل اللغة. الهدف الحقيقي أن تتحدث بسرعة وتلقائية من دون أن تترجم في ذهنك، ويتطلب ذلك من ساعة إلى ساعتين يوميًا لمدة ١٨ إلى ٢٤ شهرًا تقريبًا.','Honestly: a perfect native accent is very hard for any adult. The real goal is to speak fast and naturally without translating in your head. That takes one to two hours a day for about 18 to 24 months.')}</p></details>`;
+  $('v-path').innerHTML=pmap?mapHTML():`<div class="sec-head"><h1 class="st">${L('خريطتك','Your map')}</h1></div><div class="cta" style="margin-bottom:18px"><div><strong>${L('أجرِ الاختبار لنُعدّ لك خريطتك','Take the test to get your map')}</strong><p>${L('خريطة دروس تناسب مستواك ونقاط ضعفك: قواعد وكلمات واستماع وتحدث ونطق وقراءة وكتابة.','A lesson map for your level and weak spots: grammar, words, listening, speaking, pronunciation, reading and writing.')}</p></div><a class="btn" href="#test">${L('ابدأ الاختبار','Take the test')}</a></div>`;
   if(pmap)requestAnimationFrame(drawMapPath);
 }
-$('v-path').addEventListener('change',e=>{
-  const k=e.target.dataset.k;if(!k)return;
-  checks[k]=e.target.checked;store.set('fr-checks',checks);
-  renderPath();renderShell();renderToday();$('c'+k)?.focus();
-});
-$('v-path').addEventListener('click',e=>{if(e.target.closest('[data-mapall]')){mapAll=!mapAll;renderPath();scrollTo({top:0});return}const n=e.target.closest('.mnode');if(n){openSheet(n.dataset.unit);return}const a=e.target.closest('[data-lv]');if(a){fLv=+a.dataset.lv;moreTab='lib';renderMore()}});
+$('v-path').addEventListener('click',e=>{if(e.target.closest('[data-mapall]')){mapAll=!mapAll;renderPath();scrollTo({top:0});return}const n=e.target.closest('.mnode');if(n)openSheet(n.dataset.unit)});
 
 /* =========================================================
    words (Leitner flashcards)
@@ -3026,7 +2963,7 @@ function examResult(w,L_){
   const bx=[...w.querySelectorAll('.mq')],left=bx.filter(b=>!b.dataset.done);
   if(left.length){toast(L(`عدد الأسئلة بلا إجابة: ${left.length}.`,`${left.length} questions still have no answer.`));left[0].scrollIntoView({behavior:'smooth',block:'center'});return}
   const ok=bx.filter(b=>b.dataset.ok==='1').length,need=Math.ceil(bx.length*EXAM_PASS),pass=ok>=need,id='exam-'+L_,was=mapDone[id];
-  if(pass){mapDone[id]=true;store.set('fr-mapdone',mapDone);confetti();if(!was){progress('unit');addXP(50,{silent:true})}}else oops();
+  if(pass){mapDone[id]=true;store.set('fr-mapdone',mapDone);renderShell();confetti();if(!was){progress('unit');addXP(50,{silent:true})}}else oops();
   w.querySelector('.sheet').innerHTML=`<div class="sh-top"><span></span><button class="sh-x" data-close aria-label="${L('إغلاق','Close')}">✕</button></div>
     <div class="exam-res ${pass?'pass':'fail'}">${mascot(pass?'cheer':'oops',120)}
       <div class="exam-score"><b class="en">${ok}</b><span class="en">/ ${bx.length}</span></div>
@@ -3122,7 +3059,7 @@ document.addEventListener('click',e=>{
   const rt=e.target.closest('[data-exam-retry]');if(rt){openExam({lvl:+rt.dataset.examRetry});return}
   const gp=e.target.closest('[data-go-practice]');if(gp){goPractice(gp.dataset.goPractice,+gp.dataset.lv);return}
   const f=e.target.closest('[data-finish]');
-  if(f){const was=mapDone[f.dataset.finish];mapDone[f.dataset.finish]=true;store.set('fr-mapdone',mapDone);if(!was)progress('unit');closeSheet();confetti();renderPath();if(!was)addXP(20,{msg:L('اكتمل الدرس! تقدّمت على الخريطة.','Lesson complete! You moved forward on your map.')})}
+  if(f){const was=mapDone[f.dataset.finish];mapDone[f.dataset.finish]=true;store.set('fr-mapdone',mapDone);if(!was)progress('unit');closeSheet();confetti();renderPath();renderShell();if(!was)addXP(20,{msg:L('اكتمل الدرس! تقدّمت على الخريطة.','Lesson complete! You moved forward on your map.')})}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet')&&!$('sheet').hidden)closeSheet()});
 

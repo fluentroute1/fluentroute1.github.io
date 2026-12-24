@@ -1373,7 +1373,7 @@
     },
     {
       "id": "index_currentstage",
-      "label": "currentStage()",
+      "label": "currentStage(): level = first stage with stageDone(i)<1; stageDone = passed at placement, old fr-checks ticks, or share of map lessons and exam done; renderShell() redrawn on lesson/exam finish",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
@@ -1381,7 +1381,7 @@
       "community_name": "renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)",
       "contributor": null,
       "file_type": "code",
-      "norm_label": "currentstage()",
+      "norm_label": "currentstage(): level = first stage with stagedone(i)<1; stagedone = passed at placement, old fr-checks ticks, or share of map lessons and exam done; rendershell() redrawn on lesson/exam finish",
       "source_file": "index.html",
       "source_location": null,
       "source_url": null
@@ -1493,7 +1493,7 @@
     },
     {
       "id": "index_renderpath",
-      "label": "renderPath()",
+      "label": "renderPath(): Path screen = lesson map only, one centred column on every size",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
@@ -1501,7 +1501,7 @@
       "community_name": "renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)",
       "contributor": null,
       "file_type": "code",
-      "norm_label": "renderpath()",
+      "norm_label": "renderpath(): path screen = lesson map only, one centred column on every size",
       "source_file": "index.html",
       "source_location": null,
       "source_url": null
@@ -1583,7 +1583,7 @@
     },
     {
       "id": "index_stages",
-      "label": "STAGES with checklists",
+      "label": "STAGES: level names only (seven stages checklist removed 2026-12-25)",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
@@ -1591,7 +1591,7 @@
       "community_name": "renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)",
       "contributor": null,
       "file_type": "code",
-      "norm_label": "stages with checklists",
+      "norm_label": "stages: level names only (seven stages checklist removed 2026-12-25)",
       "source_file": "index.html",
       "source_location": null,
       "source_url": null
