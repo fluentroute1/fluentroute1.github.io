@@ -2742,6 +2742,16 @@
       "file_type": "code",
       "norm_label": "practice repeat screen (2026-12-25) in index.html: renderspeak() repeat branch as .rp card; bobo on a yellow stage says the sentence in his bubble, listen and slow with icons, mic with wave bars while recording, score beside the advice; bobo mood follows the result; [data-say] handler moves his mouth inside .rp-stage; listen and slow play bobo's recorded voice (audio/v, sents in el_clips, american = bobo's own kokoro mix made outside the repo in voice-lab/bobo_site.py, british = edge-tts ryan) through playlines, browser voice only when a clip will not load; renderspeak() and the mic stop him",
       "source_file": "index.html"
+    },
+    {
+      "id": "character_voices",
+      "label": "Character voices: American Bobo, Emma, Sara, Jack, Leo = own mixes of free Kokoro voices (Apache 2.0) recorded outside the repo in voice-lab (bobo_site.py, cast_site.py); British = edge-tts via tools/voices.js; no ElevenLabs clips left on the site",
+      "_origin": "semantic",
+      "community": 8,
+      "community_name": "Phone bottom bar toy icons: NAV_ART (sun, flag on road, mic, cards, books) drawn as svg.gi beside the line icon in renderShell(); under 760px the current link stands on a coloured road sign (a::before, --tc/--td) and its icon hops and plays gi-* keyframes; desktop keeps line icons; .cta .btn text fixed yellow in dark mode",
+      "file_type": "code",
+      "norm_label": "character voices: american bobo, emma, sara, jack, leo = own mixes of free kokoro voices (apache 2.0) recorded outside the repo in voice-lab (bobo_site.py, cast_site.py); british = edge-tts via tools/voices.js; no elevenlabs clips left on the site",
+      "source_file": "index.html"
     }
   ],
   "links": [
@@ -5556,6 +5566,16 @@
     {
       "source": "repeat_screen",
       "target": "phone_smoothness",
+      "relation": "references",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "index.html",
+      "weight": 1.0
+    },
+    {
+      "source": "character_voices",
+      "target": "repeat_screen",
       "relation": "references",
       "_origin": "semantic",
       "confidence": "EXTRACTED",
