@@ -22,6 +22,7 @@ console.log(uniq.length,'lines',uniq.reduce((a,[,l])=>a+l[1].length,0),'chars');
 if(process.argv[5]==='dry')process.exit();let nE=0,nX=0;
 fs.mkdirSync(outDir,{recursive:true});
 (async()=>{for(const [k,[who,text]] of uniq){const f=path.join(outDir,k+'.mp3');if(fs.existsSync(f))continue;
+  if(who==='Bobo'&&!uk){console.log('Bobo speaks with his own voice: record it with ../voice-lab/bobo_site.py ('+k+')');continue}
   if(!useEdge){const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+VOICE[who]+'?output_format=mp3_44100_64',{method:'POST',headers:{'xi-api-key':key,'Content-Type':'application/json'},
     body:JSON.stringify({text,model_id:'eleven_multilingual_v2',voice_settings:{stability:.45,similarity_boost:.8,style:who==='Bobo'?.45:.2}})});
    if(r.ok){fs.writeFileSync(f,Buffer.from(await r.arrayBuffer()));nX++;process.stdout.write('x');continue}
