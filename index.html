@@ -2009,7 +2009,10 @@ function say(text,opts={}){
   speechSynthesis.speak(u);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;const bo=b.closest('.rp-stage')?.querySelector('.mascot'),was=bo?.className.match(/m-\w+/)[0].replace('m-talk','m-happy'),rest=()=>{if(bo)bo.className='mascot '+was};
-  say(b.dataset.say,{slow:!!b.dataset.slow,accent:b.dataset.accent,onstart:()=>{if(bo)bo.className='mascot m-talk'},onend:rest,onerror:rest})});
+  const slow=!!b.dataset.slow,talk=()=>{if(bo)bo.className='mascot m-talk'},voice=()=>say(b.dataset.say,{slow,accent:b.dataset.accent,onstart:talk,onend:rest,onerror:rest});
+  if(!bo)return voice();
+  // Bobo's own recorded voice; the browser voice only when the recording never started
+  let on=false;const n=bo.tap=(bo.tap||0)+1;playLines([['Bobo',b.dataset.say]],{rate:slow?.64:.83,onLine:()=>{on=true;talk()},onDone:rest,onFail:()=>{rest();if(!on&&bo.tap===n&&bo.isConnected&&!document.hidden)voice()}})});
 
 /* speech in */
 // Android app: the WebView has neither speechSynthesis nor SpeechRecognition, so look-alikes run Android's own
@@ -2265,6 +2268,7 @@ const micIcon='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" 
 let sp={mode:'repeat',lv:null,idx:0,rec:null,heard:'',result:null,err:'',prompt:0,t0:0,timer:null,secs:0,dIdx:0,dTyped:'',dCheck:false,ear:null};
 function speakLevel(){return sp.lv??Math.min(currentStage(),5)}
 function renderSpeak(){
+  if(curPlay){curPlay.finish(false);window.speechSynthesis?.cancel()} // Bobo stops when the sentence changes or the mic opens
   const lv=speakLevel(),v=$('v-speak');
   const head=`<div class="sec-head"><h1 class="st">${L('تدريب','Practice')}</h1></div>
    <div class="tabs">${[['repeat','ردّد','Repeat'],['free','تحدّث','Talk'],['write','اكتب','Write'],['dict','إملاء','Dictation'],['ear','السمع','Listen']].map(([k,a,e])=>`<button data-mode="${k}" aria-pressed="${sp.mode===k}">${L(a,e)}</button>`).join('')}</div>
@@ -2383,7 +2387,7 @@ $('v-speak').addEventListener('click',e=>{
   if(id==='pwCheck'){if(toWords($('pwIn').value).length>=20)addXP(10,{msg:L('أحسنت الكتابة! واصل بالحماس نفسه.','Nice writing! Keep it up.')});runCheck($('pwIn').value,$('pwFix'),e.target,false);return}
   if(id!=='micBtn'||!SR)return;
   if(sp.rec){stopRec();return}
-  window.speechSynthesis?.cancel();
+  if(curPlay)curPlay.finish(false);window.speechSynthesis?.cancel();
   sp={...sp,heard:'',result:null,err:'',secs:0};
   const free=sp.mode==='free';
   sp.rec=listen({continuous:free,
@@ -2596,8 +2600,8 @@ setInterval(()=>{
   });
 },150);
 // recorded voices for the dialogues: American = ElevenLabs, British = Microsoft neural voices (edge-tts, free); files with the 'uk' prefix are British
-// shortcut: clips cover DIALOGS, LISTEN and IE_LISTEN only, so a new or edited line falls back to the browser voice until it is recorded
-const EL_CLIPS=new Set('11etp2f 12jqjl9 12ufkei 12wit3j 141gurd 14c57rc 14v433j 15afgzr 15pycvj 15tpr6g 15vv047 165kdee 1713kro 18hkipl 18ntf5w 190y0uv 1amo8ic 1bv8o3n 1bx8hcz 1c3waf8 1h5p6cm 1ibubup 1ivylcf 1je98tu 1jfyr19 1mo6z6x 1mwok4e 1odezq3 1oqe8ud 1p4vzpy 1pfkpqr 1pjhd8d 1qv8czl 1rkfevw 1rx1iem 1uoawyj 1uphqz0 1vbxbr1 1wdhn1f 1wx5ntu 1yaptxm 1yr6pk2 20h0zh 2h3aok 31os15 3q9hst 45sau0 4h0m9s 4mw1q3 5zmxaq 65q61z 7qlj73 8672x 87sc88 8dss35 a1xoab asr1y bcj9ja cvv60j d325f2 eq51h6 f1269j fawufl fqjzy7 fur18s g688z5 gav9nb gqnre7 h28fjh ic3r0l kcx7f2 ks8pm3 l2fv65 lecymj lgdqy8 lrmxua n9gh2z omy6nn ov0nyp p1dunu po6zay q7bcyt ql83u rww78s tillf7 u3qp2x uet04i uk11etp2f uk12jqjl9 uk12ufkei uk12wit3j uk141gurd uk14c57rc uk14v433j uk15afgzr uk15pycvj uk15tpr6g uk15vv047 uk165kdee uk1713kro uk18hkipl uk18ntf5w uk190y0uv uk1amo8ic uk1bv8o3n uk1bx8hcz uk1c3waf8 uk1h5p6cm uk1ibubup uk1ivylcf uk1je98tu uk1jfyr19 uk1mo6z6x uk1mwok4e uk1odezq3 uk1oqe8ud uk1p4vzpy uk1pfkpqr uk1pjhd8d uk1qv8czl uk1rkfevw uk1rx1iem uk1uoawyj uk1uphqz0 uk1vbxbr1 uk1wdhn1f uk1wx5ntu uk1yaptxm uk1yr6pk2 uk20h0zh uk2h3aok uk31os15 uk3q9hst uk45sau0 uk4h0m9s uk4mw1q3 uk5zmxaq uk65q61z uk7qlj73 uk8672x uk87sc88 uk8dss35 uka1xoab ukasr1y ukbcj9ja ukcvv60j ukd325f2 ukeq51h6 ukf1269j ukfawufl ukfqjzy7 ukfur18s ukg688z5 ukgav9nb ukgqnre7 ukh28fjh ukic3r0l ukkcx7f2 ukks8pm3 ukl2fv65 uklecymj uklgdqy8 uklrmxua ukn9gh2z ukomy6nn ukov0nyp ukp1dunu ukpo6zay ukq7bcyt ukql83u ukrww78s uktillf7 uku3qp2x ukuet04i ukuwppzo ukv4w8lt ukvnb6nh ukw5imkr ukx105ld ukyhhl5a ukyulat9 ukz9ob6d uwppzo v4w8lt vnb6nh w5imkr x105ld yhhl5a yulat9 z9ob6d'.split(' '));
+// shortcut: clips cover DIALOGS, LISTEN, IE_LISTEN and SENTS only, so a new or edited line falls back to the browser voice until it is recorded
+const EL_CLIPS=new Set('11etp2f 12jqjl9 12ufkei 12wit3j 141gurd 14c57rc 14v433j 15afgzr 15pycvj 15tpr6g 15vez11 15vv047 165kdee 1713kro 18hkipl 18ntf5w 190y0uv 1amo8ic 1azfccp 1bv8o3n 1bx8hcz 1c3waf8 1h5p6cm 1hjyy8x 1ia0q04 1ibubup 1ivylcf 1j7lnz9 1je98tu 1jfyr19 1mevd6f 1mo6z6x 1mwok4e 1odezq3 1oqe8ud 1p4vzpy 1pfkpqr 1pjhd8d 1qf5pb1 1qnclvk 1qv8czl 1rkfevw 1rx1iem 1rxmp84 1syd9si 1to1hl9 1uoawyj 1uphqz0 1v2sjf 1vbxbr1 1wdhn1f 1wx5ntu 1yaptxm 1yr6pk2 20h0zh 2h3aok 31os15 3q9hst 45sau0 4h0m9s 4mw1q3 5zmxaq 65q61z 6jvku0 7qlj73 7sy6j1 8672x 87sc88 8dss35 a1xoab asr1y bcj9ja ck10gy cvv60j cy3ph0 d325f2 djw836 eq51h6 erew5o f1269j fawufl fqjzy7 fur18s g688z5 gav9nb gqnre7 h28fjh ic3r0l kcx7f2 kpm3e4 ks8pm3 l2fv65 lecymj lgdqy8 lrmxua n9d9uk n9gh2z omy6nn ov0nyp p1dunu p75lcl po6zay q7bcyt ql83u rww78s tillf7 u3qp2x uet04i uk11etp2f uk12jqjl9 uk12ufkei uk12wit3j uk141gurd uk14c57rc uk14v433j uk15afgzr uk15pycvj uk15tpr6g uk15vez11 uk15vv047 uk165kdee uk1713kro uk18hkipl uk18ntf5w uk190y0uv uk1amo8ic uk1azfccp uk1bv8o3n uk1bx8hcz uk1c3waf8 uk1h5p6cm uk1hjyy8x uk1ia0q04 uk1ibubup uk1ivylcf uk1j7lnz9 uk1je98tu uk1jfyr19 uk1mevd6f uk1mo6z6x uk1mwok4e uk1odezq3 uk1oqe8ud uk1p4vzpy uk1pfkpqr uk1pjhd8d uk1qf5pb1 uk1qnclvk uk1qv8czl uk1rkfevw uk1rx1iem uk1rxmp84 uk1syd9si uk1to1hl9 uk1uoawyj uk1uphqz0 uk1v2sjf uk1vbxbr1 uk1wdhn1f uk1wx5ntu uk1yaptxm uk1yr6pk2 uk20h0zh uk2h3aok uk31os15 uk3q9hst uk45sau0 uk4h0m9s uk4mw1q3 uk5zmxaq uk65q61z uk6jvku0 uk7qlj73 uk7sy6j1 uk8672x uk87sc88 uk8dss35 uka1xoab ukasr1y ukbcj9ja ukck10gy ukcvv60j ukcy3ph0 ukd325f2 ukdjw836 ukeq51h6 ukerew5o ukf1269j ukfawufl ukfqjzy7 ukfur18s ukg688z5 ukgav9nb ukgqnre7 ukh28fjh ukic3r0l ukkcx7f2 ukkpm3e4 ukks8pm3 ukl2fv65 uklecymj uklgdqy8 uklrmxua ukn9d9uk ukn9gh2z ukomy6nn ukov0nyp ukp1dunu ukp75lcl ukpo6zay ukq7bcyt ukql83u ukrww78s uktillf7 uku3qp2x ukuet04i ukuwppzo ukv4w8lt ukvnb6nh ukvvtuam ukw5imkr ukx105ld ukx9j65d ukxeb9ur ukyhhl5a ukyulat9 ukz9ob6d uwppzo v4w8lt vnb6nh vvtuam w5imkr x105ld x9j65d xeb9ur yhhl5a yulat9 z9ob6d'.split(' '));
 const elKey=(n,t)=>{let x=2166136261;for(const c of n+'|'+t){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return (S.accent==='uk'?'uk':'')+x.toString(36)};
 const elBase=(/(^|\.)fluent-route\.com$|\.pages\.dev$|^localhost$/.test(location.hostname)?'/':'https://fluent-route.com/')+'audio/v/';
 function playClips(lines,{rate,root,onDone,onLine,fail}){

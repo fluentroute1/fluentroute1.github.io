@@ -4,9 +4,11 @@ const BS=String.fromCharCode(92);const h=fs.readFileSync(html,'utf8'),key=fs.exi
 const grab=n=>{const i=h.indexOf('const '+n+'=');if(i<0)throw n;let j=h.indexOf(n==='IE_LISTEN'?'{':'[',i),d=0,q=null;
   for(let k=j;;k++){const c=h[k];if(q){if(c===BS)k++;else if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='`')q=c;else if('[{'.includes(c))d++;else if(']}'.includes(c)&&!--d)return eval('('+h.slice(j,k+1)+')')}};
 const all=[];const walk=x=>{if(Array.isArray(x)){if(x.length===2&&/^(Emma|Jack|Sara|Leo|Bobo)$/.test(x[0])&&typeof x[1]==='string')all.push(x);else x.forEach(walk)}else if(x&&typeof x==='object')Object.values(x).forEach(walk)};
-['DIALOGS','HERO_LINES','IE_LISTEN'].forEach(n=>walk(grab(n)));
+['DIALOGS','IE_LISTEN'].forEach(n=>walk(grab(n)));
 // the placement test speaks LISTEN with Emma/Jack/Sara/Leo in turn (same as mono in index.html)
 grab('LISTEN').forEach((x,j)=>all.push([['Emma','Jack','Sara','Leo'][j%4],x[1]]));
+// Practice > Repeat: Bobo says every sentence
+grab('SENTS').flat().forEach(t=>all.push(['Bobo',t]));
 // same hash as elKey() in index.html
 const hash=s=>{let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return x.toString(36)};
 const uk=process.argv[6]==='uk',pre=uk?'uk':'';

@@ -2735,12 +2735,12 @@
     },
     {
       "id": "repeat_screen",
-      "label": "Practice Repeat screen (2026-12-25) in index.html: renderSpeak() repeat branch as .rp card; Bobo on a yellow stage says the sentence in his bubble, Listen and Slow with icons, mic with wave bars while recording, score beside the advice; Bobo mood follows the result; [data-say] handler moves his mouth inside .rp-stage",
+      "label": "Practice Repeat screen (2026-12-25) in index.html: renderSpeak() repeat branch as .rp card; Bobo on a yellow stage says the sentence in his bubble, Listen and Slow with icons, mic with wave bars while recording, score beside the advice; Bobo mood follows the result; [data-say] handler moves his mouth inside .rp-stage; Listen and Slow play Bobo's recorded voice (audio/v, SENTS in EL_CLIPS, American = ElevenLabs Liam, British = edge-tts Ryan) through playLines, browser voice only when a clip will not load; renderSpeak() and the mic stop him",
       "_origin": "semantic",
       "community": 8,
       "community_name": "Phone bottom bar toy icons: NAV_ART (sun, flag on road, mic, cards, books) drawn as svg.gi beside the line icon in renderShell(); under 760px the current link stands on a coloured road sign (a::before, --tc/--td) and its icon hops and plays gi-* keyframes; desktop keeps line icons; .cta .btn text fixed yellow in dark mode",
       "file_type": "code",
-      "norm_label": "practice repeat screen (2026-12-25) in index.html: renderspeak() repeat branch as .rp card; bobo on a yellow stage says the sentence in his bubble, listen and slow with icons, mic with wave bars while recording, score beside the advice; bobo mood follows the result; [data-say] handler moves his mouth inside .rp-stage",
+      "norm_label": "practice repeat screen (2026-12-25) in index.html: renderspeak() repeat branch as .rp card; bobo on a yellow stage says the sentence in his bubble, listen and slow with icons, mic with wave bars while recording, score beside the advice; bobo mood follows the result; [data-say] handler moves his mouth inside .rp-stage; listen and slow play bobo's recorded voice (audio/v, sents in el_clips, american = elevenlabs liam, british = edge-tts ryan) through playlines, browser voice only when a clip will not load; renderspeak() and the mic stop him",
       "source_file": "index.html"
     }
   ],
