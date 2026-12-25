@@ -1473,6 +1473,42 @@ nav .gi{display:none}
 @keyframes gi-back{0%,55%,100%{transform:none}25%{transform:rotate(-9deg)}}
 @keyframes gi-front{0%,55%,100%{transform:none}25%{transform:rotate(8deg) translateY(-2px)}}
 @keyframes gi-top{0%,55%,100%{transform:none}25%{transform:rotate(-11deg) translateY(-2px)}}
+/* Repeat: Bobo says the sentence in his bubble, then it is your turn on the mic */
+.rp{padding:0;gap:0;overflow:hidden;justify-items:stretch}
+.rp-stage{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:30px;padding:28px 30px 0;background:#FFD84A linear-gradient(#EDB92B,#EDB92B) 0 100%/100% 34px no-repeat}
+.rp-stage .mascot{--s:158px!important;margin-bottom:8px}
+.rp-bub{position:relative;align-self:center;grid-area:1/2;margin-bottom:54px;padding:20px 24px 86px;border-radius:26px;background:#fff;color:#141A3A;text-align:start}
+.rp-bub::before{content:"";position:absolute;bottom:26px;inset-inline-start:-20px;border:solid transparent;border-width:4px 0 22px;border-inline-end:22px solid #fff}
+.rp-n{display:block;font:700 14px/1 var(--f-display);color:#565E82;text-align:right}
+.rp .target{max-width:none;margin:6px 0 0;font-weight:700;font-size:clamp(25px,3.2vw,36px);line-height:1.3;text-align:left;text-wrap:balance}
+.rp .target .hit{color:#0B7A4B}.rp .target .miss{color:#B3202F;background:linear-gradient(#FFE1E4,#FFE1E4) center/100% 78% no-repeat;padding:0 .2em}
+.rp-ear{grid-area:1/2;display:flex;flex-wrap:wrap;gap:10px;margin:0 24px 76px;position:relative}.rp-stage .mascot{grid-area:1/1}
+.rp-ear button{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border:0;border-radius:15px;background:#141A3A;color:#fff;font:700 16px var(--f-display);transition:transform .12s}
+.rp-ear button+button{background:#E4E9FF;color:#1D35A8}.rp-ear button:active{transform:scale(.96)}
+.rp-ear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rp-you{display:grid;justify-items:center;gap:14px;padding:26px 24px 30px}
+.rp-you>p{margin:0}
+.rp-mic{display:flex;align-items:center;justify-content:center;gap:20px;width:100%;margin:12px 0 6px}
+.rp-w{display:flex;align-items:center;gap:7px;height:64px}
+.rp-w i{width:7px;height:7px;border-radius:9px;background:var(--line);transition:height .3s,background .3s}
+.rp-mic .mic{flex:none;box-shadow:0 7px 0 #A92A3C}.rp-mic .mic:active{transform:translateY(5px);box-shadow:0 2px 0 #A92A3C}
+.motion .rp-mic .mic::before,.motion .rp-mic .mic::after{display:none}
+.rp-mic.on i{height:calc(14px + var(--h)*1px);background:#FF7A8A}
+.motion .rp-mic.on i{animation:rpwave .7s ease-in-out calc(var(--h)*-31ms) infinite alternate}
+@keyframes rpwave{from{transform:scaleY(.3)}}
+.rp-res{display:flex;align-items:center;justify-content:center;gap:16px;text-align:start}
+.rp-res .score{margin:0;color:var(--ok)}.rp-res .score.low{color:var(--bad)}.rp-res .muted{margin:0;max-width:30ch}
+.rp-you>.row{justify-content:center;margin-top:4px}.rp-you>.row[hidden]{display:none}
+@media (max-width:620px){
+  .speak-card.rp{padding:0;gap:0}
+  .rp-stage{padding:18px 16px 0;column-gap:14px;row-gap:16px}
+  .rp-stage .mascot{--s:104px!important;grid-area:2/1;margin-bottom:6px}
+  .rp-bub{grid-area:1/1/2/3;margin:0;padding:16px 18px 18px;border-radius:22px}
+  .rp-bub::before{bottom:-17px;inset-inline-start:52px;border-width:18px 0 0;border-color:#fff transparent transparent;border-inline-end:20px solid transparent}
+  .rp .target{font-size:25px;margin:6px 0 0}
+  .rp-ear{grid-area:2/2;align-self:center;margin:0 0 26px}.rp-ear button{padding:0 14px}
+  .rp-you{padding:20px 16px 22px;gap:12px}.rp-mic{gap:14px}.rp-w{gap:5px}.rp-w i{width:6px}
+}
 </style>
 </head>
 <body>
@@ -1972,7 +2008,8 @@ function say(text,opts={}){
   u.onend=()=>fin(true);u.onerror=()=>fin(false);
   speechSynthesis.speak(u);
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,{slow:!!b.dataset.slow,accent:b.dataset.accent})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;const bo=b.closest('.rp-stage')?.querySelector('.mascot'),was=bo?.className.match(/m-\w+/)[0].replace('m-talk','m-happy'),rest=()=>{if(bo)bo.className='mascot '+was};
+  say(b.dataset.say,{slow:!!b.dataset.slow,accent:b.dataset.accent,onstart:()=>{if(bo)bo.className='mascot m-talk'},onend:rest,onerror:rest})});
 
 /* speech in */
 // Android app: the WebView has neither speechSynthesis nor SpeechRecognition, so look-alikes run Android's own
@@ -2240,15 +2277,20 @@ function renderSpeak(){
     let wi=0;
     const shown=target.split(/(\s+)/).map(tok=>{if(!tok.trim())return tok;const cls=hits?(hits[wi]?'hit':'miss'):'';wi++;return `<span class="${cls}">${esc(tok)}</span>`}).join('');
     const pct=hits?Math.round(hits.filter(Boolean).length/hits.length*100):null;
-    v.innerHTML=head+`<div class="panel speak-card">
-      <p class="muted">${L('استمع إلى الجملة، ثم اضغط على الميكروفون وانطقها بالطريقة نفسها.','Listen, then tap the mic and say it the same way.')}</p>
-      <p class="target" dir="ltr">${shown}</p>
-      <div class="row"><button class="btn ghost" data-say="${esc(target)}">${L('استمع','Listen')}</button><button class="btn ghost" data-say="${esc(target)}" data-slow="1">${L('ببطء','Slow')}</button></div>
-      <button class="mic ${sp.rec?'rec':''}" id="micBtn" aria-label="${L('تسجيل','Record')}" ${SR?'':'disabled'}>${micIcon}</button>
-      <p class="heard" dir="ltr">${esc(sp.heard)||(sp.rec?L('أستمع إليك…','Listening…'):'')}</p>
-      ${pct!==null?`<p class="score en">${pct}%</p><p class="muted">${pct>=90?L('ممتاز! نطقك مفهوم بالكامل.','Excellent! Every word was clear.'):pct>=60?L('جيد. ركّز على الكلمات الحمراء وحاول مرة أخرى.','Good. Focus on the red words and try again.'):L('حاول مرة أخرى ببطء، كلمة كلمة.','Try again slowly, word by word.')}</p>`:''}
+    const bars=[12,30,20,44,26].map(h=>`<i style="--h:${h}"></i>`).join('');
+    v.innerHTML=head+`<div class="panel speak-card rp">
+      <div class="rp-stage">${mascot(sp.rec?'think':pct===null?'happy':pct>=60?'cheer':'oops',158)}
+       <div class="rp-bub"><span class="rp-n en" dir="ltr">${sp.idx%SENTS[lv].length+1} / ${SENTS[lv].length}</span><p class="target" dir="ltr">${shown}</p></div>
+       <div class="rp-ear"><button data-say="${esc(target)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>${L('استمع','Listen')}</button><button data-say="${esc(target)}" data-slow="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15a7 7 0 0 1 13 0zM17 14.500c0-3 4.500-3.500 4.500-1 0 1.500-1.500 1.500-2.500 1.500h-2M6.500 15v3M14 15v3"/></svg>${L('ببطء','Slow')}</button></div>
+      </div>
+      <div class="rp-you">
+      ${pct===null&&!sp.rec?`<p class="muted">${L('استمع إلى الجملة، ثم اضغط على الميكروفون وانطقها بالطريقة نفسها.','Listen, then tap the mic and say it the same way.')}</p>`:''}
+      <div class="rp-mic ${sp.rec?'on':''}"><span class="rp-w" aria-hidden="true">${bars}</span><button class="mic ${sp.rec?'rec':''}" id="micBtn" aria-label="${L('تسجيل','Record')}" ${SR?'':'disabled'}>${micIcon}</button><span class="rp-w" aria-hidden="true">${bars}</span></div>
+      ${sp.rec||sp.heard?`<p class="heard" dir="auto">${esc(sp.heard)||L('أستمع إليك…','Listening…')}</p>`:''}
+      ${pct!==null?`<div class="rp-res"><p class="score en ${pct<60?'low':''}">${pct}%</p><p class="muted">${pct>=90?L('ممتاز! نطقك مفهوم بالكامل.','Excellent! Every word was clear.'):pct>=60?L('جيد. ركّز على الكلمات الحمراء وحاول مرة أخرى.','Good. Focus on the red words and try again.'):L('حاول مرة أخرى ببطء، كلمة كلمة.','Try again slowly, word by word.')}</p></div>`:''}
       ${noSR}${err}
-      <div class="row"><button class="btn ghost" id="again2">${L('حاول مرة أخرى','Try again')}</button><button class="btn" id="nextSent">${L('الجملة التالية','Next sentence')}</button></div>
+      <div class="row" ${sp.rec?'hidden':''}>${pct===null?'':`<button class="btn ghost" id="again2">${L('حاول مرة أخرى','Try again')}</button>`}<button class="btn ${pct===null?'ghost':''}" id="nextSent">${L('الجملة التالية','Next sentence')}</button></div>
+      </div>
      </div>
      <p class="muted" style="font-size:13px;margin-top:10px" ${pct===null?'hidden':''}>${L('تقيس هذه النسبة هل فهم الميكروفون كل كلمة نطقتها، ولا تقيس لهجتك بدقة.','The score shows whether each word was understood. It does not grade your accent exactly.')}</p>`;
   }else if(sp.mode==='free'){

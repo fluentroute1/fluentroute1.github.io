@@ -1,17 +1,17 @@
-# Graph Report - fluent-route  (2026-12-24)
+# Graph Report - fluent-route  (2026-12-25)
 
 ## Corpus Check
-- 40 files · ~845,919 words
+- 40 files · ~847,398 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: .css 2, (none) 1, .ico 1)
 
 ## Summary
-- 204 nodes · 254 edges · 30 communities (14 shown, 16 thin omitted)
+- 208 nodes · 255 edges · 33 communities (14 shown, 19 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 5 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e04d42a9`
+- Built from commit: `2f0b8723`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -42,6 +42,9 @@
 - Skip on the start screen (2026-12-22): gate() choose card has a Skip for now button [data-skip-level]; sets fr-skip (this device only, not in SYNC_KEYS; session only for guests), firstRun() is false after it; no place/map is made, so Today and Path keep showing the find-your-level cards
 - Visitor counter (2026-12-22): Cloudflare Web Analytics beacon before </body> in index.html, privacy/ and contact/; site fluent-route.com lives in the WORK Cloudflare account (phainora1), while hosting stays on the personal account; mentioned on the privacy page
 - finishTest
+- Phone bottom bar toy icons: NAV_ART (sun, flag on road, mic, cards, books) drawn as svg.gi beside the line icon in renderShell(); under 760px the current link stands on a coloured road sign (a::before, --tc/--td) and its icon hops and plays gi-* keyframes; desktop keeps line icons; .cta .btn text fixed yellow in dark mode
+- First screen (g1, 2026-12-24): the sign-in screen as one night scene with the yellow road A1 to C2; g1Show builds once and swaps words, g1Draw draws the road in pixels (mirrored RTL), g1Go moves Bobo, G1_LINES a sentence per level (tap a stop), g1Start plays the opening in the same scene once per visit; yellow g1-more section below; html.first-open covers until ready; #intro overlay is only for returning users; tag before-first-screen
+- Route friends (Emma, Jack, Sara, Leo): charSVG(name) hand-drawn characters from CHARS colours, approved Dec 2026 (coat, hat, headphones, book, camera), pal-* CSS animations: idle dip, wave with smiling eyes (.act, one at a time), gestures g1/g2/g3 and visemes while talking, listeners smile closed and nod; sceneSVG() flat hills and yellow road; .guide beside the next lesson is a .chara
 
 ## God Nodes (most connected - your core abstractions)
 1. `renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)` - 21 edges
@@ -66,23 +69,23 @@
 ## Import Cycles
 - None detected.
 
-## Communities (30 total, 16 thin omitted)
+## Communities (33 total, 19 thin omitted)
 
 ### Community 0 - "App Shell And Routing"
 Cohesion: 0.21
 Nodes (13): Accent choice accentPick() in Practice, test and tips (not in header), Dictation practice (dictPool, dCheck), Ear training minimal pairs (EAR, newEar), High-variability phonetic training, listen() speech recognition, LISTEN listening item bank, micMsg() mic errors, PROMPTS free-talk topics (+5 more)
 
 ### Community 1 - "Today And Progress"
-Cohesion: 0.26
-Nodes (12): Back bar: sticky back button on screens you go into (read, watch, test); history.back() or PARENT fallback, books/*.json built by books.js from Gutenberg text: {t,a,ch:[{h,p}]}, curView(): no hash always opens the landing (#home); hasProgress() switches its main button to Continue, DRAW map + onlyIf(): only the visible screen renders, renderRead() reader: 12 public-domain books (books/*.json from Project Gutenberg), #read/<book>, chapter progress fr-read, listen sentence by sentence; paged book: layoutBook()/showPage()/turn() CSS-column pages, two-page spread when wide, 3-D leaf page flip, arrow buttons and keys only (no swipe, so selecting a word never turns the page), page saved in fr-read.pg; printed look: book-cover, paper grain, gutter shadow, running heads, page numbers, drop cap, justified text; white paper and black ink in every theme, larger and wider book; Listen starts at firstVisiblePara(); speakSelection(): selecting 2+ words reads them aloud; no will-change/hover repaint on the wide chapter strip (lag fix), renderAll(), renderMore() library + tips, renderToday() (+4 more)
+Cohesion: 0.13
+Nodes (22): Arabic meanings reviewed (CARDS, USUK, VOCAB_SETS, GRAMMAR) Nov 2026, Back bar: sticky back button on screens you go into (read, watch, test); history.back() or PARENT fallback, books/*.json built by books.js from Gutenberg text: {t,a,ch:[{h,p}]}, CARDS flashcard deck, curView(): no hash always opens the landing (#home); hasProgress() switches its main button to Continue, DECK: 1168 core words A1-C1, hand-checked Arabic + hand-written example; deckCards() orders by level; category core; examples also feed dictPool(), DRAW map + onlyIf(): only the visible screen renders, dueCards() (+14 more)
 
 ### Community 2 - "renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)"
-Cohesion: 0.11
-Nodes (22): buildMap(): personal map from test result, boost chapter for weak skills, weak skills first, CANDO level descriptors, CEFR levels, CHARS + charSVG(): illustrated 2D Emma (wavy bob + clip), Jack, Sara, Leo with 8 mouth visemes, CTESTS word-completion passages A2-C2, currentStage(), DIALOGS conversation bank (12), Lip sync + life engine: VISEME, visemesFor, lipWord, lipLine, lookAt gaze, random blinks and glances (+14 more)
+Cohesion: 0.16
+Nodes (15): CANDO level descriptors, CEFR levels, CHARS + charSVG(): illustrated 2D Emma (wavy bob + clip), Jack, Sara, Leo with 8 mouth visemes, CTESTS word-completion passages A2-C2, DIALOGS conversation bank (12), Lip sync + life engine: VISEME, visemesFor, lipWord, lipLine, lookAt gaze, random blinks and glances, LV levels A1-Native, playLines() + voiceFor() + voiceGender(): voice always matches the character gender, distinct voice per character, word-boundary lip sync (+7 more)
 
 ### Community 3 - "renderShell() header + nav"
-Cohesion: 0.12
-Nodes (19): Published artifact claude.ai/artifact/67Qn5XzDPdmhtZhCMaVHUF, Google sign-in + sync: Firebase project fluent-route-ed587 (europe-west1), users/{uid} doc, Sign in / Sign up button; auth change redraws the open screen; sign-in now MERGES device and cloud key by key (mergeData), never overwrites; cloud values saved as JSON text (toCloud/fromCloud, Firestore rejects nested arrays), canon() compare, reload at most once a minute (fr-sync-reload), Fluent Route site, Fonts: Baloo Bhaijaan 2 + Readex Pro, Arabic/English switch (S.lang, L(), tx()), Logo: route ending in speech bubble (LOGO, logo.svg), Landing phone menu (#lpMenu hamburger toggles #lpLinks.open) at <=860px, Motion switch: html.motion, motionPref(), fr-motion (+11 more)
+Cohesion: 0.09
+Nodes (26): Published artifact claude.ai/artifact/67Qn5XzDPdmhtZhCMaVHUF, Google sign-in + sync: Firebase project fluent-route-ed587 (europe-west1), users/{uid} doc, Sign in / Sign up button; auth change redraws the open screen; sign-in now MERGES device and cloud key by key (mergeData), never overwrites; cloud values saved as JSON text (toCloud/fromCloud, Firestore rejects nested arrays), canon() compare, reload at most once a minute (fr-sync-reload), buildMap(): personal map from test result, boost chapter for weak skills, weak skills first, currentStage(): level = first stage with stageDone(i)<1; stageDone = passed at placement, old fr-checks ticks, or share of map lessons and exam done; renderShell() redrawn on lesson/exam finish, Fluent Route site, Fonts: Baloo Bhaijaan 2 + Readex Pro, Arabic/English switch (S.lang, L(), tx()), Logo: route ending in speech bubble (LOGO, logo.svg) (+18 more)
 
 ### Community 4 - "voices.js"
 Cohesion: 0.15
@@ -93,8 +96,8 @@ Cohesion: 0.12
 Nodes (14): alts(), at, BOBO, DEMO, EXAMPLE, fs, LV, NAMES (+6 more)
 
 ### Community 6 - "Bobo mascot: mascot(mood,size) SVG speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (BOBO_TIPS per skill, quiz reactions +3 XP), test intro (bobo-say), test progress bar, and cheers between test parts (nextAfter); Bobo speaks with a male voice (say voice/pitch options); boboTalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (AndrewNeural) and bobo-uk.mp3 (RyanNeural) via edge-tts; boboVoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; boboTalk() is the fallback"
-Cohesion: 0.16
-Nodes (18): Arabic meanings reviewed (CARDS, USUK, VOCAB_SETS, GRAMMAR) Nov 2026, Bobo mascot: mascot(mood,size) SVG speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (BOBO_TIPS per skill, quiz reactions +3 XP), test intro (bobo-say), test progress bar, and cheers between test parts (nextAfter); Bobo speaks with a male voice (say voice/pitch options); boboTalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (AndrewNeural) and bobo-uk.mp3 (RyanNeural) via edge-tts; boboVoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; boboTalk() is the fallback, CARDS flashcard deck, DECK: 1168 core words A1-C1, hand-checked Arabic + hand-written example; deckCards() orders by level; category core; examples also feed dictPool(), dueCards(), Recorded character voices: audio/v/<key>.mp3, key = (uk prefix for British) + FNV hash of name|line; EL_CLIPS set; playClips() in playLines when every line is recorded, else browser voices. American = ElevenLabs premade (Emma=Jessica, Sara=Sarah, Jack=Will, Leo=Chris, Bobo=Liam); British = edge-tts Microsoft neural (Libby, Sonia, Ryan, Thomas), free with no limit; generator tries ElevenLabs then falls back to edge-tts when quota runs out; covers DIALOGS, HERO_LINES, LISTEN, IE_LISTEN; API key never in the repo. Home is now https://fluent-route.com (Cloudflare Pages); clips load relative there and on localhost, absolute from pages.dev elsewhere, Fluency plan (#fluent): 12 weeks FL_WEEKS (theme, talk seconds 30->150, 5 prompts, check prompt, 6 phrases), days 1-5 = shadow a DIALOGS line with recorded voices + matchWords, 3 ready-made phrases, timed free talk; day 6 = 2-minute check saving wpm, fillers (FL_FILL, no like/so), LanguageTool errors, estSpeaking band to fr-fluent.hist with a wpm chart; Today card; tools/voices.js records new lines (ElevenLabs, edge-tts fallback), grade() Leitner scheduler (+10 more)
+Cohesion: 0.43
+Nodes (8): Bobo mascot: mascot(mood,size) SVG speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (BOBO_TIPS per skill, quiz reactions +3 XP), test intro (bobo-say), test progress bar, and cheers between test parts (nextAfter); Bobo speaks with a male voice (say voice/pitch options); boboTalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (AndrewNeural) and bobo-uk.mp3 (RyanNeural) via edge-tts; boboVoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; boboTalk() is the fallback, Recorded character voices: audio/v/<key>.mp3, key = (uk prefix for British) + FNV hash of name|line; EL_CLIPS set; playClips() in playLines when every line is recorded, else browser voices. American = ElevenLabs premade (Emma=Jessica, Sara=Sarah, Jack=Will, Leo=Chris, Bobo=Liam); British = edge-tts Microsoft neural (Libby, Sonia, Ryan, Thomas), free with no limit; generator tries ElevenLabs then falls back to edge-tts when quota runs out; covers DIALOGS, HERO_LINES, LISTEN, IE_LISTEN; API key never in the repo. Home is now https://fluent-route.com (Cloudflare Pages); clips load relative there and on localhost, absolute from pages.dev elsewhere, Fluency plan (#fluent): 12 weeks FL_WEEKS (theme, talk seconds 30->150, 5 prompts, check prompt, 6 phrases), days 1-5 = shadow a DIALOGS line with recorded voices + matchWords, 3 ready-made phrases, timed free talk; day 6 = 2-minute check saving wpm, fillers (FL_FILL, no like/so), LanguageTool errors, estSpeaking band to fr-fluent.hist with a wpm chart; Today card; tools/voices.js records new lines (ElevenLabs, edge-tts fallback), GRAMMAR: 30 lessons A1-C2 (Arabic explanation, examples, quiz), IELTS prep section (#ielts): setup (Academic/General, target band, weeks) -> first test (listening once via playLines, reading with timer, Task 2 essay, Part 2 cue card with mic or typed fallback) -> band scores (LR_BAND raw/40, estWriting/estSpeaking rough estimates with LanguageTool errors, caps for short/off-topic) -> iePlan daily plan weighted to weak skills -> practice tasks auto-tick -> final test verdict ieReady (overall >= target, every skill >= target-0.5), else extend 2 weeks; data IE_LISTEN/IE_READ/IE_W2/IE_W1A/IE_W1G/IE_S1/IE_S2/IE_LESSONS; saved in fr-ielts (synced, newest u wins), ltCheck()/ltHTML()/runCheck(): LanguageTool free API grammar and spelling correction for map writing (wrCheck), Practice Write tab (pwCheck) and Talk transcripts (talkCheck), openSheet() lesson sheet: grammar quiz, vocab, listening, speaking, pronunciation, reading, writing, XP + daily goal: addXP(n), fr-xp {t,d,n} synced/merged, XP_GOAL 50, greetHTML() card on Today; points for tasks, cards, practice, lessons, chapters, test; daily tasks tick themselves: progress(key,n) counters in fr-day.c, TASK_RULE/TASK_GOAL, task XP once per day; watch page time counts as listening/watching; reading task = 5 min active reading time (readsec), not page flips; XP card live-updates bar and totals
 
 ### Community 7 - "extract.js"
 Cohesion: 0.18
@@ -125,24 +128,24 @@ Cohesion: 0.18
 Nodes (11): Computer adaptive testing, eap() ability estimate, finishTest(), matchWords() LCS word match, overall() old 3-part score (replaced by overall6), pCorrect() item response model, pickItem() adaptive selection, selfCheck() scoring asserts (+3 more)
 
 ## Knowledge Gaps
-- **50 isolated node(s):** `micMsg() mic errors`, `PROMPTS free-talk topics`, `High-variability phonetic training`, `Shadowing`, `Back bar: sticky back button on screens you go into (read, watch, test); history.back() or PARENT fallback` (+45 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 117 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **54 isolated node(s):** `micMsg() mic errors`, `PROMPTS free-talk topics`, `High-variability phonetic training`, `Shadowing`, `Back bar: sticky back button on screens you go into (read, watch, test); history.back() or PARENT fallback` (+49 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 121 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)` connect `renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)` to `App Shell And Routing`, `Today And Progress`, `renderShell() header + nav`, `Bobo mascot: mascot(mood,size) SVG speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (BOBO_TIPS per skill, quiz reactions +3 XP), test intro (bobo-say), test progress bar, and cheers between test parts (nextAfter); Bobo speaks with a male voice (say voice/pitch options); boboTalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (AndrewNeural) and bobo-uk.mp3 (RyanNeural) via edge-tts; boboVoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; boboTalk() is the fallback`, `finishTest`?**
-  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+  _High betweenness centrality (0.107) - this node is a cross-community bridge._
 - **What connects `micMsg() mic errors`, `PROMPTS free-talk topics`, `High-variability phonetic training` to the rest of the system?**
-  _50 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)` be split into smaller, more focused modules?**
-  _Cohesion score 0.11255411255411256 - nodes in this community are weakly interconnected._
-- **Why does `renderAll()` connect `Today And Progress` to `App Shell And Routing`, `renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)`, `renderShell() header + nav`, `Bobo mascot: mascot(mood,size) SVG speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (BOBO_TIPS per skill, quiz reactions +3 XP), test intro (bobo-say), test progress bar, and cheers between test parts (nextAfter); Bobo speaks with a male voice (say voice/pitch options); boboTalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (AndrewNeural) and bobo-uk.mp3 (RyanNeural) via edge-tts; boboVoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; boboTalk() is the fallback`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _54 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Today And Progress` be split into smaller, more focused modules?**
+  _Cohesion score 0.1341991341991342 - nodes in this community are weakly interconnected._
+- **Why does `renderAll()` connect `Today And Progress` to `App Shell And Routing`, `renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)`, `renderShell() header + nav`?**
+  _High betweenness centrality (0.058) - this node is a cross-community bridge._
 - **Should `renderShell() header + nav` be split into smaller, more focused modules?**
-  _Cohesion score 0.12105263157894737 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09116809116809117 - nodes in this community are weakly interconnected._
 - **Why does `renderSpeak()` connect `App Shell And Routing` to `Today And Progress`, `finishTest`, `Bobo mascot: mascot(mood,size) SVG speech bubble with yellow route scarf; moods happy/wave/cheer/oops/think/talk; coach() pop-up reactions; also in lesson sheets (BOBO_TIPS per skill, quiz reactions +3 XP), test intro (bobo-say), test progress bar, and cheers between test parts (nextAfter); Bobo speaks with a male voice (say voice/pitch options); boboTalk(): mouth opens per syllable on word-boundary events, fallback rhythm; recorded voice audio/bobo-us.mp3 (AndrewNeural) and bobo-uk.mp3 (RyanNeural) via edge-tts; boboVoice() decodes once, mouth follows a 30ms loudness curve on the audio clock; boboTalk() is the fallback`?**
-  _High betweenness centrality (0.035) - this node is a cross-community bridge._
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Should `build.js` be split into smaller, more focused modules?**
   _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
