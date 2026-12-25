@@ -2011,8 +2011,8 @@ function say(text,opts={}){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;const bo=b.closest('.rp-stage')?.querySelector('.mascot'),was=bo?.className.match(/m-\w+/)[0].replace('m-talk','m-happy'),rest=()=>{if(bo)bo.className='mascot '+was};
   const slow=!!b.dataset.slow,talk=()=>{if(bo)bo.className='mascot m-talk'},voice=()=>say(b.dataset.say,{slow,accent:b.dataset.accent,onstart:talk,onend:rest,onerror:rest});
   if(!bo)return voice();
-  // Bobo's own recorded voice; the browser voice only when the recording never started
-  let on=false;const n=bo.tap=(bo.tap||0)+1;playLines([['Bobo',b.dataset.say]],{rate:slow?.64:.83,onLine:()=>{on=true;talk()},onDone:rest,onFail:()=>{rest();if(!on&&bo.tap===n&&bo.isConnected&&!document.hidden)voice()}})});
+  // Bobo's own recorded voice; the browser voice only when the recording will not load
+  playLines([['Bobo',b.dataset.say]],{rate:slow?.64:.83,onLine:talk,onDone:rest,onFail:broken=>{rest();if(broken)voice()}})});
 
 /* speech in */
 // Android app: the WebView has neither speechSynthesis nor SpeechRecognition, so look-alikes run Android's own
@@ -2607,14 +2607,14 @@ const elBase=(/(^|\.)fluent-route\.com$|\.pages\.dev$|^localhost$/.test(location
 function playClips(lines,{rate,root,onDone,onLine,fail}){
   try{speechSynthesis.cancel()}catch(_){}
   let done=false,i=0;const au=new Audio();
-  const play={finish(ok){if(done)return;done=true;au.onended=au.onerror=au.onplaying=null;au.pause();if(curPlay===play)curPlay=null;clearLips();mouthLoop(null,root);const f=ok?onDone:fail;f&&f()}};
+  const play={finish(ok,broken){if(done)return;done=true;au.onended=au.onerror=au.onplaying=null;au.pause();if(curPlay===play)curPlay=null;clearLips();mouthLoop(null,root);const f=ok?onDone:fail;f&&f(broken)}};
   curPlay=play;
   const next=()=>{if(done)return;if(i>=lines.length){play.finish(true);return}
     const [n,t]=lines[i];let lip=false;au.src=elBase+elKey(n,t)+'.mp3';au.playbackRate=Math.min(1,rate/.92);
     au.onplaying=()=>{if(done||lip)return;lip=true;const el=root.querySelector(`.chara[data-char="${n}"]`);mouthLoop(el,root);onLine&&onLine(i);if(el)lipLine(el.querySelector('svg'),t,au.playbackRate)};
     au.onended=()=>{clearLips();i++;next()};
-    au.onerror=()=>play.finish(false);
-    au.play().catch(()=>play.finish(false))};
+    au.onerror=()=>play.finish(false,true);
+    au.play().catch(()=>play.finish(false,true))};
   next();
 }
 // lines: [[name,text],...]; plays them in order, the speaking character animates and its name lights up
