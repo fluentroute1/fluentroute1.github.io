@@ -1062,6 +1062,12 @@ html:not(.motion) nav a[aria-current="page"]{animation:none!important}
 .hm-set svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:1000px){.side .hm-set{order:5;background:transparent;color:var(--band-muted)}.side .hm-set:hover{background:var(--sunk);color:var(--ink)}}
 main{zoom:var(--zoom,1)}
+/* one ad after the end of a page; it takes no room until Google really fills it */
+.ad{height:0;overflow:hidden;text-align:center}.ad[hidden]{display:none}
+.ad:has(ins[data-ad-status="filled"]){height:auto;margin-top:56px}
+.ad small{display:block;margin-bottom:6px;color:var(--muted);font-size:12px}
+.ad ins{display:inline-block;width:300px;height:250px}
+@media(min-width:1100px){.ad ins{width:728px;height:90px}}
 
 /* app mode (Android): screen title in the top bar like a native app, no website extras */
 .app-title{display:none}
@@ -3827,6 +3833,19 @@ function gate(){
   const need=signIn||choose;
   g.hidden=!need;document.body.classList.toggle('gated',need);
   if(signIn)g1Start();else document.documentElement.classList.remove('first-open');
+  ads(!need);
+}
+// Ads: only after the end of Today, the Library and the book shelf; never in lessons, tests, an open book, video pages, the app or behind the gate.
+// Each page asks once per visit, when the reader gets near its end. A push fills the first empty <ins>, so the <ins> is made only then.
+function ads(ok){
+  const v=curView(),k=ok&&!isApp&&['today','more','read'].includes(v)&&!location.hash.includes('/')?'ad-'+v:'';
+  if(k&&!$(k)){
+    const a=document.createElement('aside');a.className='ad';a.id=k;document.querySelector('main .wrap').append(a);
+    const io=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;io.disconnect();
+      a.innerHTML='<small></small><ins class="adsbygoogle" data-ad-client="ca-pub-5864830488091070" data-ad-slot="6482737465"></ins>';ads(true);
+      try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(_){}},{rootMargin:'400px'});io.observe(a);
+  }
+  document.querySelectorAll('.ad').forEach(a=>{a.hidden=a.id!==k;const t=a.querySelector('small');if(t)t.textContent=L('إعلان','Advertisement')});
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-pick-open]')){gatePick=-1;gate()}

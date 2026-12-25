@@ -2418,7 +2418,7 @@
     },
     {
       "id": "index_google_ads",
-      "label": "Google + ads (Dec 2026): explicit <head>/<body> so Search Console finds the google-site-verification meta (verified, sitemap.xml submitted); AdSense script ca-pub-5864830488091070 in head + ads.txt at root, site under AdSense review; no ad slots placed yet (Cloudflare redirects .html, so file verification fails); languages for Google: hreflang links for 17 langs + x-default in head and sitemap.xml, each ?lang= page sets its own canonical (script after LANGS); urlLang() reads ?lang= or the /xx/ path (Cloudflare serves index.html for /ar/), so asset paths are root-absolute (/logo.svg, /i18n/, /audio/, /books/); setLang clears the language from the URL; WebSite JSON-LD (name Fluent Route) + application-name meta so Google shows the site name instead of Cloudflare; favicons for Google results: favicon.ico (48px PNG inside) + favicon-48/96/192.png made from icon-512.png, linked in head",
+      "label": "Google + ads (Dec 2026): explicit <head>/<body> so Search Console finds the google-site-verification meta (verified, sitemap.xml submitted); AdSense script ca-pub-5864830488091070 in head + ads.txt at root, site under AdSense review; ad places: see ads() (Cloudflare redirects .html, so file verification fails); languages for Google: hreflang links for 17 langs + x-default in head and sitemap.xml, each ?lang= page sets its own canonical (script after LANGS); urlLang() reads ?lang= or the /xx/ path (Cloudflare serves index.html for /ar/), so asset paths are root-absolute (/logo.svg, /i18n/, /audio/, /books/); setLang clears the language from the URL; WebSite JSON-LD (name Fluent Route) + application-name meta so Google shows the site name instead of Cloudflare; favicons for Google results: favicon.ico (48px PNG inside) + favicon-48/96/192.png made from icon-512.png, linked in head",
       "_origin": "semantic",
       "community": 13,
       "community_name": "Google + ads (Dec 2026): explicit <head>/<body> so Search Console finds the google-site-verification meta (verified, sitemap.xml submitted); AdSense script ca-pub-5864830488091070 in head + ads.txt at root, site under AdSense review; no ad slots placed yet (Cloudflare redirects .html, so file verification fails); languages for Google: hreflang links for 17 langs + x-default in head and sitemap.xml, each ?lang= page sets its own canonical (script after LANGS); urlLang() reads ?lang= or the /xx/ path (Cloudflare serves index.html for /ar/), so asset paths are root-absolute (/logo.svg, /i18n/, /audio/, /books/); setLang clears the language from the URL; WebSite JSON-LD (name Fluent Route) + application-name meta so Google shows the site name instead of Cloudflare; favicons for Google results: favicon.ico (48px PNG inside) + favicon-48/96/192.png made from icon-512.png, linked in head",
@@ -2751,6 +2751,16 @@
       "community_name": "Phone bottom bar toy icons: NAV_ART (sun, flag on road, mic, cards, books) drawn as svg.gi beside the line icon in renderShell(); under 760px the current link stands on a coloured road sign (a::before, --tc/--td) and its icon hops and plays gi-* keyframes; desktop keeps line icons; .cta .btn text fixed yellow in dark mode",
       "file_type": "code",
       "norm_label": "character voices: american bobo, emma, sara, jack, leo = own mixes of free kokoro voices (apache 2.0) recorded outside the repo in voice-lab (bobo_site.py, cast_site.py); british = edge-tts via tools/voices.js; no elevenlabs clips left on the site",
+      "source_file": "index.html"
+    },
+    {
+      "id": "ads_slots",
+      "label": "ads(ok): AdSense display unit 6482737465 (300x250 phone, 728x90 wide) in <aside class=ad> after the end of Today, Library and book shelf only; never in lessons, tests, open book, video pages, app or behind the gate; asked once per page per visit near the end of the page (IntersectionObserver); zero height until data-ad-status=filled; called from gate(); Auto ads off in AdSense",
+      "_origin": "semantic",
+      "community": 13,
+      "community_name": "Google + ads (Dec 2026): explicit <head>/<body> so Search Console finds the google-site-verification meta (verified, sitemap.xml submitted); AdSense script ca-pub-5864830488091070 in head + ads.txt at root, site under AdSense review; no ad slots placed yet (Cloudflare redirects .html, so file verification fails); languages for Google: hreflang links for 17 langs + x-default in head and sitemap.xml, each ?lang= page sets its own canonical (script after LANGS); urlLang() reads ?lang= or the /xx/ path (Cloudflare serves index.html for /ar/), so asset paths are root-absolute (/logo.svg, /i18n/, /audio/, /books/); setLang clears the language from the URL; WebSite JSON-LD (name Fluent Route) + application-name meta so Google shows the site name instead of Cloudflare; favicons for Google results: favicon.ico (48px PNG inside) + favicon-48/96/192.png made from icon-512.png, linked in head",
+      "file_type": "concept",
+      "norm_label": "google + ads (dec 2026): explicit <head>/<body> so search console finds the google-site-verification meta (verified, sitemap.xml submitted); adsense script ca-pub-5864830488091070 in head + ads.txt at root, site under adsense review; no ad slots placed yet (cloudflare redirects .html, so file verification fails); languages for google: hreflang links for 17 langs + x-default in head and sitemap.xml, each ?lang= page sets its own canonical (script after langs); urllang() reads ?lang= or the /xx/ path (cloudflare serves index.html for /ar/), so asset paths are root-absolute (/logo.svg, /i18n/, /audio/, /books/); setlang clears the language from the url; website json-ld (name fluent route) + application-name meta so google shows the site name instead of cloudflare; favicons for google results: favicon.ico (48px png inside) + favicon-48/96/192.png made from icon-512.png, linked in head",
       "source_file": "index.html"
     }
   ],
@@ -5581,6 +5591,24 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "index.html",
+      "weight": 1.0
+    },
+    {
+      "source": "ads_slots",
+      "target": "index_google_ads",
+      "relation": "implements",
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "source_file": "functions/_middleware.js",
+          "source_location": "L31"
+        }
+      ],
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "functions/_middleware.js",
+      "source_location": "L65",
       "weight": 1.0
     }
   ],
