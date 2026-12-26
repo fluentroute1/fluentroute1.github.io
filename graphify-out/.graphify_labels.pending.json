@@ -1,5 +1,6 @@
 {
-  "2": "renderTest(); C-test gaps sized in ch of the typing font, grow while typing, word start and gap kept on one line (.cw)",
+  "1": "renderAll",
+  "2": "buildMap(): personal map from test result, boost chapter for weak skills, weak skills first",
   "3": "renderShell() header + nav",
   "4": "voices.js",
   "5": "build.js",
@@ -8,7 +9,7 @@
   "8": "User walk (2026-12-23) in index.html: whole site used as a visitor and fixed. Word popup (wpop) stays on screen; meanings in the learner's language (natLang, mean, fillDef, i18n keys w|word and w|us word); Back follows trail; Type instead and Skip it when the mic fails; ieSure asks before submitting blank IELTS answers; each test part starts at the top; level test mistakes show the word; tools/i18n/add.js adds single translations",
   "9": "_middleware.js",
   "10": "translate.js",
-  "11": "Desktop sidebar layout (.side, .today-grid) + phone bottom bar",
+  "11": "renderWords",
   "12": "level-test.js",
   "13": "Google + ads (Dec 2026): explicit <head>/<body> so Search Console finds the google-site-verification meta (verified, sitemap.xml submitted); AdSense script ca-pub-5864830488091070 in head + ads.txt at root, site under AdSense review; no ad slots placed yet (Cloudflare redirects .html, so file verification fails); languages for Google: hreflang links for 17 langs + x-default in head and sitemap.xml, each ?lang= page sets its own canonical (script after LANGS); urlLang() reads ?lang= or the /xx/ path (Cloudflare serves index.html for /ar/), so asset paths are root-absolute (/logo.svg, /i18n/, /audio/, /books/); setLang clears the language from the URL; WebSite JSON-LD (name Fluent Route) + application-name meta so Google shows the site name instead of Cloudflare; favicons for Google results: favicon.ico (48px PNG inside) + favicon-48/96/192.png made from icon-512.png, linked in head",
   "14": "Custom domain fluent-route.com (2026-12-23): main hosting is Cloudflare Pages project fluent-route on the WORK account (fluent-route-1em pages address, apex + www); the old fluent-route pages address on the personal account runs the same files and functions/_middleware.js answers 301 to fluent-route.com, except the Android app WebView and Google-Site-Verification; deploy to BOTH projects; visitor counter injected by Cloudflare automatically; two google-site-verification tags, one per address",
@@ -27,7 +28,8 @@
   "27": "lang2.js",
   "28": "Visitor counter (2026-12-22): Cloudflare Web Analytics beacon before </body> in index.html, privacy/ and contact/; site fluent-route.com lives in the WORK Cloudflare account (phainora1), while hosting stays on the personal account; mentioned on the privacy page",
   "29": "finishTest",
-  "30": "Phone bottom bar toy icons: NAV_ART (sun, flag on road, mic, cards, books) drawn as svg.gi beside the line icon in renderShell(); under 760px the current link stands on a coloured road sign (a::before, --tc/--td) and its icon hops and plays gi-* keyframes; desktop keeps line icons; .cta .btn text fixed yellow in dark mode",
+  "30": "Phone smoothness (2026-12-25) in index.html: under 760px Bobo and the characters move as one whole drawing (mbob / pal-sway on the svg, GPU transform), arms wave in short bursts, nav icons play a few times then stop, scroll-linked card entrance is desktop only; road strip in .sec-head slides by transform; moving() and seen() pause boboLife and the character idle loop while scrolling or off screen; coach() empties itself after hiding",
   "31": "First screen (g1, 2026-12-24): the sign-in screen as one night scene with the yellow road A1 to C2; g1Show builds once and swaps words, g1Draw draws the road in pixels (mirrored RTL), g1Go moves Bobo, G1_LINES a sentence per level (tap a stop), g1Start plays the opening in the same scene once per visit; yellow g1-more section below; html.first-open covers until ready; #intro overlay is only for returning users; tag before-first-screen",
-  "32": "Route friends (Emma, Jack, Sara, Leo): charSVG(name) hand-drawn characters from CHARS colours, approved Dec 2026 (coat, hat, headphones, book, camera), pal-* CSS animations: idle dip, wave with smiling eyes (.act, one at a time), gestures g1/g2/g3 and visemes while talking, listeners smile closed and nod; sceneSVG() flat hills and yellow road; .guide beside the next lesson is a .chara"
+  "32": "Route friends (Emma, Jack, Sara, Leo): charSVG(name) hand-drawn characters from CHARS colours, approved Dec 2026 (coat, hat, headphones, book, camera), pal-* CSS animations: idle dip, wave with smiling eyes (.act, one at a time), gestures g1/g2/g3 and visemes while talking, listeners smile closed and nod; sceneSVG() flat hills and yellow road; .guide beside the next lesson is a .chara",
+  "33": "ads(ok): AdSense display unit 6482737465 (300x250 phone, 728x90 wide) in <aside class=ad> after the end of Today, Library and book shelf only; never in lessons, tests, open book, video pages, app or behind the gate; asked once per page per visit near the end of the page (IntersectionObserver); zero height until data-ad-status=filled; called from gate(); Auto ads off in AdSense"
 }

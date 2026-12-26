@@ -1180,6 +1180,7 @@ a.item:hover,a.stat:hover,a.read-card:hover,.task:not(.done):hover{transform:tra
 /* test banner: sunny with an edge */
 .cta{background:var(--c-sun);color:#2A1E00;border-radius:var(--r);box-shadow:0 5px 0 #D99A00}
 .cta .btn{background:#2A1E00;color:#FFD84A!important;box-shadow:0 5px 0 #000!important}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}.game{display:grid;align-content:start;gap:3px;padding:0 0 14px;border-radius:var(--r);overflow:hidden;background:var(--surface);color:inherit;text-decoration:none;box-shadow:0 5px 0 var(--line);transition:transform .15s,box-shadow .15s}.game img{display:block;width:100%;height:auto;margin-bottom:8px;-webkit-user-drag:none;pointer-events:none}.game strong,.game small{padding-inline:14px}.game strong{font-size:18px;line-height:1.3}.game small{color:var(--muted);line-height:1.45}.game:hover{transform:translateY(-3px)}.game:active{transform:translateY(4px);box-shadow:none}.motion .game:hover img{animation:gmz .5s ease-out}@keyframes gmz{50%{transform:scale(1.05)}}
 
 /* today plan: each task is a colourful stop on the route */
 .plan-bar,.t-prog,.line{height:14px!important;border-radius:99px;background:var(--sunk)!important;overflow:hidden}
@@ -2222,6 +2223,7 @@ function renderToday(){
    <div class="plan-card"><div class="sec-head"><h2>${L(`خطتك · يوم ${day.n||1}`,`Your plan · day ${day.n||1}`)}</h2><small>${n===T.length?L('أكملت مهام اليوم','All done today'):L(`${n} من ${T.length} · تُحدَّد تلقائيًا عند إكمالها`,`${n} of ${T.length} · checked off automatically`)}</small></div>
    <div class="plan-bar"><i style="width:${n/T.length*100}%"></i></div>
    <ul class="tasks" id="tasks">${T.map(t=>`<li class="task ${day.done[t.k]?'done':t.k===nextK?'next':''}"><span class="tick" role="img" aria-label="${day.done[t.k]?L('تم','Done'):L('لا يزال','Not yet')}">${tick}</span><span><span class="t-title" data-now="${L('ابدأ هنا','Start here')}">${day.done[t.k]?t.t:taskLink(t)}</span><span class="t-sub">${t.s}</span>${day.done[t.k]?'':(()=>{const [ck,g]=TASK_GOAL[t.k],v=Math.min(day.c[ck]||0,g),sec=ck==='listen'||ck==='watch'||ck==='readsec';return `<span class="t-prog"><i style="width:${v/g*100}%"></i></span><span class="t-num en">${sec?Math.floor(v/60)+'/'+g/60+' '+L('د','min'):v+'/'+g}</span>`})()}</span><span class="mins">${t.m} ${L('د','min')}</span></li>`).join('')}</ul></div>
+   <div>${gamesHTML()}</div>
    </div>${fl||ie&&ie.diag?`<div class="stack">${plansHTML(true)}</div>`:''}</div>`;
   v.querySelectorAll('.today-grid>.stack').forEach(stagger);
 }
@@ -2411,6 +2413,8 @@ $('v-speak').addEventListener('click',e=>{
    more: library + tips
    ========================================================= */
 let moreTab='lib', fType='all', fLv=store.get('fr-lv',null);
+// our own games: separate pages in play/, built outside this file
+const gamesHTML=()=>`<div class="sec-head"><h2>${L('العب وتعلّم','Play and learn')}</h2></div><div class="games">${[['bobo','بوبو ينفّذ كلامك','Bobo does what you say','كوّن جملة بالإنجليزية، وشاهد بوبو ينفّذها بالحرف.','Build an English sentence and watch Bobo do exactly that.'],['liar','مَن الكاذب؟','Who’s lying?','استمع إلى ثلاث قصص واكشف الكاذب.','Listen to three stories and catch the liar.']].map(([k,a,e,sa,se])=>`<a class="game" href="/play/${k}/"><img src="/play/${k}/card.webp" width="640" height="400" alt="" loading="lazy" draggable="false"><strong>${L(a,e)}</strong><small>${L(sa,se)}</small></a>`).join('')}</div>`;
 function renderMore(){
   if(fLv===null)fLv=currentStage();
   const v=$('v-more');
@@ -2418,7 +2422,7 @@ function renderMore(){
   if(moreTab==='lib'){
     const inSite=READS.map(b=>['book',b[1],b[3],b[4],'اقرأه هنا في الموقع · '+b[5],'Read it here on the site · '+b[6],'#read/'+b[0]]);
     const list=inSite.concat(RES.filter(r=>!link(r).startsWith('#read'))).filter(r=>(fType==='all'||r[0]===fType)&&(fLv<0||(r[2]<=fLv&&fLv<=r[3])));
-    v.innerHTML=`<div class="sec-head"><h1 class="st">${L('المكتبة','Library')}</h1><small>${L(`${list.length} مصدر`,`${list.length} resources`)}</small></div>${tabs}
+    v.innerHTML=`<div class="sec-head"><h1 class="st">${L('المكتبة','Library')}</h1><small>${L(`${list.length} مصدر`,`${list.length} resources`)}</small></div>${tabs}${gamesHTML()}
      <div class="toolrow">${levelPick('libLv',[[-1,L('كل المستويات','All levels')],...LV.map((l,i)=>[i,l])],fLv)}</div>
      <div class="chips">${[['all',L('الكل','All')],...Object.entries(TYPES).map(([k,p])=>[k,tx(p)])].map(([k,t])=>`<button class="chip" data-t="${k}" aria-pressed="${k===fType}">${t}</button>`).join('')}</div>
      ${fType==='book'?`<a class="cta" href="#read" style="text-decoration:none;color:inherit"><div><strong>${L('اقرأ ١٢ كتابًا كاملًا داخل الموقع','Read 12 whole books inside the site')}</strong><p>${L('اضغط على أي كلمة لتسمعها وتعرف معناها وتحفظها في بطاقاتك.','Tap any word to hear it, see its meaning and save it to your cards.')}</p></div><span class="btn">${L('افتح الكتب','Open the books')}</span></a>`:''}
